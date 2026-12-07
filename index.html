@@ -1,0 +1,1763 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Samuel Rollier — Senior Creative Producer</title>
+<meta name="description" content="Senior producer for tech companies: global keynotes, product launches and customer stories, and the studios, playbooks and tools that let teams make more of them.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Samuel Rollier — Senior Creative Producer">
+<meta property="og:description" content="Senior producer for tech companies: global keynotes, product launches and customer stories, and the studios, playbooks and tools that let teams make more of them.">
+<meta name="theme-color" content="#F4F4F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#333439" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234ADE80'/%3E%3Cstop offset='.5' stop-color='%2320D4BF'/%3E%3Cstop offset='1' stop-color='%23FACC15'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%2315161C'/%3E%3Ctext x='32' y='43' font-family='sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='url(%23g)'%3ESR%3C/text%3E%3C/svg%3E">
+
+<!-- Nice monospace when online. Falls back to your system's monospace offline. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+
+<style>
+html, body { margin: 0; padding: 0; background: #F4F4F7; }
+
+[data-theme="dark"] { --bg:#333439; --surface:#393A41; --surface2:#3F4149; --text:#F1F1F5; --muted:#A6A8B6; --line:rgba(241,241,245,.12); --line2:rgba(241,241,245,.28); --accent:#4ADE80; --accent-ink:#4ADE80; --on-accent:#15161C; --hover:#FACC15; --shadow:0 2px 12px rgba(0,0,0,.3); --lift:0 14px 36px rgba(0,0,0,.45); --aur-blend:screen; --aur-k:1.15; }
+[data-theme="light"] { --bg:#F4F4F7; --surface:#FFFFFF; --surface2:#E9E9EF; --text:#15161C; --muted:#585A66; --line:rgba(21,22,28,.12); --line2:rgba(21,22,28,.28); --accent:#4ADE80; --accent-ink:#15803D; --on-accent:#15161C; --hover:#FACC15; --shadow:0 2px 12px rgba(0,0,0,.06); --lift:0 14px 32px rgba(0,0,0,.12); --aur-blend:multiply; --aur-k:.6325; }
+[data-theme="dark"] body { background:#333439; }
+[data-theme="light"] body { background:#F4F4F7; }
+
+.aurora { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+.aurora i { position:absolute; display:block; border-radius:50%; filter:blur(64px); mix-blend-mode:var(--aur-blend); opacity:calc(var(--aur-o,.5) * var(--aur-k,1) * 1.1); will-change:transform; height:auto !important; aspect-ratio:1/1; transition:opacity 600ms ease-out; }
+.aurora i:nth-child(1) { width:62%; height:72%; left:-12%; top:-18%; background:#4ADE80; animation:aur1 5.88s ease-in-out infinite alternate; }
+.aurora i:nth-child(2) { width:52%; height:62%; right:-12%; top:-4%; background:#20D4BF; animation:aur2 4.81s ease-in-out infinite alternate; }
+.aurora i:nth-child(3) { width:58%; height:58%; left:18%; bottom:-26%; background:#FACC15; animation:aur3 6.41s ease-in-out infinite alternate; }
+@keyframes aur1 { to { transform:translate3d(20%,14%,0) scale(1.16); } }
+@keyframes aur2 { to { transform:translate3d(-18%,18%,0) scale(.88); } }
+@keyframes aur3 { to { transform:translate3d(-12%,-20%,0) scale(1.12); } }
+@media (prefers-reduced-motion: reduce) { .aurora i { animation:none; } }
+
+a { color: var(--accent-ink); text-decoration: none; transition: color 200ms ease-out; }
+a:hover { color: #FACC15; }
+::selection { background: #20D4BF; color: #0F1016; }
+
+html.motion [data-reveal] { opacity:0; transform:translate3d(0,16px,0); transition:opacity 480ms ease-out, transform 480ms ease-out; }
+html.motion [data-reveal][data-in] { opacity:1; transform:none; }
+[data-par] { will-change: transform; }
+
+.pg { animation: pgin 300ms ease-out both; }
+@keyframes pgin { from { opacity:0; transform:translate3d(0,12px,0); } to { opacity:1; transform:none; } }
+@media (prefers-reduced-motion: reduce) { .pg { animation:none; } html.motion [data-reveal] { opacity:1; transform:none; transition:none; } }
+
+/* Hover and press states.
+
+   These all carry !important on purpose. Each element sets its colours in a
+   style="" attribute, carried over from the original design, and an inline
+   style beats a stylesheet rule — which is why hover did nothing until this
+   was added. !important is the one thing that outranks an inline style. */
+
+.navlink, .link-more, .contact-link { transition: color 200ms ease-out; }
+.link-more:hover, .contact-link:hover { color:#FACC15 !important; }
+
+/* Menu items ease from muted grey to full-strength bold ink.
+   The system font is a variable one, so the weight eases rather than snaps. */
+.navlink { transition: color 220ms ease-out, font-weight 220ms ease-out; }
+.navlink:hover { color:var(--text) !important; font-weight:600 !important; }
+
+/* Each item quietly reserves the width of its own bold state, so the items to
+   its right don't shuffle sideways when one of them thickens. */
+.navlink .label { display:inline-block; }
+.navlink .label::after {
+  content:attr(data-text);
+  display:block; height:0; overflow:hidden; visibility:hidden;
+  font-weight:600; pointer-events:none;
+}
+
+/* The line that draws left-to-right under a menu item. */
+.navlink .bar { transform: scaleX(0); transform-origin: left; transition: transform 320ms cubic-bezier(.34,1.26,.64,1); }
+.navlink:hover .bar, .navlink.is-active .bar { transform: scaleX(1); }
+
+/* The name, top left. Same gradient as the menu underline, except it sweeps
+   through the letters themselves rather than along a bar beneath them.
+   A copy of the text sits on top, clipped to the gradient, and its width
+   grows from zero — so the colour wipes across left to right. */
+/* One piece of text, two background layers clipped to the same glyphs: the
+   gradient on top, the normal ink underneath. Only the gradient layer's width
+   animates. Drawing the text once is what keeps the edges clean — stacking a
+   second copy over the first left a hairline of the ink showing through,
+   because the two copies antialias their outlines slightly differently. */
+.brand-name {
+  display:inline-block;
+  background-image:
+    linear-gradient(90deg,#4ADE80,#20D4BF,#FACC15),
+    linear-gradient(var(--text),var(--text));
+  background-size: 0% 100%, 100% 100%;
+  background-position: left center, left center;
+  background-repeat: no-repeat;
+  background-clip:text; -webkit-background-clip:text;
+  color:transparent; -webkit-text-fill-color:transparent;
+  transition: background-size 380ms cubic-bezier(.34,1.26,.64,1);
+}
+.brand:hover .brand-name, .brand:focus-visible .brand-name { background-size: 100% 100%, 100% 100%; }
+@media (prefers-reduced-motion: reduce) { .brand-name { transition:none; } }
+
+.pill { transition: color 200ms ease-out, border-color 200ms ease-out; }
+.pill:hover { color:#FACC15 !important; border-color:#FACC15 !important; }
+.pill:hover span { color:#FACC15 !important; }
+
+/* Both green buttons — "See the work" and "Let's talk" — behave identically.
+   The yellow spreads out from wherever the cursor crossed the edge, rather
+   than the whole button changing at once. The origin point comes from JS,
+   which writes --mx / --my on the way in and on the way out. */
+/* ---- Shared button hover ------------------------------------------------
+   Used by both the solid green buttons and the outlined one. Each keeps its
+   own resting look; this only governs what happens on hover. */
+
+.btn-fill { position:relative; overflow:hidden; transition: color 200ms ease-out, border-color 200ms ease-out, box-shadow 200ms ease-out, opacity 200ms ease-out; }
+.btn-fill > span { position:relative; z-index:2; }
+
+/* The spreading colour. Its edge is a gradient rather than a hard line, so
+   the fill arrives gradually instead of in one step. --mx / --my are written
+   by JS and follow the cursor, which is why left/top are eased too. */
+.btn-fill::before {
+  content:""; position:absolute; z-index:0;
+  left:var(--mx,50%); top:var(--my,50%);
+  width:0; height:0; border-radius:50%;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(circle closest-side,
+    #FACC15 0%, #FACC15 52%,
+    rgba(250,204,21,.88) 72%,
+    rgba(250,204,21,.45) 88%,
+    rgba(250,204,21,0) 100%);
+  transition: width 460ms cubic-bezier(.22,.61,.36,1),
+              height 460ms cubic-bezier(.22,.61,.36,1),
+              left 220ms ease-out,
+              top 220ms ease-out;
+}
+.btn-fill:hover::before { width:300%; height:300%; }
+
+/* Frosted glass over the top, using the same recipe as the fixed navigation
+   bar — blur, a touch of extra saturation, a white sheen and a hairline edge —
+   so a hovered button reads as the same material as the header above it. */
+.btn-fill::after {
+  content:""; position:absolute; inset:0; z-index:1;
+  border-radius:inherit; opacity:0; pointer-events:none;
+  background:linear-gradient(to bottom, rgba(255,255,255,.20), rgba(255,255,255,.04));
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.22), 0 8px 32px rgba(0,0,0,.08);
+  backdrop-filter: blur(10px) saturate(150%);
+  -webkit-backdrop-filter: blur(10px) saturate(150%);
+  transition: opacity 360ms ease-out;
+}
+.btn-fill:hover::after { opacity:1; }
+
+.btn-fill:hover { box-shadow:0 6px 18px rgba(250,204,21,.32) !important; }
+.btn-fill:active { opacity:.9; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-fill::before, .btn-fill::after { transition:none; }
+  .btn-fill:hover::before { width:300%; height:300%; }
+}
+
+/* Outlined button: transparent at rest, and its label flips to the dark ink
+   on hover so it stays readable once the yellow has filled in — white-on-
+   yellow in dark mode would not be. */
+.btn-ghost:hover { color:var(--on-accent) !important; border-color:#FACC15 !important; }
+
+.media-zoom { transition: transform 200ms cubic-bezier(.34,1.26,.64,1), box-shadow 200ms ease-out; }
+.media-zoom:hover { transform:scale(1.03); box-shadow:var(--lift) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary:hover, .btn-primary:active, .btn-ghost:active, .media-zoom:hover { transform:none; }
+  .navlink .bar { transition:none; }
+}
+
+/* Image placeholders, shown until you add a picture */
+.img-ph { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:.75rem; box-sizing:border-box; text-align:center; background:var(--surface2); border:1px dashed var(--line2); color:var(--muted); overflow:hidden; }
+.img-ph span { font-family:'JetBrains Mono',ui-monospace,monospace; font-size:.6875rem; line-height:1.4; letter-spacing:.02em; opacity:.75; max-width:24ch; }
+
+/* Thumbnail strip under a project's main picture */
+.thumbs { display:flex; flex-wrap:wrap; gap:.625rem; margin-top:.75rem; }
+.thumbs button { position:relative; flex:0 0 auto; width:clamp(84px,11vw,124px); aspect-ratio:var(--thumb-ar,16/9); padding:0; border:1px solid var(--line); border-radius:4px; overflow:hidden; background:var(--surface2); cursor:pointer; transition:border-color 200ms ease-out, transform 200ms cubic-bezier(.34,1.26,.64,1); }
+.thumbs button:hover { border-color:#FACC15; transform:translateY(-2px); }
+.thumbs img, .thumbs video { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; display:block; }
+
+/* The big picture is clickable when there is something to open */
+.openable { cursor:zoom-in; }
+
+/* Home page, "How I automate & scale the work": the picture sits at 80% of the
+   container and hugs the left edge. Full width once there isn't room for that
+   to read as a deliberate choice. */
+.home-sys-media { width:80%; }
+@media (max-width:760px) { .home-sys-media { width:100%; } }
+
+/* Small "play" marker so a video reads as a video before you click it */
+.is-video::after { content:"▶"; position:absolute; right:.5rem; bottom:.5rem; z-index:2; font-size:.625rem; line-height:1; padding:.3rem .45rem; border-radius:3px; background:rgba(20,20,20,.72); color:#F2F1EE; pointer-events:none; }
+
+/* ---- Full-screen viewer ---------------------------------------------- */
+#lightbox[hidden] { display:none; }
+#lightbox { position:fixed; inset:0; z-index:5000; display:flex; align-items:center; justify-content:center; background:rgba(8,9,12,.97); backdrop-filter:blur(18px) saturate(80%); -webkit-backdrop-filter:blur(18px) saturate(80%); padding:clamp(1rem,4vw,3rem); animation:lbin 180ms ease-out both; }
+@keyframes lbin { from { opacity:0; } to { opacity:1; } }
+#lightbox-stage { max-width:min(1400px,100%); max-height:100%; display:flex; align-items:center; justify-content:center; }
+#lightbox-stage img, #lightbox-stage video { max-width:100%; max-height:82vh; width:auto; height:auto; display:block; border-radius:4px; box-shadow:0 24px 70px rgba(0,0,0,.6); }
+#lightbox-stage iframe { width:min(1400px,92vw); aspect-ratio:16/9; max-height:82vh; border:0; border-radius:4px; box-shadow:0 24px 70px rgba(0,0,0,.6); display:block; }
+.lb-btn { position:absolute; z-index:2; display:flex; align-items:center; justify-content:center; width:3rem; height:3rem; border:1px solid rgba(255,255,255,.22); border-radius:999px; background:rgba(255,255,255,.08); color:#F1F1F5; font-size:1.25rem; line-height:1; cursor:pointer; transition:background-color 200ms ease-out, border-color 200ms ease-out, color 200ms ease-out; }
+.lb-btn:hover { background:rgba(250,204,21,.18); border-color:#FACC15; color:#FACC15; }
+.lb-prev { left:clamp(.5rem,2vw,1.5rem); top:50%; transform:translateY(-50%); }
+.lb-next { right:clamp(.5rem,2vw,1.5rem); top:50%; transform:translateY(-50%); }
+.lb-close { top:clamp(.5rem,2vw,1.5rem); right:clamp(.5rem,2vw,1.5rem); }
+#lightbox-count { position:absolute; left:0; right:0; bottom:clamp(.75rem,2.5vw,1.5rem); margin:0; text-align:center; font-family:'JetBrains Mono',ui-monospace,monospace; font-size:.75rem; letter-spacing:.06em; color:rgba(241,241,245,.72); }
+body.lb-open { overflow:hidden; }
+@media (max-width:640px) { .lb-prev { left:.5rem; } .lb-next { right:.5rem; } .lb-btn { width:2.5rem; height:2.5rem; } }
+@media (prefers-reduced-motion: reduce) { #lightbox { animation:none; } .thumbs button:hover { transform:none; } }
+
+
+/* ---- Inline video players and the Productions page ------------------- */
+.vplayer { position:relative; width:100%; aspect-ratio:16/9; border-radius:6px; overflow:hidden; background:#0F1016; box-shadow:var(--shadow); }
+.vplayer iframe { position:absolute; inset:0; width:100%; height:100%; border:0; display:block; }
+.vplay-btn { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:linear-gradient(to top, rgba(0,0,0,.28), rgba(0,0,0,0) 55%); border:0; padding:0; cursor:pointer; }
+.vplay-btn .dot { display:flex; align-items:center; justify-content:center; width:clamp(56px,6.5vw,84px); aspect-ratio:1; border-radius:999px; background:rgba(20,20,20,.72); color:#F2F1EE; font-size:clamp(1.1rem,1.6vw,1.5rem); padding-left:.2em; box-sizing:border-box; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); transition:transform 200ms cubic-bezier(.34,1.26,.64,1), background-color 200ms ease-out, color 200ms ease-out; }
+.vplay-btn:hover .dot, .vplay-btn:focus-visible .dot { transform:scale(1.08); background:#FACC15; color:#15161C; }
+.vid-ph span { max-width:36ch !important; font-size:.8125rem !important; line-height:1.6 !important; }
+.vid-ph b { font-weight:600; letter-spacing:.06em; text-transform:uppercase; }
+.vid-ph i { font-style:normal; opacity:.8; }
+.pl-poster { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:flex-end; gap:.5rem; padding:clamp(1rem,2.5vw,1.75rem); background:radial-gradient(120% 90% at 85% 10%, rgba(32,212,191,.55), transparent 60%), radial-gradient(90% 80% at 10% 100%, rgba(74,222,128,.45), transparent 60%), #15161C; color:#F1F1F5; }
+.pl-poster.sm { padding:.5rem; }
+.pl-badge { align-self:flex-start; font-family:'JetBrains Mono',ui-monospace,monospace; font-size:.6875rem; letter-spacing:.06em; text-transform:uppercase; padding:.25rem .5rem; border-radius:4px; background:rgba(0,0,0,.45); }
+.pl-title { font-size:clamp(1.25rem,2.4vw,2rem); font-weight:700; letter-spacing:-.02em; line-height:1.1; }
+
+.eyebrow { margin:0 0 .75rem; font-family:'JetBrains Mono',ui-monospace,monospace; font-size:.75rem; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); }
+.chips { display:flex; flex-wrap:wrap; gap:.5rem; }
+.chip { display:inline-block; border:1px solid var(--line2); border-radius:999px; padding:.3125rem .8125rem; font-size:.8125rem; font-weight:500; line-height:1.3; background:color-mix(in srgb, var(--surface) 60%, transparent); }
+.yt-link { display:inline-block; font-size:.8125rem; font-weight:500; color:var(--accent-ink); }
+
+.fs-title { margin:0 0 .75rem; font-size:clamp(1.875rem,3.4vw,2.875rem); font-weight:700; line-height:1.06; letter-spacing:-.03em; text-wrap:balance; }
+.fs-sub { margin:0 0 clamp(1.5rem,3vw,2.25rem); max-width:60ch; font-size:clamp(1.0625rem,1.5vw,1.25rem); line-height:1.5; color:var(--muted); text-wrap:pretty; }
+.fs-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(.5rem,1vw,.875rem); margin-top:clamp(.5rem,1vw,.875rem); }
+.fs-cell { position:relative; aspect-ratio:16/9; border-radius:4px; overflow:hidden; background:var(--surface2); }
+.fs-cell .img-ph span { max-width:22ch; }
+.fs-body { display:flex; flex-wrap:wrap; gap:2rem clamp(2rem,6vw,6rem); margin-top:clamp(2rem,4vw,3rem); }
+.fs-side { flex:1 1 260px; min-width:0; display:flex; flex-direction:column; gap:1.25rem; }
+.fs-text { flex:2 1 460px; min-width:0; max-width:70ch; }
+.stats { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; }
+.stats li { padding:.625rem 0; border-top:1px solid var(--line); font-size:1rem; font-weight:600; letter-spacing:-.01em; }
+.stats li:last-child { border-bottom:1px solid var(--line); }
+.fs-lede { margin:0 0 1.5rem; font-size:1.125rem; line-height:1.65; text-wrap:pretty; }
+.fs-road { margin:0 0 1.5rem; color:var(--muted); text-wrap:pretty; }
+.fs-quote { margin:0; padding:1.25rem 0 0; border-top:1px solid var(--line); }
+.fs-quote blockquote { margin:0 0 .625rem; font-size:clamp(1.125rem,1.6vw,1.3125rem); line-height:1.45; letter-spacing:-.01em; text-wrap:pretty; }
+.fs-quote figcaption { font-family:'JetBrains Mono',ui-monospace,monospace; font-size:.75rem; color:var(--muted); }
+@media (max-width:760px) { .fs-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+.cat { position:relative; }
+.cat-head { margin-bottom:clamp(1.5rem,3vw,2.25rem); }
+.cat-title { margin:0; font-size:clamp(1.625rem,2.8vw,2.25rem); font-weight:700; line-height:1.1; letter-spacing:-.025em; text-wrap:balance; }
+.cat-role { margin:.75rem 0 0; font-size:1.0625rem; line-height:1.55; color:var(--muted); text-wrap:pretty; }
+.cat-stage { display:flex; flex-wrap:wrap; align-items:flex-start; gap:1.25rem clamp(1.5rem,4vw,3rem); }
+.cat-player { flex:2.2 1 520px; min-width:0; }
+.cap { flex:1 1 260px; min-width:0; }
+.cap-meta { margin:0 0 .375rem; font-family:'JetBrains Mono',ui-monospace,monospace; font-size:.75rem; color:var(--muted); }
+.cap-title { margin:0 0 .5rem; font-size:1.375rem; font-weight:700; letter-spacing:-.02em; line-height:1.2; }
+.cap-desc { margin:0 0 1rem; color:var(--muted); line-height:1.55; text-wrap:pretty; }
+/* Glass card around each type of work, over a soft colour glow */
+.cats-zone { position:relative; background:
+  radial-gradient(34% 520px at 8% 360px, rgba(32,212,191,.30), transparent 70%),
+  radial-gradient(32% 520px at 92% 1250px, rgba(74,222,128,.28), transparent 70%),
+  radial-gradient(34% 520px at 14% 2200px, rgba(250,204,21,.22), transparent 70%),
+  radial-gradient(32% 520px at 90% 3150px, rgba(32,212,191,.26), transparent 70%),
+  radial-gradient(34% 520px at 10% 4100px, rgba(74,222,128,.24), transparent 70%),
+  radial-gradient(32% 520px at 88% 5000px, rgba(250,204,21,.20), transparent 70%); }
+.glass { padding:clamp(1.25rem,3.2vw,2.75rem); border-radius:24px; background:color-mix(in srgb, var(--surface) 38%, transparent); border:1px solid color-mix(in srgb, #fff 55%, transparent); box-shadow:0 18px 50px rgba(21,22,28,.10), inset 0 1px 0 rgba(255,255,255,.65); -webkit-backdrop-filter:blur(22px) saturate(1.35); backdrop-filter:blur(22px) saturate(1.35); }
+[data-theme="dark"] .glass { border-color:var(--line2); box-shadow:0 18px 50px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.10); }
+
+/* Jump-to-category bar, held under the menu while scrolling */
+/* Transparent at rest. Once held under the menu it turns to glass, the same recipe
+   as the main menu bar with half its blur. */
+.catnav { position:sticky; top:var(--nav-h,64px); z-index:50; padding:.625rem 0; background:transparent; border-bottom:1px solid transparent; transition:background-color 240ms ease-out, border-color 240ms ease-out, box-shadow 240ms ease-out; }
+.catnav.is-stuck { background:rgba(255,255,255,.06); -webkit-backdrop-filter:blur(5px) saturate(150%); backdrop-filter:blur(5px) saturate(150%); border-bottom-color:rgba(255,255,255,.12); box-shadow:0 8px 32px rgba(0,0,0,.08); }
+.catnav-in { max-width:1280px; margin:0 auto; padding:.25rem 1.5rem; box-sizing:content-box; display:flex; gap:.5rem; overflow-x:auto; scrollbar-width:none; }
+.catnav-in::-webkit-scrollbar { display:none; }
+.catnav a { flex:0 0 auto; display:inline-flex; align-items:center; gap:.5rem; padding:.5rem .875rem; border-radius:999px; border:1px solid var(--line2); background:color-mix(in srgb, var(--surface) 55%, transparent); color:var(--text); font-size:.875rem; font-weight:500; line-height:1.2; text-decoration:none; white-space:nowrap; transition:background-color 220ms ease-out, border-color 220ms ease-out, color 220ms ease-out; }
+.catnav a b { position:relative; z-index:2; font-family:'JetBrains Mono',ui-monospace,monospace; font-size:.6875rem; font-weight:500; color:var(--muted); transition:color 220ms ease-out; }
+.catnav a:hover b { color:var(--on-accent); }
+.catnav a.is-on { background:#FACC15; border-color:#FACC15; color:#15161C; }
+.catnav a.is-on b { color:#15161C; }
+/* On phones the menu already takes the top of the screen, so the bar scrolls with the page there. */
+@media (max-width:760px) { .catnav { position:relative; top:auto; } }
+.catnav a:focus-visible { outline:2px solid var(--accent-ink); outline-offset:2px; }
+
+/* Figures beside the player */
+.cap-more { display:inline-block; margin:-.375rem 0 1rem; }
+.cap-stats { list-style:none; margin:0 0 1.125rem; padding:.125rem 0 .125rem .875rem; border-left:3px solid #FACC15; display:flex; flex-direction:column; gap:.375rem; }
+.cap-stats li { font-size:1rem; font-weight:600; line-height:1.35; letter-spacing:-.01em; text-wrap:pretty; }
+.fs-quote blockquote { font-style:italic; }
+.q-hl { text-decoration:underline; text-decoration-color:#20D4BF; text-decoration-thickness:2px; text-underline-offset:0.18em; }
+.quotes-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.25rem; }
+.quotes-grid > figure { display:grid !important; grid-row:span 2; grid-template-rows:subgrid; row-gap:1.5rem; }
+.quotes-grid figcaption { align-self:start; }
+
+@media (max-width:900px) { .quotes-grid { grid-template-columns:minmax(0,1fr); } }
+
+/* "All productions": a quiet text link under the section title */
+.link-more.to-prod:hover { color:#4ADE80 !important; }
+[data-theme="dark"] .link-more.to-prod:hover { color:#15803D !important; }
+.all-prod { display:inline-block; margin-top:.75rem; font-size:.875rem; font-weight:500; color:var(--muted); text-decoration:underline; text-decoration-color:var(--line2); text-underline-offset:.25em; transition:color 200ms ease-out, text-decoration-color 200ms ease-out; }
+.all-prod:hover { color:var(--text); text-decoration-color:currentColor; }
+
+/* Name in the top bar: a rounded zone, invisible itself, that only masks the
+   yellow shape below so it never shows a hard edge. The shape and its motion
+   are exactly the .btn-fill treatment used by "See My Work" (see base.html);
+   the brand link carries that class too. */
+.brand { position:relative; isolation:isolate; padding:.5rem .875rem !important; margin-left:-.875rem; border-radius:.75rem; }
+.brand .brand-name { background:none !important; color:var(--text) !important; -webkit-text-fill-color:currentColor !important; }
+/* "Let's talk": centred on the lowercase letters of the headline beside it, which
+   sit a little below the middle of the line box. */
+.cta-btn, span[data-reveal]:has(> a.is-cta) { margin-top:calc(clamp(2rem,4vw,3.25rem) * 0.18); }
+.cap-story { margin-top:clamp(1.5rem,3vw,2.25rem); padding-top:clamp(1.25rem,2.5vw,1.75rem); border-top:1px solid var(--line); }
+
+/* Capabilities on the About page: fade to yellow under the cursor */
+.cap-tag { display:inline-block; border:1px solid var(--line2); border-radius:999px; padding:.375rem .875rem; font-size:.875rem; font-weight:500; cursor:default; transition:background-color 320ms ease, border-color 320ms ease, color 320ms ease; }
+.cap-tag:hover { background-color:#FACC15; border-color:#FACC15; color:#15161C; }
+@media (prefers-reduced-motion: reduce) { .cap-tag, .catnav a { transition:none; } }
+.cap-foot { display:flex; flex-direction:column; align-items:flex-start; gap:.875rem; }
+
+.rail { display:flex; gap:clamp(.625rem,1.2vw,1rem); overflow-x:auto; scroll-snap-type:x mandatory; margin-top:clamp(1.25rem,2.5vw,1.75rem); padding:.25rem .25rem 1rem; scrollbar-width:thin; }
+.rail button { flex:0 0 clamp(150px,17vw,210px); scroll-snap-align:start; display:flex; flex-direction:column; align-items:stretch; background:none; border:0; padding:0; text-align:left; cursor:pointer; color:inherit; font:inherit; }
+.rail .rt { position:relative; display:block; aspect-ratio:16/9; border-radius:4px; overflow:hidden; background:var(--surface2); border:1px solid var(--line); transition:border-color 200ms ease-out, box-shadow 200ms ease-out, transform 200ms cubic-bezier(.34,1.26,.64,1); }
+.rail .rt img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+.rail .rt .img-ph span { font-size:.625rem; }
+.rail button:hover .rt { border-color:#FACC15; transform:translateY(-2px); }
+.rail button[aria-current="true"] .rt { border-color:#FACC15; box-shadow:0 0 0 2px #FACC15; }
+.rail .rl { display:block; margin-top:.5rem; font-size:.875rem; font-weight:600; line-height:1.3; }
+.rail .ry { display:block; font-family:'JetBrains Mono',ui-monospace,monospace; font-size:.6875rem; color:var(--muted); }
+@media (prefers-reduced-motion: reduce) { .rail button:hover .rt, .vplay-btn:hover .dot { transform:none; } }
+
+.skip-link { position:absolute; left:-9999px; top:0; z-index:2000; padding:.75rem 1rem; background:var(--surface); color:var(--text); border:1px solid var(--line2); border-radius:0 0 .5rem 0; }
+.skip-link:focus { left:0; }
+:focus-visible { outline:2px solid #FACC15; outline-offset:2px; border-radius:2px; }
+</style>
+</head>
+
+<body>
+<a class="skip-link" href="#main" data-skip>Skip to content</a>
+
+<div style="background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;font-size:16px;line-height:1.6;min-height:100dvh;display:flex;flex-direction:column;overflow-x:clip;transition:background-color 300ms ease-out,color 300ms ease-out">
+  <div aria-hidden="true" style="position:fixed;inset:0;z-index:0;pointer-events:none">
+    <div class="aurora" style="--aur-o:.25"><i></i><i></i><i></i></div>
+  </div>
+  <header data-nav id="site-header" style="position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(255,255,255,.06);backdrop-filter:blur(10px) saturate(150%);-webkit-backdrop-filter:blur(10px) saturate(150%);border-bottom:1px solid rgba(255,255,255,.12);box-shadow:0 8px 32px rgba(0,0,0,.08)"></header>
+  <main id="main" style="flex:1;position:relative;z-index:1;padding-top:calc(var(--nav-h,64px) - 15px)"></main>
+  <footer id="site-footer" style="position:relative;z-index:1;border-top:1px solid var(--line)"></footer>
+</div>
+
+<!-- Full-screen picture viewer. Stays empty and hidden until something is clicked. -->
+<div id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Media viewer">
+  <button class="lb-btn lb-close" data-lb="close" aria-label="Close">&#10005;</button>
+  <button class="lb-btn lb-prev"  data-lb="prev"  aria-label="Previous">&#8249;</button>
+  <div id="lightbox-stage"></div>
+  <button class="lb-btn lb-next"  data-lb="next"  aria-label="Next">&#8250;</button>
+  <p id="lightbox-count"></p>
+</div>
+
+<script>
+/* ==========================================================================
+
+   YOUR CONTENT — everything you'll ever want to change is in this block.
+
+   HOW TO EDIT
+   -----------
+   Open this file in TextEdit (Format > Make Plain Text) or any text editor.
+   Change the words between the quote marks. Save. Refresh the page.
+
+   Every piece of text is written as:   T("English", "Français")
+   Change either one. Keep the quote marks and the comma.
+
+   HOW TO ADD PICTURES
+   -------------------
+   Make a folder called  images  next to this file, put your pictures in it,
+   then write the filename in the IMAGES section just below.
+   Example:   heroPhoto: "images/on-set.jpg"
+   Anything left as ""  shows a grey placeholder box instead.
+
+   ========================================================================== */
+
+const T = (en, fr) => ({ __t: [en, fr] });
+
+const CONTENT = {
+
+  name: "Samuel Rollier",
+
+  /* ----- PICTURES ------------------------------------------------------- */
+  images: {
+    heroPhoto:  "images/home-portrait.jpg",     // big portrait on the home page, tall (4:5)
+    heroLogo1:  "images/logo-miro.jpg",         // three client logos
+    heroLogo2:  "images/logo-atlassian.jpg",
+    heroLogo3:  "images/logo-movable-ink.png",
+    portrait:   "images/about-portrait.jpg",    // portrait on the About page, tall (4:5)
+
+    /* Built for Scale page: one list per system, same order as the systems
+       further down. Leave "" to show a labelled placeholder. Everything 2.40:1. */
+    systems: [
+      [""],   // 01  AI-assisted pre-production
+      [""],   // 02  Guidelines and playbooks
+      [""],   // 03  Studios and video spaces
+      [""],   // 04  Global event production models
+      [""]    // 05  Product demo enablement
+    ],
+
+    // One logo per job, same order as the work history.
+    experienceLogos: ["images/logo-miro-about.png", "images/logo-movable-ink-about.png", "images/logo-atlassian-about.png"],
+
+    // One photo per testimonial. These show as circles. Left empty on purpose (names withheld).
+    testimonials: ["images/testimonials/tom-smith.jpg", "images/testimonials/dominik-katz.jpg", "images/testimonials/jason-klein.jpg"]
+  },
+
+  /* ----- ROLE TAGS ---------------------------------------------------------
+     Short labels reused under videos and case studies. Add new ones here,
+     then use their key (the word before the colon) in a project's tags list. */
+  tags: {
+    lead:     T("Lead Producer", "Producteur principal"),
+    exec:     T("Executive Producer", "Producteur exécutif"),
+    producer: T("Producer", "Producteur"),
+    director: T("Director", "Réalisateur"),
+    creative: T("Creative", "Création"),
+    credir:   T("Creative Direction", "Direction créative"),
+    global:   T("Global Execution", "Exécution internationale"),
+    live:     T("Live Direction", "Réalisation en direct"),
+    post:     T("Post-production Director", "Directeur de postproduction"),
+    ai:       T("AI Workflow", "Workflow IA"),
+    partner:  T("Creative Partnership", "Partenariat créatif"),
+    prodlead: T("Production Lead", "Responsable de production"),
+    remote:   T("Remote Producer", "Producteur à distance"),
+    interviewer: T("Interviewer", "Intervieweur"),
+    globalprod:  T("Global Producer", "Producteur international"),
+    editor:      T("Editor", "Monteur"),
+    tbc:      T("[Role to confirm]", "[Rôle à confirmer]")
+  },
+
+  /* ----- MENU AND BUTTONS ----------------------------------------------- */
+  ui: {
+    nav: {
+      home:       T("Home", "Accueil"),
+      production: T("Creative Productions", "Productions créatives"),
+      systems:    T("Built for Scale", "Conçu pour passer à l’échelle"),
+      about:      T("About me", "À propos de moi"),
+      contact:    T("Contact", "Contact")
+    },
+    light: T("Light", "Clair"),
+    dark:  T("Dark", "Sombre"),
+    themeAria: T("Toggle colour theme", "Changer de thème"),
+    langAria:  T("Switch language", "Changer de langue"),
+    skip:      T("Skip to content", "Aller au contenu"),
+
+    ctaWork:    T("See My Work", "Voir mon travail"),
+    ctaScale:   T("How I Build for Scale", "Comment je construis à l'échelle"),
+    ctaUnique:  T("What I bring to a team", "Ce que j’apporte à une équipe"),
+    ctaBtn:     T("Let's talk", "Parlons-en"),
+    aboutCtaH:  T("Growing your creative team?", "Votre équipe créative s'agrandit ?"),
+
+    /* ----- HOME PAGE ---------------------------------------------------- */
+    whoH:   T("Senior Creative Producer", "Producteur créatif senior"),
+    whoSub: T("Video & creative systems at scale. AI forward.", "Vidéo et systèmes créatifs à grande échelle. Résolument tourné vers l'IA."),
+    who1: T("Fifteen years leading creative production for Atlassian, Movable Ink and Miro: brand video, product launches, customer stories and event keynotes, plus the systems that let them scale.",
+            "Quinze ans à diriger la production créative d'Atlassian, Movable Ink et Miro : vidéo de marque, lancements produit, témoignages clients et keynotes d'événements, avec les systèmes qui leur permettent de passer à l'échelle."),
+    who3: T("I'm happiest on a calm set, with a crew that knows why the shot matters. Everything else is in service of that.",
+            "Je suis le plus heureux sur un plateau calme, avec une équipe qui sait pourquoi le plan compte. Tout le reste est au service de ça."),
+    mBasedV:    T("Based in Amsterdam, working in Europe.", "Basé à Amsterdam, je travaille partout en Europe."),
+    mPracticeV: T("Marketing & Product / Production / Creative Systems", "Marketing & Produit / Production / Systèmes créatifs"),
+    figLabel:   T("15+ YEARS IN TECH", "15+ ANS DANS LA TECH"),
+    figText:    T("San Francisco, New York, Sydney, Amsterdam, Paris. Different timezones, different rooms, same focus: keeping the story intact and the creative bar high.",
+                  "San Francisco, New York, Sydney, Amsterdam, Paris. Des fuseaux différents, des salles différentes, la même exigence : garder l'histoire intacte et le niveau créatif au plus haut."),
+    prodH:   T("Handpicked Productions", "Productions sélectionnées"),
+    prodAll: T("All productions →", "Toutes les productions →"),
+    sysH:    T("How I automate & scale the work", "Comment j'automatise et fais grandir le travail"),
+    sysAll:  T("All 5 systems →", "Les 5 systèmes →"),
+    ctaH:    T("Growing your creative team?", "Votre équipe créative s'agrandit ?"),
+
+    /* ----- PRODUCTIONS PAGE --------------------------------------------- */
+    pH:     T("Stories, shot and shipped", "Des histoires, tournées et livrées"),
+    pSelect: T("A selection of projects across formats and stories.", "Une sélection de projets, tous formats et toutes histoires confondus."),
+    pIntro: T("Fifteen years of producing video for tech companies: global keynotes, product launches, customer stories and brand work for Atlassian, Movable Ink and Miro. Three productions in depth, then the rest of the work by type.",
+              "Quinze ans de production vidéo pour la tech : keynotes internationales, lancements produit, témoignages clients et films de marque pour Atlassian, Movable Ink et Miro. Trois productions en détail, puis le reste du travail par type."),
+    byTypeLabel:   T("The work by type", "Le travail par type"),
+    byTypeH:       T("Five kinds of work, the best of each", "Cinq types de travail, le meilleur de chacun"),
+    roadLabel:     T("The road here", "Le chemin jusqu'ici"),
+    toUpload:      T("Video to upload", "Vidéo à mettre en ligne"),
+    notPublic:     T("Not public on YouTube yet. Placeholder.", "Pas encore publique sur YouTube. Emplacement provisoire."),
+    jumpTo:        T("Jump to a type of work", "Aller à un type de travail"),
+    seeIn:         T("More in Creative Productions →", "Plus dans Productions créatives →"),
+
+    /* ----- SYSTEMS PAGE -------------------------------------------------- */
+    sH:     T("The machine behind the work", "La machine derrière le travail"),
+    sIntro: T("Productions rarely break at the craft. They break at the handoffs: briefs, versions, approvals, reuse. These are the tools, standards, spaces and models I've built to remove that friction, so more people can make good video and the team can focus on the work that needs it.",
+              "Une production casse rarement sur le savoir-faire. Elle casse dans les passages de relais : briefs, versions, validations, réutilisation. Voici les outils, standards, espaces et modèles que j'ai construits pour supprimer ces frictions, afin que plus de personnes puissent faire de bonnes vidéos et que l'équipe se concentre sur ce qui en a besoin."),
+    builtWith:   T("Built with", "Outils"),
+    whatChanged: T("What changed", "Ce qui a changé"),
+
+    /* ----- ABOUT PAGE ---------------------------------------------------- */
+    hH:     T("What I bring to a team", "Ce que j’apporte à une équipe"),
+    hIntro: T("I'm a senior producer for tech companies. I lead keynotes, product launches and customer stories, shape the story inside them, and build the studios, playbooks and tools that let a team make more of them.",
+              "Je suis producteur senior pour des entreprises tech. Je mène keynotes, lancements produit et témoignages clients, je façonne l'histoire qu'ils racontent, et je construis les studios, guides et outils qui permettent à une équipe d'en faire davantage."),
+    aboutP1: T("I've been in video production since 2011 and directing since 2012. I spent five and a half years at Atlassian in San Francisco and Sydney, ran video production at Movable Ink in New York, and since 2020 I've built Miro's brand video practice from the ground up.",
+               "Je travaille dans la production vidéo depuis 2011 et je réalise depuis 2012. J'ai passé cinq ans et demi chez Atlassian à San Francisco et Sydney, dirigé la production vidéo de Movable Ink à New York, et depuis 2020 j'ai construit de zéro la pratique vidéo de marque de Miro."),
+    aboutP2: T("What ties it together: I like being the person who turns an ambitious brief and a fixed date into a plan a crew can actually shoot, and who leaves behind a way of working that makes the next one easier.",
+               "Le fil rouge : j'aime être celui qui transforme un brief ambitieux et une date fixe en un plan qu'une équipe peut réellement tourner, et qui laisse derrière lui une façon de travailler qui rend le projet suivant plus simple."),
+    expLabel: T("Work experience", "Expérience"),
+    expH:     T("Three tech companies\nFifteen years", "Trois entreprises tech\nQuinze ans"),
+    tLabel:   T("Testimonials", "Témoignages"),
+    tH:       T("What people say about me", "Ce que les gens disent de moi"),
+    capLabel: T("Capabilities", "Compétences"),
+    capH:     T("What I bring", "Ce que j'apporte"),
+    howLabel: T("How I work", "Ma façon de travailler"),
+    howH:     T("Four rules I keep", "Quatre règles que je garde"),
+
+    /* ----- CONTACT PAGE --------------------------------------------------- */
+    cH:     T("Let's connect", "Restons en contact"),
+    cIntro: T("Keynotes, launch videos, customer stories, or a production practice that needs building from the inside. I'm looking to join an in-house creative team for the long run, so tell me about yours and where production fits in.",
+              "Keynotes, vidéos de lancement, témoignages clients, ou une organisation de production à construire de l'intérieur. Je cherche à rejoindre durablement une équipe créative interne : parlez-moi de la vôtre et de la place qu'y occupe la production."),
+    cLine1: T("Available in France, the Netherlands,", "Disponible en France, aux Pays-Bas"),
+    cLine2: T("and a few other wonderful corners of Europe.", "et dans quelques autres merveilleux coins d'Europe."),
+
+    /* ----- FOOTER --------------------------------------------------------- */
+    thanks: T("Sam thanks Claude for this site. Claude also thanks Sam, which is nice.",
+              "Sam remercie Claude pour ce site. Claude remercie aussi Sam, ce qui est gentil."),
+    footer: T("Samuel Rollier / production, marketing, and creative systems",
+              "Samuel Rollier / production, marketing et systèmes créatifs")
+  },
+
+  /* ----- HOME PAGE: "Selected productions" -------------------------------
+     Three videos picked from the categories below: [category letter, position]. */
+  homePicks: [["A", 0], ["C", 0], ["B", 0]],
+
+  /* ----- THE WORK BY TYPE (five categories) --------------------------------
+     Each item:  video  = YouTube address, or "" for a "video to upload" placeholder.
+                 desc   = the two lines shown under the player.
+                 stat   = optional strong figure, shown between desc and tags.
+                 stats  = several figures (same place as stat).
+                 body, road, quote, quoteBy = optional longer story, shown under the player.
+                 more   = optional extra link, { url, label }.
+                 short  = optional shorter label for the thumbnail row.
+                 tags   = role labels, using the keys from  tags  above.     */
+  categories: [
+    { n: "A",
+      title: T("Live Events & Keynotes", "Événements live & keynotes"),
+      role:  T("Flagship keynotes and live events for global audiences, produced for the room and for the stream.",
+               "Des keynotes phares et des événements live pour un public international, produits pour la salle comme pour le direct."),
+      items: [
+    { year: "2026", meta: "2026",
+      short: T("Miro Canvas 26", "Miro Canvas 26"),
+      title: T("Miro Canvas 26: Global keynote series", "Miro Canvas 26 : série de keynotes internationales"),
+      desc:  T("San Francisco, London, Sydney, Tokyo, four audiences, one connected experience.",
+               "San Francisco, Londres, Sydney, Tokyo, quatre publics, une seule expérience connectée."),
+      video: "https://www.youtube.com/live/qM-KxCr4I5I",
+      stats: [T("240K+ views", "240K+ vues"), T("10K+ watch hours", "10K+ heures de visionnage"), T("3x the prior year", "3x l'année précédente"), T("Main stage NPS +55", "NPS scène principale +55")],
+      tags: ["lead", "credir", "global"],
+      body: T("Miro's flagship keynote, produced for four live audiences. The brief: beat Canvas 25 with a leaner team. I produced all four shows and partnered on creative direction, leading motion design and reviewing every animation. I designed how one story adapts to four different stage-screen setups, delivered a fully Japanese version for Tokyo, and directed the live-stream recording and a fast post-production flow for social.",
+              "La keynote phare de Miro, produite pour quatre publics en direct. Le brief : faire mieux que Canvas 25 avec une équipe plus réduite. J'ai produit les quatre shows et participé à la direction créative, en pilotant le motion design et en relisant chaque animation. J'ai conçu l'adaptation d'une même histoire à quatre configurations d'écrans, livré une version entièrement japonaise pour Tokyo, et réalisé la captation du live ainsi qu'un flux de postproduction rapide pour les réseaux."),
+      road: T("It builds on Canvas 25 (80K+ YouTube views, directed from the production booth), Canvas 24 (record NPS of 63 digital and 78 in person) and Distributed (2020 to 2022), and on events I've produced since 2012: two Movable Ink Think Summits and five years of Atlassian events.",
+              "Elle s'appuie sur Canvas 25 (80K+ vues YouTube, réalisée depuis la régie), Canvas 24 (NPS record de 63 en ligne et 78 sur place) et Distributed (2020 à 2022), ainsi que sur les événements que je produis depuis 2012 : deux Think Summits pour Movable Ink et cinq ans d'événements Atlassian."),
+      quote: "", quoteBy: "" },
+        { title: T("Miro Canvas & Distributed", "Miro Canvas & Distributed"), meta: "2020 – 2025",
+          video: "https://www.youtube.com/watch?v=0ULVViBpW5o",
+          desc: T("Miro's annual keynote, from the remote-first Distributed years (2020 to 2022) to Canvas 24 and Canvas 25: live demos, a 3D hologram moment for the Treehouse demo, and worldwide livestreams.",
+                  "La keynote annuelle de Miro, des années Distributed à distance (2020 à 2022) à Canvas 24 et Canvas 25 : démos en direct, un hologramme 3D pour la démo Treehouse et des diffusions dans le monde entier."),
+          stats: [T("Canvas 25: 80K+ YouTube views", "Canvas 25 : 80K+ vues YouTube"),
+                  T("Canvas 24: record NPS of 63 digital and 78 in person (past events: 26 to 44)", "Canvas 24 : NPS record de 63 en ligne et 78 sur place (événements précédents : 26 à 44)")],
+          tags: ["lead", "credir", "live"] },
+        { title: T("Movable Ink Think Summit", "Movable Ink Think Summit"), meta: "2018 – 2019",
+          video: "https://www.youtube.com/watch?v=I12ZuxNvQn4",
+          desc: T("Movable Ink's annual customer summit, produced two years in a row.",
+                  "Le sommet client annuel de Movable Ink, produit deux années de suite."),
+          tags: ["exec"] },
+        { title: T("Atlassian Summits", "Atlassian Summits"), meta: "2012 – 2017",
+          video: "",
+          desc: T("Five years of video for Atlassian's Team events, from opening films to keynote content.",
+                  "Cinq ans de vidéo pour les événements Team d'Atlassian, des films d'ouverture aux contenus de keynote."),
+          tags: ["producer", "creative"] }
+      ] },
+
+    { n: "C",
+      title: T("Customer Stories", "Témoignages clients"),
+      role:  T("Customers and partners on camera, telling how they work and what changed for their teams.",
+               "Des clients et partenaires face caméra, qui racontent comment ils travaillent et ce qui a changé pour leurs équipes."),
+      items: [
+    { year: "2026", meta: "2026",
+      short: T("Miro x Endava", "Miro x Endava"),
+      title: T("Miro x Endava: Customer story", "Miro x Endava : témoignage client"),
+      desc:  T("How Endava powers Dava.Flow™, its AI-native delivery approach, with Miro.",
+               "Comment Endava fait tourner Dava.Flow™, son approche de delivery native IA, avec Miro."),
+      video: "https://www.youtube.com/watch?v=6WFSJ1c8bAU",
+      stats: [T("[Result to add]", "[Résultat à ajouter]")],
+      tags: ["lead"],
+      body: T("[To complete: what the story needed to prove, how we found it, how we shot it, and where the film is used.]",
+              "[À compléter : ce que l'histoire devait prouver, comment nous l'avons trouvée, comment nous l'avons tournée, et où le film est utilisé.]"),
+      road: "",
+      quote: "", quoteBy: "" },
+        { title: T("Miro x XPRIZE", "Miro x XPRIZE"), meta: "2025",
+          video: "https://www.youtube.com/watch?v=Y2-QkZ0zs_Y",
+          desc: T("The film that launched Miro's partnership with XPRIZE, internally and externally, on a tight deadline.",
+                  "Le film qui a lancé le partenariat de Miro avec XPRIZE, en interne comme en externe, dans un délai serré."),
+          tags: ["lead"] },
+        { title: T("Miro x WebMD", "Miro x WebMD"),
+          short: T("Miro x WebMD", "Miro x WebMD"), meta: "2024",
+          video: "https://youtu.be/BUkj2ZbsB-I",
+          desc: T("A customer story on how WebMD uses Miro to help medical professionals improve patient care. I directed it and produced it globally.",
+                  "Un témoignage client sur la façon dont WebMD utilise Miro pour aider les professionnels de santé à améliorer la prise en charge des patients. Je l'ai réalisé et produit à l'international."),
+          tags: ["director", "globalprod"] },
+        { title: T("Miro x Twiga", "Miro x Twiga"),
+          short: T("Miro x Twiga", "Miro x Twiga"), meta: "2021",
+          video: "https://youtu.be/jW-HPIZ1E9I",
+          desc: T("A customer story on how Twiga uses Miro to cut through distribution complexities. I produced it remotely.",
+                  "Un témoignage client sur la façon dont Twiga utilise Miro pour simplifier la complexité de sa distribution. Je l'ai produit à distance."),
+          tags: ["remote"] },
+        { title: T("Atlassian x New York Times", "Atlassian x New York Times"),
+          short: T("Atlassian x New York Times", "Atlassian x New York Times"), meta: "2017",
+          video: "https://youtu.be/NpDqt0XTBnk",
+          desc: T("A customer story on how The New York Times works with Jira and Confluence. I produced it, interviewed the customer and directed the shoot.",
+                  "Un témoignage client sur la façon dont le New York Times travaille avec Jira et Confluence. Je l'ai produit, j'ai mené l'interview et réalisé le tournage."),
+          tags: ["lead", "interviewer", "director"] }
+      ] },
+
+    { n: "B",
+      title: T("Product Launches & Updates", "Lancements & nouveautés produit"),
+      role:  T("Launch films, keynotes and digital events that introduce what's new and make it clear in minutes.",
+               "Des films de lancement, keynotes et événements digitaux qui présentent les nouveautés, clairement, en quelques minutes."),
+      items: [
+    { year: "2026", meta: "2026",
+      short: T("Miro Slides", "Miro Slides"),
+      title: T("Miro Slides: Product launch", "Miro Slides : lancement produit"),
+      desc:  T("One launch, a new AI-voiced workflow, and one of LinkedIn's best-performing videos at the time.",
+               "Un lancement, un nouveau workflow avec voix IA, et l'une des vidéos les plus performantes de LinkedIn à l'époque."),
+      video: "https://www.youtube.com/watch?v=jx_gBqcyq_c",
+      stats: [T("One of LinkedIn's top-performing videos at the time", "L'une des vidéos les plus performantes de LinkedIn à l'époque"), T("First launch with AI voiceover", "Premier lancement avec voix off IA")],
+      tags: ["lead", "ai", "partner"],
+      body: T("The launch video for Miro Slides. I built the production team from in-house and external partners and worked with the creative team to push the ambition without breaking the workflow. It was the first time we put AI voiceover into a launch: professional narration without studio delays, and easy re-records when the product changed late. The video became one of LinkedIn's highest-performing at the time, and AI voiceover is now part of how we make launch videos.",
+              "La vidéo de lancement de Miro Slides. J'ai monté l'équipe avec des partenaires internes et externes, et travaillé avec l'équipe créative pour viser haut sans casser le workflow. C'était la première fois que nous utilisions une voix off IA pour un lancement : une narration professionnelle sans délais de studio, et des réenregistrements faciles quand le produit changeait au dernier moment. La vidéo est devenue l'une des plus performantes de LinkedIn à l'époque, et la voix IA fait désormais partie de nos lancements."),
+      road: "",
+      quote: "", quoteBy: "" },
+        { title: T("Miro - Behind the Canvas", "Miro - Behind the Canvas"), meta: "2025",
+          video: "https://youtu.be/2XnfxgemJrM",
+          desc: T("A digital announcement built around live demos only. I picked and briefed the production house, ran speaker readiness, and delivered the master keynote and a highlight film.",
+                  "Une annonce digitale construite uniquement autour de démos en direct. J'ai choisi et briefé la société de production, préparé les intervenants, et livré la keynote master et un film de temps forts."),
+          tags: ["lead", "post"] },
+        { title: T("Miro - What's next", "Miro - What's next"), meta: "2024",
+          video: "https://youtu.be/LGzQPdbxn-M",
+          desc: T("The launch keynote that introduced Miro's Intelligent Canvas and the company's new positioning.",
+                  "La keynote de lancement qui a présenté l'Intelligent Canvas de Miro et le nouveau positionnement de l'entreprise."),
+          stat: T("57K live and on-demand views, 23K+ organic YouTube views",
+                  "57K vues en direct et en replay, 23K+ vues YouTube organiques"),
+          tags: ["lead"] },
+        { title: T("Atlassian Jira + HipChat", "Atlassian Jira + HipChat"), meta: "2015",
+          video: "https://www.youtube.com/watch?v=DlbkBi5JShU",
+          desc: T("A product launch film for Atlassian, showing Jira Service Desk and HipChat working together for support teams.",
+                  "Un film de lancement produit pour Atlassian, qui montre Jira Service Desk et HipChat au service des équipes support."),
+          tags: ["lead", "director"] }
+      ] },
+
+    { n: "D",
+      title: T("Brand & Company Announcements", "Marque & annonces d'entreprise"),
+      role:  T("Films about culture, values, workplaces and programs, made for employees, candidates and partners.",
+               "Des films sur la culture, les valeurs, les lieux de travail et les programmes, pour les employés, les candidats et les partenaires."),
+      items: [
+        { title: T("Miro for Startups", "Miro for Startups"), meta: "2025",
+          video: "https://www.youtube.com/watch?v=qNJcNHJpkhI",
+          desc: T("The program film for Miro for Startups, made with AI-assisted voice and recording tools to sharpen the offer and reach new startups.",
+                  "Le film du programme Miro for Startups, réalisé avec des outils de voix et d'enregistrement assistés par IA pour clarifier l'offre et toucher de nouvelles startups."),
+          tags: ["lead", "ai"] },
+        { title: T("Miro Behaviors", "Miro Behaviors"), meta: "2023 · series of 10",
+          video: "https://youtu.be/itdNU59WcSE",
+          desc: T("Ten films introducing Miro's behaviors to every employee, shot in Amsterdam and San Francisco with the leadership team on camera.",
+                  "Dix films qui présentent les comportements de Miro à chaque employé, tournés à Amsterdam et San Francisco avec l'équipe dirigeante à l'écran."),
+          more: { url: "https://www.youtube.com/playlist?list=PLAG2h8qxEaPIj7e_juCVpiHPqwJh1RTje",
+                  label: T("Watch all 10 videos in the YouTube playlist ↗", "Voir les 10 vidéos dans la playlist YouTube ↗") },
+          stat: T("65% average completion rate across the 10 videos",
+                  "65 % de taux de complétion moyen sur les 10 vidéos"),
+          tags: ["director", "lead"] },
+        { title: T("This is creativity powered by collaboration. Make it yours with a career at Miro.", "La créativité portée par la collaboration. Faites-en la vôtre avec une carrière chez Miro."),
+          short: T("Careers at Miro", "Carrières chez Miro"), meta: "2023",
+          video: "https://youtu.be/hkwCkWIQyfs",
+          desc: T("A Miro brand film on creativity powered by collaboration, inviting people to build their career at Miro.",
+                  "Un film de marque Miro sur la créativité portée par la collaboration, qui invite à construire sa carrière chez Miro."),
+          tags: ["producer"] },
+        { title: T("The value of values at Atlassian", "The value of values at Atlassian"), meta: "2018",
+          video: "https://youtu.be/8xiwyk3ouuI",
+          desc: T("An Atlassian film on the company's values and why they matter to how its teams work.",
+                  "Un film Atlassian sur les valeurs de l'entreprise et leur importance dans le travail de ses équipes."),
+          tags: ["producer"] },
+        { title: T("Atlassian Team Playbook", "Atlassian Team Playbook"), meta: "2017 · series of 10",
+          video: "https://youtu.be/0mK7r_TucuU",
+          desc: T("A video series for Atlassian's Team Playbook: research-based plays any team can run as a workshop, from OKRs and DACI decisions to retrospectives.",
+                  "Une série vidéo pour le Team Playbook d'Atlassian : des exercices fondés sur la recherche que toute équipe peut animer en atelier, des OKR aux décisions DACI en passant par les rétrospectives."),
+          more: { url: "https://www.youtube.com/playlist?list=PLAG2h8qxEaPLmO2GM5yTmWCteMQEMMk6D",
+                  label: T("Watch the other 10 videos in the YouTube playlist ↗", "Voir les 10 autres vidéos dans la playlist YouTube ↗") },
+          tags: ["lead", "director"] }
+      ] }
+  ],
+
+  /* ----- YOUR SYSTEMS (Built for Scale page) ------------------------------ */
+  systems: [
+    { n: "01",
+      kind:  T("AI workflow", "Workflow IA"), since: T("Product launch videos", "Vidéos de lancement produit"),
+      title: T("AI-assisted pre-production", "Préproduction assistée par IA"),
+      ph:    T("Image to add: AI storyboard and animatic frames from a launch video", "Image à ajouter : storyboard et animatique IA d'une vidéo de lancement"),
+      lede: T("An assisted workflow for developing concepts, scripts, storyboards, animatics, music and voiceover for product launch videos. It aligns stakeholders around launch-video best practices early, and lets designers, motion designers and the rest of the creative team start much sooner.",
+              "Un workflow assisté pour développer concepts, scripts, storyboards, animatiques, musique et voix off des vidéos de lancement produit. Il aligne les parties prenantes sur les bonnes pratiques dès le départ, et permet aux designers, motion designers et à toute l'équipe créative de démarrer bien plus tôt."),
+      stack: T("AI-assisted scripting, storyboarding, animatics, music and voiceover, built around launch-video best practices",
+               "Script, storyboard, animatique, musique et voix off assistés par IA, autour des bonnes pratiques des vidéos de lancement"),
+      impact: T("Pre-production moves about 50% faster, and AI voiceover is now part of the live workflow.",
+                "La préproduction avance environ 50 % plus vite, et la voix off IA fait désormais partie du workflow.") },
+
+    { n: "02",
+      kind:  T("Standards", "Standards"), since: T("For teams and vendors", "Pour les équipes et les prestataires"),
+      title: T("Video production guidelines and playbooks", "Guides et playbooks de production vidéo"),
+      ph:    T("Image to add: pages from the video production guidelines", "Image à ajouter : pages du guide de production vidéo"),
+      lede: T("Shared standards for how video gets made, written for colleagues and for outside vendors, so everyone works from the same assets and the same principles. Step-by-step templates in Canva and Screen Studio let anyone in the organization create video from scratch.",
+              "Des standards communs sur la façon de faire de la vidéo, écrits pour les collègues comme pour les prestataires, afin que chacun travaille avec les mêmes assets et les mêmes principes. Des modèles pas à pas sur Canva et Screen Studio permettent à chacun de créer une vidéo de zéro."),
+      stack: T("Video guidelines, vendor briefs, Canva and Screen Studio templates, step-by-step guides",
+               "Guide vidéo, briefs prestataires, modèles Canva et Screen Studio, guides pas à pas"),
+      impact: T("People with no video experience produce consistent, on-brand marketing and product videos.",
+                "Des personnes sans expérience vidéo produisent des vidéos marketing et produit cohérentes et fidèles à la marque.") },
+
+    { n: "03",
+      kind:  T("Spaces", "Espaces"), since: T("Atlassian · Movable Ink · Miro", "Atlassian · Movable Ink · Miro"),
+      title: T("Studios and video spaces", "Studios et espaces vidéo"),
+      ph:    T("Image to add: Amsterdam studio with cyclorama", "Image à ajouter : studio d'Amsterdam avec cyclorama"),
+      lede: T("I've built a video studio at each of the last three tech companies I worked for. At Miro: two full-size studios in Amsterdam and Austin, plus smaller spaces for webinars, podcasts, videocasts, product recordings and demos, with instructions anyone can follow.",
+              "J'ai construit un studio vidéo dans chacune des trois dernières entreprises tech où j'ai travaillé. Chez Miro : deux studios complets à Amsterdam et Austin, et des espaces plus petits pour webinaires, podcasts, vidéocasts, enregistrements et démos produit, avec des instructions que chacun peut suivre."),
+      stack: T("Two 40–80 m² studios with cyclorama (Amsterdam, Austin), smaller recording spaces and bookable pods",
+               "Deux studios de 40 à 80 m² avec cyclorama (Amsterdam, Austin), espaces d'enregistrement et cabines réservables"),
+      impact: T("Teams create high-quality content on their own, cutting production overhead. The studios now also host customer testimonial recordings.",
+                "Les équipes créent seules des contenus de qualité, ce qui réduit les coûts de production. Les studios accueillent aussi des témoignages clients.") },
+
+    { n: "04",
+      kind:  T("Production model", "Modèle de production"), since: T("Amsterdam · San Francisco · London · Sydney · Tokyo", "Amsterdam · San Francisco · Londres · Sydney · Tokyo"),
+      title: T("Global event production models", "Modèles de production d'événements internationaux"),
+      ph:    T("Image to add: screen-configuration plan across four venues", "Image à ajouter : plan des configurations d'écrans sur quatre sites"),
+      lede: T("Production approaches for distributed teams: one video series filmed across Amsterdam and San Francisco with the right vendors for each location, so it feels like one seamless experience. For global events, content designed once and repeated across locations, each with its own layout and technical spec.",
+              "Des approches de production pour des équipes réparties : une même série tournée entre Amsterdam et San Francisco avec les bons prestataires dans chaque ville, pour une expérience fluide. Pour les événements internationaux, des contenus conçus une fois et déclinés sur chaque site, avec sa propre configuration et ses spécifications techniques."),
+      stack: T("Location playbooks, vendor matching per city, content adapted to each venue's screens and spec",
+               "Playbooks par lieu, prestataires choisis par ville, contenus adaptés aux écrans et contraintes de chaque site"),
+      impact: T("Canvas 26 ran in four cities on four screen setups as one experience.",
+                "Canvas 26 s'est déroulé dans quatre villes, sur quatre configurations d'écrans, comme une seule expérience.") },
+
+    { n: "05",
+      kind:  T("Self-serve", "Libre-service"), since: T("Screen Studio · Canva", "Screen Studio · Canva"),
+      title: T("Product demo enablement", "Démos produit en libre-service"),
+      ph:    T("Image to add: recording pod and Screen Studio demo workflow", "Image à ajouter : cabine d'enregistrement et workflow de démo Screen Studio"),
+      lede: T("Recording spaces where, with a flip of a switch, employees turn on light, microphone and webcam to record their screen, plus access to tools like Screen Studio and Canva to start or finish their videos. Together they let people share and produce product demo videos at scale.",
+              "Des espaces d'enregistrement où, d'un simple interrupteur, les employés allument lumière, micro et webcam pour enregistrer leur écran, avec un accès à des outils comme Screen Studio et Canva pour démarrer ou finaliser leurs vidéos. Ensemble, ils permettent de produire et partager des démos produit à grande échelle."),
+      stack: T("One-switch recording rooms, Screen Studio and Canva workflows, step-by-step guides",
+               "Salles d'enregistrement à interrupteur unique, workflows Screen Studio et Canva, guides pas à pas"),
+      impact: T("Product marketers now use the Screen Studio demo workflow, so demos come from the people who know the product best.",
+                "Les product marketers utilisent désormais le workflow de démo Screen Studio : les démos viennent de ceux qui connaissent le mieux le produit.") }
+  ],
+
+  /* ----- WORK HISTORY ----------------------------------------------------- */
+  experience: [
+    { period: T("Jul 2020 – Jan 2027", "Juil. 2020 – janv. 2027"),
+      role: T("Brand Production Manager", "Brand Production Manager"),
+      org:  T("Miro, Amsterdam", "Miro, Amsterdam"),
+      lines: [
+        T("Built Miro's brand video team and production practice from the start.",
+          "A construit dès le départ l'équipe et la pratique de production vidéo de marque de Miro."),
+        T("Lead producer on the Canvas keynotes, product launches, announcements and customer stories.",
+          "Producteur principal des keynotes Canvas, des lancements produit, des annonces et des témoignages clients."),
+        T("Built two full-size studios (Amsterdam, Austin), self-serve recording pods and video playbooks.",
+          "A construit deux studios complets (Amsterdam, Austin), des cabines d'enregistrement en libre-service et des guides vidéo.")] },
+
+    { period: T("Jun 2018 – Feb 2020", "Juin 2018 – févr. 2020"),
+      role: T("Video Production Manager", "Video Production Manager"),
+      org:  T("Movable Ink, New York", "Movable Ink, New York"),
+      lines: [
+        T("Executive producer of Think Summit, two years running.", "Producteur exécutif du Think Summit, deux années de suite."),
+        T("Lead producer and director on product videos, including the augmented reality launch.",
+          "Producteur principal et réalisateur de vidéos produit, dont le lancement de la réalité augmentée."),
+        T("Built the company's video studio.", "A construit le studio vidéo de l'entreprise.")] },
+
+    { period: T("Feb 2012 – Jul 2017", "Févr. 2012 – juil. 2017"),
+      role: T("Video Production Manager", "Video Production Manager"),
+      org:  T("Atlassian, San Francisco & Sydney", "Atlassian, San Francisco & Sydney"),
+      lines: [
+        T("Producer and creative on five years of Atlassian Team events.",
+          "Producteur et créatif sur cinq années d'événements Team d'Atlassian."),
+        T("Lead producer and director on product launches and the Team Playbook series.",
+          "Producteur principal et réalisateur de lancements produit et de la série Team Playbook."),
+        T("Built the company's video studio.", "A construit le studio vidéo de l'entreprise.")] }
+  ],
+
+  /* ----- TESTIMONIALS ----------------------------------------------------
+     ----------------------------------------------------------------------- */
+  testimonials: [
+    { quote: T("It was reassuring to have Sam's production and creative expertise to execute strongly under pressure. I can't see Miro executing our most important productions without him.",
+               "C'était rassurant de pouvoir compter sur l'expertise de Sam en production et en création pour exécuter avec force sous pression. Je ne vois pas Miro réaliser ses productions les plus importantes sans lui."),
+      name: T("Tom Smith", "Tom Smith"), role: T("Head of Product Marketing, Miro", "Head of Product Marketing, Miro"), past: "", date: T("2026", "2026") },
+    { quote: T("Since this was a new 'muscle' for Miro to build, Sam's leadership was instrumental in getting us across the finish line.",
+               "Comme c'était un nouveau « muscle » à développer pour Miro, le leadership de Sam a été déterminant pour franchir la ligne d'arrivée."),
+      name: T("Dominik Katz", "Dominik Katz"), role: T("AI Transformation Lead, Miro", "AI Transformation Lead, Miro"), past: "", date: T("2025", "2025") },
+    { quote: T("Sam combines extensive video-marketing experience with a keen producer’s eye for great stories and capturing the best moments. He adapts when plans change and confidently takes projects of any scale from technical setup to final stage.",
+               "Sam allie une solide expérience du marketing vidéo à un vrai regard de producteur pour les belles histoires et les meilleurs moments. Il s'adapte quand les plans changent et mène avec assurance des projets de toute taille, de l'installation technique jusqu'à la scène finale."),
+      name: T("Jason Klein", "Jason Klein"), role: T("Director of Corporate Marketing, Movable Ink", "Director of Corporate Marketing, Movable Ink"), past: "", date: T("Feb 2020", "Févr. 2020") }
+  ],
+
+  /* ----- SKILL TAGS ------------------------------------------------------- */
+  capabilities: [
+    T("Executive production", "Production exécutive"),
+    T("Keynotes & live shows", "Keynotes & shows live"),
+    T("Product launch video", "Vidéo de lancement produit"),
+    T("Customer stories", "Témoignages clients"),
+    T("Directing", "Réalisation"),
+    T("Creative direction", "Direction créative"),
+    T("AI-assisted production", "Production assistée par IA"),
+    T("Video studio design", "Conception de studios vidéo"),
+    T("Production playbooks", "Guides de production"),
+    T("Localization", "Localisation"),
+    T("Vendor hiring & crew building", "Sélection des prestataires & constitution d'équipes"),
+    T("Budgeting & scoping", "Budget & cadrage")
+  ],
+
+  /* ----- THE THREE THINGS YOU DO ------------------------------------------ */
+  disciplines: [
+    { n: "01", t: T("Story", "Histoire"),
+      d: T("Shaping it so it says something true about the people in it.",
+           "La façonner pour qu'elle dise quelque chose de vrai sur les personnes qu'elle raconte.") },
+    { n: "02", t: T("Production", "Production"),
+      d: T("Running it so it lands on time, on budget and in one piece.",
+           "La mener pour qu'elle arrive à temps, dans le budget et en un seul morceau.") },
+    { n: "03", t: T("Systems", "Systèmes"),
+      d: T("Designing how the team works so the next one is easier than the last.",
+           "Concevoir la façon dont l'équipe travaille pour que le prochain projet soit plus simple que le précédent.") }
+  ],
+
+  /* ----- HOW YOU WORK (kept for later; not shown at the moment) ---------- */
+  principles: [
+    { n: "01", t: T("Decide early, cheaply", "Décider tôt, à moindre coût"),
+      d: T("Most expensive problems on a shoot were decisions nobody made three weeks earlier.",
+           "Les problèmes les plus coûteux d'un tournage sont souvent des décisions que personne n'a prises trois semaines plus tôt.") },
+    { n: "02", t: T("Protect the craft", "Protéger le savoir-faire"),
+      d: T("Systems exist so the crew can spend its attention on the frame, not the paperwork.",
+           "Les systèmes existent pour que l'équipe se concentre sur le cadre, pas sur la paperasse.") },
+    { n: "03", t: T("One story, many surfaces", "Une histoire, plusieurs supports"),
+      d: T("If the story only works at full length, it isn't finished yet.",
+           "Si l'histoire ne fonctionne qu'en version longue, elle n'est pas encore terminée.") },
+    { n: "04", t: T("Calm sets make good films", "Les plateaux calmes font de bons films"),
+      d: T("Clarity about who decides what is a creative tool, not an admin one.",
+           "Savoir clairement qui décide de quoi est un outil créatif, pas administratif.") }
+  ],
+
+  /* ----- HOW PEOPLE REACH YOU --------------------------------------------- */
+  links: [
+    { label: T("Email", "E-mail"),  value: "samuel.rollier@gmail.com",
+      href: "mailto:samuel.rollier@gmail.com", target: "_self" },
+    { label: T("LinkedIn", "LinkedIn"), value: "linkedin.com/in/sam-rollier",
+      href: "https://www.linkedin.com/in/sam-rollier", target: "_blank" },
+    { label: T("YouTube", "YouTube"),   value: "youtube.com/@SamuelRollier",
+      href: "https://www.youtube.com/@SamuelRollier", target: "_blank" }
+  ]
+};
+
+/* ==========================================================================
+   END OF YOUR CONTENT.
+   You don't need to read or change anything below this line.
+   ========================================================================== */
+
+var PAGES = ["home", "production", "systems", "about", "contact"];
+var state = { page: "home", lang: "en" };
+
+/* THEME: the page always opens in light mode, for everyone, every time.
+   The Dark button still works — it just doesn't carry over to the next visit.
+
+   To make the browser remember a visitor's choice instead, uncomment the
+   line below (and the matching save line further down, marked REMEMBER). */
+// try { var st = localStorage.getItem("sr-theme"); if (st === "dark" || st === "light") document.documentElement.setAttribute("data-theme", st); } catch (e) {}
+
+/* LANGUAGE: English by default, and a returning visitor gets what they chose.
+   A web address containing #fr always wins, so French links work for everyone. */
+try { var sl = localStorage.getItem("sr-lang"); if (sl === "en" || sl === "fr") state.lang = sl; } catch (e) {}
+
+/* Web addresses:   #about   is English      #fr/about   is French
+   Share the French site with:  yoursite.com/#fr
+
+   A trailing  :id  jumps to one project, e.g.  #production:prod-03      */
+function parseHash() {
+  var h = (location.hash || "").replace(/^#/, "");
+  if (!h) return null;
+  var lang = "en", rest = h;                  // no prefix means English
+  var m = h.match(/^(fr|en)(?:\/(.*))?$/);
+  if (m) { lang = m[1]; rest = m[2] || "home"; }
+  var bits = rest.split(":");
+  var page = bits[0];
+  if (PAGES.indexOf(page) < 0) return null;   // ignore other anchors, e.g. #main
+  return { lang: lang, page: page, anchor: bits[1] || null };
+}
+
+function hrefFor(page, lang, anchor) {
+  lang = lang || state.lang;
+  return "#" + (lang === "fr" ? "fr/" : "") + page + (anchor ? ":" + anchor : "");
+}
+
+/* Lands just below the fixed header rather than hiding under it. */
+function scrollToAnchor(id) {
+  var el = id && document.getElementById(id);
+  if (!el) { window.scrollTo(0, 0); return; }
+  var navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--nav-h"), 10) || 64;
+  var bar = document.querySelector(".catnav");
+  if (bar && getComputedStyle(bar).position === "sticky") navH += bar.offsetHeight;
+  window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - navH - 16));
+}
+
+function L(v) {
+  if (v === null || v === undefined) return v;
+  if (typeof v === "object" && Object.prototype.toString.call(v.__t) === "[object Array]") return L(v.__t[state.lang === "fr" ? 1 : 0]);
+  return v;
+}
+function esc(s) {
+  return String(s === undefined || s === null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function t(key) { return esc(L(CONTENT.ui[key])); }
+
+var MONO = "'JetBrains Mono',ui-monospace,monospace";
+
+/* An image, or a labelled placeholder box if none has been set.
+   `scale` shrinks the picture inside its frame — 0.92 means 8% smaller. */
+function slot(src, label, shape, radius, fit, scale) {
+  var br = shape === "circle" ? "999px" : shape === "rounded" ? (radius || 8) + "px" : "0";
+  if (src) {
+    var sc = scale && scale !== 1 ? ";transform:scale(" + scale + ")" : "";
+    return '<img src="' + esc(src) + '" alt="' + esc(label) + '" loading="lazy" decoding="async" ' +
+      'style="position:absolute;inset:0;width:100%;height:100%;object-fit:' + (fit || "cover") + ';border-radius:' + br + ';display:block' + sc + '">';
+  }
+  return '<div class="img-ph" role="img" aria-label="' + esc(label) + '" style="border-radius:' + br + '"><span>' + esc(label) + '</span></div>';
+}
+
+/* ---------------------------------------------------- Pictures and video */
+
+var VIDEO_RE = /\.(mp4|webm|mov|m4v)(\?|#|$)/i;
+var YT_RE = /(?:youtube\.com\/(?:watch\?v=|embed\/|live\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/;
+
+/* Pull the id out of any normal YouTube address you might paste. */
+function youtubeId(src) {
+  var m = (src || "").match(YT_RE);
+  return m ? m[1] : null;
+}
+
+function isVideo(src) { return VIDEO_RE.test(src || "") || !!youtubeId(src); }
+
+/* YouTube's own still, used as the poster on the page. Full resolution isn't
+   available for every video, so fall back to the one that always is. */
+function ytPoster(id) { return "https://img.youtube.com/vi/" + id + "/maxresdefault.jpg"; }
+function ytPosterFallback(id) { return "https://img.youtube.com/vi/" + id + "/hqdefault.jpg"; }
+
+/* Accepts a list, or a single filename, and drops the empty slots. */
+function mediaList(v) {
+  if (!v) return [];
+  if (typeof v === "string") return v ? [v] : [];
+  return v.filter(function (x) { return typeof x === "string" && x !== ""; });
+}
+
+/* Every gallery on the page, so the viewer knows what to page through. */
+var GALLERIES = {};
+
+function media(src, label, fit) {
+  var yt = youtubeId(src);
+  if (yt) {
+    /* A still image, not an iframe. Eight embeds on one page would make it
+       crawl; the real player loads when the visitor clicks. */
+    return '<img src="' + ytPoster(yt) + '" alt="' + esc(label) + '" loading="lazy" decoding="async" ' +
+      'onerror="this.onerror=null;this.src=\'' + ytPosterFallback(yt) + '\'" ' +
+      'style="position:absolute;inset:0;width:100%;height:100%;object-fit:' + (fit || "cover") + ';display:block">';
+  }
+  if (VIDEO_RE.test(src || "")) {
+    return '<video src="' + esc(src) + '" muted playsinline preload="metadata" ' +
+      'style="position:absolute;inset:0;width:100%;height:100%;object-fit:' + (fit || "cover") + ';display:block"></video>';
+  }
+  return slot(src, label, "rect", 0, fit);
+}
+
+/**
+ * The big 16:9 frame plus its thumbnail strip.
+ * `id` ties the two together so the viewer knows which set it is paging through.
+ */
+function gallery(id, list, label, inner, aspect) {
+  list = mediaList(list);
+  GALLERIES[id] = list;
+  var has = list.length > 0;
+
+  var frame =
+    '<div data-reveal style="position:relative;width:100%;aspect-ratio:' + (aspect || "16/9") + ';border-radius:4px;overflow:hidden;background:var(--surface2);box-shadow:var(--shadow)"' +
+      (has ? ' class="openable' + (isVideo(list[0]) ? ' is-video' : '') + '" data-gallery="' + id + '" data-index="0" role="button" tabindex="0" aria-label="' + esc(label) + ' — open full screen"' : '') + '>' +
+      '<div style="position:absolute;inset:0">' +
+        (has ? media(list[0], label, "contain") : slot("", label, "rect", 0, "contain")) +
+      '</div>' +
+      (inner || "") +
+    '</div>';
+
+  if (list.length < 2) return frame;
+
+  var thumbs = list.slice(1).map(function (src, i) {
+    var yt = youtubeId(src);
+    var inner;
+    if (yt) {
+      inner = '<img src="' + ytPoster(yt) + '" alt="" loading="lazy" decoding="async" ' +
+              'onerror="this.onerror=null;this.src=\'' + ytPosterFallback(yt) + '\'">';
+    } else if (VIDEO_RE.test(src)) {
+      inner = '<video src="' + esc(src) + '" muted playsinline preload="metadata"></video>';
+    } else {
+      inner = '<img src="' + esc(src) + '" alt="" loading="lazy" decoding="async">';
+    }
+    return '<button type="button" data-gallery="' + id + '" data-index="' + (i + 1) + '"' +
+      (isVideo(src) ? ' class="is-video"' : '') +
+      ' aria-label="' + esc(label) + ' — picture ' + (i + 2) + ' of ' + list.length + '">' +
+      inner + '</button>';
+  }).join("");
+
+  /* Thumbnails keep the same shape as the big frame above them. */
+  return frame + '<div class="thumbs" data-reveal style="--thumb-ar:' + (aspect || "16/9") + '">' + thumbs + '</div>';
+}
+
+/* Alternates left/right across a list, like the original design. */
+function dirOf(i) { return i % 2 ? "row-reverse" : "row"; }
+
+/* -------------------------------------------------------------- Header */
+function renderHeader() {
+  var nav = PAGES.slice(1).map(function (p) {
+    var on = p === state.page;
+    return '<a class="navlink' + (on ? ' is-active' : '') + '" href="' + hrefFor(p) + '"' + (on ? ' aria-current="page"' : '') +
+      ' style="position:relative;background:none;border:0;cursor:pointer;font-family:inherit;font-size:0.875rem;letter-spacing:0.01em;padding:0.625rem 0.75rem;text-decoration:none;color:' +
+      (on ? "var(--text)" : "var(--muted)") + ';font-weight:' + (on ? 500 : 400) + '"><span class="label" data-text="' + esc(L(CONTENT.ui.nav[p])) + '">' + esc(L(CONTENT.ui.nav[p])) + '</span>' +
+      '<span class="bar" aria-hidden="true" style="position:absolute;left:0.75rem;right:0.75rem;bottom:11px;height:2px;border-radius:2px;background:linear-gradient(90deg,#4ADE80,#20D4BF,#FACC15)"></span></a>';
+  }).join("");
+
+  var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  var otherLang = state.lang === "en" ? "fr" : "en";
+
+  return '<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1280px) minmax(auto,1fr);align-items:center">' +
+    '<div aria-hidden="true"></div>' +
+    '<div style="min-width:0;padding:0.75rem 1.5rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem 2rem">' +
+      '<a class="brand btn-fill" href="' + hrefFor("home") + '" style="background:none;border:0;padding:0.5rem 0;cursor:pointer;color:var(--text);font-family:inherit;display:flex;align-items:baseline;gap:0.75rem;text-decoration:none">' +
+        '<span class="brand-name" style="font-size:1.5rem;font-weight:700;letter-spacing:-0.02em;line-height:1.1">' + esc(CONTENT.name) + '</span></a>' +
+      '<nav aria-label="Main" style="display:flex;flex-wrap:wrap;align-items:center;gap:0.25rem">' + nav + '</nav>' +
+    '</div>' +
+    '<div style="display:flex;justify-content:flex-end;gap:0.375rem;padding:0.75rem 1.25rem 0.75rem 0.5rem">' +
+      '<button type="button" class="pill" data-act="theme" aria-label="' + t("themeAria") + '" aria-pressed="' + isDark + '" ' +
+        'style="background:transparent;border:1.5px solid var(--line2);border-radius:999px;cursor:pointer;font-family:' + MONO + ';font-size:0.75rem;color:var(--muted);padding:0.375rem 0.75rem">' +
+        (isDark ? t("light") : t("dark")) + '</button>' +
+      '<a class="pill" href="' + hrefFor(state.page, otherLang) + '" hreflang="' + otherLang + '" aria-label="' + t("langAria") + '" ' +
+        'style="display:flex;gap:0.25rem;background:transparent;border:1.5px solid var(--line2);border-radius:999px;cursor:pointer;font-family:' + MONO + ';font-size:0.75rem;color:var(--muted);padding:0.375rem 0.75rem;text-decoration:none">' +
+        '<span style="color:' + (state.lang === "en" ? "var(--text)" : "var(--muted)") + ';font-weight:' + (state.lang === "en" ? 600 : 400) + '">EN</span>' +
+        '<span aria-hidden="true">/</span>' +
+        '<span style="color:' + (state.lang === "fr" ? "var(--text)" : "var(--muted)") + ';font-weight:' + (state.lang === "fr" ? 600 : 400) + '">FR</span></a>' +
+    '</div></div>';
+}
+
+/* -------------------------------------------------------------- Footer */
+function renderFooter() {
+  return '<div style="max-width:1280px;margin:0 auto;padding:1.5rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.75rem 2rem;font-family:' + MONO + ';font-size:0.75rem;color:var(--muted)">' +
+    '<span>' + t("footer") + '</span>' +
+    '<span style="display:flex;flex-wrap:wrap;gap:0.25rem 1rem"><span>' + t("thanks") + '</span><span>© ' + new Date().getFullYear() + '</span></span></div>';
+}
+
+/* ---------------------------------------------------------------- Home */
+/* "What people say about me": shown on the home page. */
+function testimonialsSection() {
+  var quotes = CONTENT.testimonials.map(function (q, i) {
+    return '<figure data-reveal style="margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem;padding:clamp(1.5rem,2.5vw,2rem);border:1px solid var(--line);border-radius:4px;background:color-mix(in srgb, var(--surface) 70%, transparent)">' +
+      '<blockquote style="margin:0;font-size:clamp(1.0625rem,1.5vw,1.25rem);line-height:1.5;letter-spacing:-0.01em;font-style:italic;text-wrap:pretty">“' + esc(L(q.quote)).replace(/\[\[/g, '<span class="q-hl">').replace(/\]\]/g, '</span>') + '”</blockquote>' +
+      '<figcaption style="display:flex;align-items:center;gap:0.875rem;padding-top:1rem;border-top:1px solid var(--line)">' +
+        '<span style="flex:0 0 3.6rem;position:relative;width:3.6rem;height:3.6rem;border-radius:999px;overflow:hidden;background:var(--surface2)">' + slot(CONTENT.images.testimonials[i], "Photo", "circle", 0, "cover") + '</span>' +
+        '<span style="display:flex;flex-direction:column;gap:0.125rem;min-width:0">' +
+          '<span style="font-weight:600;font-size:0.9375rem">' + esc(L(q.name)) + '</span>' +
+          L(q.role).split(/,\s*(?=[^,]*$)/).map(function (part, i, parts) { var txt = (i === parts.length - 1 && L(q.date)) ? part + ", " + L(q.date) : part; return '<span style="font-family:' + MONO + ';font-size:0.75rem;color:var(--muted)">' + esc(txt) + '</span>'; }).join("") +
+          (L(q.past) ? '<span style="font-family:' + MONO + ';font-size:0.75rem;color:var(--muted)">' + esc(L(q.past)) + '</span>' : '') +
+          '</span></figcaption></figure>';
+  }).join("");
+  return '<section style="border-top:1px solid var(--line)"><div style="max-width:1280px;margin:0 auto;padding:clamp(4rem,8vw,8rem) 1.5rem">' +
+      '<h2 data-reveal style="margin:0 0 clamp(2rem,4vw,3rem);font-size:clamp(2rem,3.4vw,2.875rem);font-weight:700;line-height:1.1;letter-spacing:-0.03em;text-wrap:balance">' + t("tH") + '</h2>' +
+      '<div class="quotes-grid">' + quotes + '</div></div></section>';
+}
+
+function pageHome() {
+  var img = CONTENT.images;
+
+  var prod = CONTENT.homePicks.map(function (r, i) {
+    var c = catByLetter(r[0]), p = c && c.items[r[1]];
+    if (!p) return "";
+    var n = ("0" + (i + 1)).slice(-2);
+    var href = hrefFor("production", null, "cat-" + c.n);
+    return '<article style="display:flex;flex-wrap:wrap;flex-direction:' + dirOf(i) + ';align-items:center;gap:2rem clamp(2rem,5vw,5rem)">' +
+      '<div data-reveal style="flex:1.4 1 440px;min-width:0"><div class="vplayer">' + playerInner(p, L(p.title), false) + '</div></div>' +
+      '<div style="flex:1 1 320px;min-width:0">' +
+        '<p data-reveal style="margin:0 0 1rem;font-family:' + MONO + ';font-size:0.75rem;color:var(--muted)">' + esc(L(c.title)) + '</p>' +
+        '<h3 data-reveal style="margin:0 0 1rem;font-size:clamp(1.625rem,2.6vw,2.25rem);font-weight:700;line-height:1.1;letter-spacing:-0.025em;text-wrap:balance"><a href="' + href + '" style="color:inherit;text-decoration:none">' + esc(L(p.title)) + '</a></h3>' +
+        '<p data-reveal style="margin:0 0 1.25rem;max-width:52ch;color:var(--muted);text-wrap:pretty">' + esc(L(p.desc)) + '</p>' +
+        '<div data-reveal class="chips" style="margin-bottom:1.25rem">' + tagChips(p.tags) + '</div>' +
+      '</div></article>';
+  }).join("");
+
+  return '<section style="max-width:1280px;margin:0 auto;padding:clamp(3rem,7vw,6rem) 1.5rem clamp(4rem,8vw,8rem);display:flex;flex-wrap:wrap;align-items:center;gap:clamp(3rem,6vw,6rem)">' +
+    '<div style="flex:1 1 420px;min-width:0">' +
+      '<h1 data-reveal style="margin:0 0 1.5rem;max-width:12ch;font-size:clamp(2.5rem,5vw,4rem);font-weight:700;line-height:1.04;letter-spacing:-0.035em;text-wrap:balance">' + t("whoH") + '</h1>' +
+      '<p data-reveal style="margin:0 0 1.5rem;max-width:30ch;font-size:clamp(1.25rem,2vw,1.625rem);font-weight:600;line-height:1.3;letter-spacing:-0.02em;text-wrap:balance">' + t("whoSub") + '</p>' +
+      '<p data-reveal style="margin:0 0 2.5rem;max-width:52ch;font-size:1.0625rem;line-height:1.6;color:var(--muted);text-wrap:pretty">' + t("who1") + '</p>' +
+      '<div data-reveal style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-bottom:3rem">' +
+        '<a class="btn-primary btn-fill" href="' + hrefFor("production") + '" style="display:inline-block;background:var(--accent);color:var(--on-accent);border:0;border-radius:0.75rem;padding:0.875rem 1.375rem;font-family:inherit;font-size:0.9375rem;font-weight:600;cursor:pointer;text-decoration:none"><span>' + t("ctaWork") + '</span></a>' +
+        '<a class="btn-ghost btn-fill" href="' + hrefFor("systems") + '" style="display:inline-block;background:transparent;color:var(--text);border:1.5px solid var(--line2);border-radius:0.75rem;padding:0.875rem 1.375rem;font-family:inherit;font-size:0.9375rem;font-weight:600;cursor:pointer;text-decoration:none"><span>' + t("ctaScale") + '</span></a>' +
+      '</div>' +
+      '<div data-reveal style="display:flex;flex-wrap:wrap;align-items:baseline;gap:0.5rem 2.5rem;font-family:' + MONO + ';font-size:0.75rem;line-height:1.5">' +
+        '<span>' + t("mBasedV") + '</span><span style="color:var(--muted)">' + t("mPracticeV") + '</span></div>' +
+    '</div>' +
+
+    '<div style="flex:1 1 400px;min-width:0;position:relative;padding:2.5rem 0 4rem">' +
+      '<div style="position:absolute;top:0;right:-1.5rem;width:clamp(200px,24vw,280px);height:clamp(200px,22vw,260px);z-index:3">' +
+        '<div data-par="-0.10" style="position:absolute;top:0;right:calc(clamp(5rem,9vw,7rem) + 5px);z-index:2;width:clamp(99px,11.7vw,135px);aspect-ratio:1;rotate:-8deg;background:#FFFFFF;border:1px solid var(--line);border-radius:14px;box-shadow:var(--lift);padding:0.625rem;box-sizing:border-box">' + slot(img.heroLogo1, "Logo 1", "rounded", 8, "contain", 0.92) + '</div>' +
+        '<div data-par="-0.14" style="position:absolute;top:calc(-1.25rem - 5px);right:0;z-index:3;width:clamp(76px,9vw,104px);aspect-ratio:1;rotate:6deg;background:#FFFFFF;border:1px solid var(--line);border-radius:14px;box-shadow:var(--lift);padding:0.625rem;box-sizing:border-box">' + slot(img.heroLogo2, "Logo 2", "rounded", 8, "contain") + '</div>' +
+        '<div data-par="-0.07" style="position:absolute;top:calc(clamp(4.5rem,8vw,6rem) + 5px);right:calc(clamp(1.5rem,3vw,2.5rem) + 5px);z-index:1;width:clamp(61px,7.2vw,83px);aspect-ratio:1;rotate:-3deg;background:#FFFFFF;border:1px solid var(--line);border-radius:14px;box-shadow:var(--lift);padding:0.625rem;box-sizing:border-box">' + slot(img.heroLogo3, "Logo 3", "rounded", 8, "contain") + '</div>' +
+      '</div>' +
+      '<div data-par="-0.06" aria-hidden="true" style="position:absolute;top:-2rem;left:-2.5rem;right:-3rem;bottom:-1rem;pointer-events:none;-webkit-mask-image:radial-gradient(closest-side,#000 45%,transparent);mask-image:radial-gradient(closest-side,#000 45%,transparent)">' +
+        '<div class="aurora" data-depth="1.6" style="--aur-o:.9;overflow:visible"><i></i><i></i><i></i></div></div>' +
+      '<div style="position:relative;width:100%;aspect-ratio:4/5;max-height:640px;border-radius:4px;overflow:hidden;background:var(--surface2);box-shadow:var(--shadow)">' + slot(img.heroPhoto, "Drop a photo: on set or portrait, 4:5", "rect", 0, "cover") + '</div>' +
+      /* A deeper tint than the small tag above it: this box carries real
+         paragraph text, and the accent label needs something to sit against. */
+      '<div data-par="0.08" style="position:absolute;left:1rem;bottom:1.25rem;max-width:300px;background:rgba(255,255,255,.07);color:#15161C;border:1px solid rgba(255,255,255,.5);border-radius:16px;box-shadow:0 10px 34px rgba(0,0,0,.14), inset 0 1px 0 rgba(255,255,255,.6);backdrop-filter:blur(24px) saturate(260%) contrast(1.04);-webkit-backdrop-filter:blur(24px) saturate(260%) contrast(1.04);padding:1.125rem 1.25rem">' +
+        '<p style="margin:0 0 0.5rem;font-family:' + MONO + ';font-size:0.6875rem;letter-spacing:0.04em;color:#15803D">' + t("figLabel") + '</p>' +
+        '<p style="margin:0;font-size:0.875rem;line-height:1.55">' + t("figText") + '</p></div>' +
+    '</div></section>' +
+
+    testimonialsSection() +
+
+    '<section style="border-top:1px solid var(--line)"><div style="max-width:1280px;margin:0 auto;padding:clamp(4rem,8vw,8rem) 1.5rem">' +
+      '<div data-reveal style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:clamp(2.5rem,5vw,4rem)">' +
+        '<div><h2 style="margin:0;font-size:clamp(2rem,3.4vw,2.875rem);font-weight:700;line-height:1.1;letter-spacing:-0.03em;text-wrap:balance">' + t("prodH") + '</h2>' +
+        '<a class="link-more to-prod" href="' + hrefFor("production") + '" style="display:inline-block;margin-top:.75rem;font-size:0.875rem;font-weight:500;color:var(--accent-ink);text-decoration:none">' + t("seeIn") + '</a></div></div>' +
+      '<div style="display:flex;flex-direction:column;gap:clamp(4rem,8vw,7rem)">' + prod + '</div></div></section>' +
+
+
+    '<section style="border-top:1px solid var(--line)"><div style="max-width:1280px;margin:0 auto;padding:clamp(4rem,8vw,8rem) 1.5rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;text-align:center;gap:1.5rem 2.5rem">' +
+      '<h2 data-reveal style="margin:0;font-size:clamp(2rem,4vw,3.25rem);font-weight:700;line-height:1.1;letter-spacing:-0.035em">' + t("ctaH") + '</h2>' +
+      /* data-reveal sits on the wrapper, not the link. On the link it would set
+         its own transform and transition on the way in, and those outrank the
+         button's hover styling — which is why this button behaved differently
+         from "See the work". */
+      '<span data-reveal style="display:flex">' +
+        '<a class="btn-primary is-cta btn-fill" href="' + hrefFor("contact") + '" style="display:inline-block;background:var(--accent);color:var(--on-accent);border:0;border-radius:0.75rem;padding:0.875rem 1.375rem;font-family:inherit;font-size:0.9375rem;font-weight:600;cursor:pointer;text-decoration:none"><span>' + t("ctaBtn") + '</span></a></span>' +
+    '</div></section>';
+}
+
+/* ------------------------------------------------------- Inline video */
+
+/* YouTube's own player, embedded directly on the page.
+   YouTube only plays an embedded video when the page has a real web address
+   (http:// or https://). It identifies the page through its address, so the
+   page sends it, and passes it again as "origin" below. A file opened straight
+   from a computer (file://) has no address, and YouTube answers with Error 153. */
+function hasVideo(it) { return !!(it && youtubeId(it.video)); }
+
+function embedSrc(it, autoplay) {
+  var origin = /^https?:$/.test(location.protocol) ? "&origin=" + encodeURIComponent(location.origin) : "";
+  return "https://www.youtube-nocookie.com/embed/" + youtubeId(it.video) +
+    "?rel=0&playsinline=1" + (autoplay ? "&autoplay=1" : "") + origin;
+}
+
+function ytFrame(it, title, autoplay) {
+  return '<iframe src="' + esc(embedSrc(it, autoplay)) + '" title="' + esc(title) + '"' +
+    (autoplay ? '' : ' loading="lazy"') +
+    ' referrerpolicy="strict-origin-when-cross-origin" allowfullscreen' +
+    ' allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"></iframe>';
+}
+
+/* The player box: YouTube's player, or a labelled placeholder for a video not online yet. */
+function playerInner(it, title, autoplay) {
+  if (hasVideo(it)) return ytFrame(it, title, autoplay);
+  return '<div class="img-ph vid-ph"><span><b>' + t("toUpload") + '</b><br>' + esc(title) + '<br><i>' + t("notPublic") + '</i></span></div>';
+}
+
+function tagChips(keys) {
+  return (keys || []).map(function (k) {
+    var v = CONTENT.tags[k];
+    return '<span class="chip">' + esc(L(v !== undefined ? v : k)) + '</span>';
+  }).join("");
+}
+
+/* --------------------------------------------------------- Productions */
+
+function catByLetter(n) {
+  for (var i = 0; i < CONTENT.categories.length; i++) if (CONTENT.categories[i].n === n) return CONTENT.categories[i];
+  return null;
+}
+
+/* Beside the player: what the video is, its figures and my roles. */
+function captionHTML(it) {
+  var more = it.more
+    ? '<a class="link-more yt-link cap-more" href="' + esc(it.more.url) + '" target="_blank" rel="noopener noreferrer">' + esc(L(it.more.label)) + '</a>'
+    : '';
+  var figs = (it.stats || []).concat(it.stat ? [it.stat] : []).map(L).filter(Boolean);
+  var stats = figs.length
+    ? '<ul class="cap-stats">' + figs.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join("") + '</ul>'
+    : '';
+  return '<p class="cap-meta">' + esc(L(it.meta)) + '</p>' +
+    '<h3 class="cap-title">' + esc(L(it.title)) + '</h3>' +
+    '<p class="cap-desc">' + esc(L(it.desc)) + '</p>' + more + stats +
+    '<div class="chips">' + tagChips(it.tags) + '</div>';
+}
+
+/* Under the player, for the projects with a longer story. */
+function storyHTML(it) {
+  if (!L(it.body)) return "";
+  return '<div class="cap-story">' +
+    '<p class="fs-lede">' + esc(L(it.body)) + '</p>' +
+    (L(it.road) ? '<p class="fs-road"><span class="eyebrow" style="display:block;margin-bottom:.375rem">' + t("roadLabel") + '</span>' + esc(L(it.road)) + '</p>' : '') +
+    (L(it.quote) ? '<figure class="fs-quote"><blockquote>“' + esc(L(it.quote)) + '”</blockquote><figcaption>' + esc(L(it.quoteBy)) + '</figcaption></figure>' : '') +
+  '</div>';
+}
+
+function categoryHTML(c, ci) {
+  var first = c.items[0];
+  var thumbs = c.items.map(function (it, k) {
+    var yt = youtubeId(it.video), inner;
+    if (yt) inner = '<img src="' + ytPoster(yt) + '" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'' + ytPosterFallback(yt) + '\'">';
+    else inner = '<div class="img-ph"><span>' + t("toUpload") + '</span></div>';
+    return '<button type="button" data-cat="' + ci + '" data-item="' + k + '" aria-current="' + (k === 0) + '"' +
+      ' aria-label="' + esc(L(it.title)) + '">' +
+      '<span class="rt' + (hasVideo(it) ? ' is-video' : '') + '">' + inner + '</span>' +
+      '<span class="rl">' + esc(L(it.short || it.title)) + '</span><span class="ry">' + esc(L(it.meta)) + '</span></button>';
+  }).join("");
+
+  return '<article id="cat-' + c.n + '" class="cat glass" style="scroll-margin-top:9rem">' +
+    '<div class="cat-head">' +
+      '<h2 data-reveal class="cat-title">' + esc(L(c.title)) + '</h2>' +
+      '<p data-reveal class="cat-role">' + esc(L(c.role)) + '</p>' +
+    '</div>' +
+    '<div class="cat-stage">' +
+      '<div data-reveal class="cat-player"><div class="vplayer" id="vp-cat-' + ci + '">' + playerInner(first, L(first.title), false) + '</div></div>' +
+      '<div data-reveal class="cap" id="cap-' + ci + '" aria-live="polite">' + captionHTML(first) + '</div>' +
+    '</div>' +
+    '<div id="story-' + ci + '">' + storyHTML(first) + '</div>' +
+    (c.items.length > 1 ? '<div data-reveal class="rail" role="list">' + thumbs + '</div>' : '') +
+  '</article>';
+}
+
+/* Picking another video in a category: load YouTube's player with it, playing. */
+document.addEventListener("click", function (e) {
+  var b = e.target.closest ? e.target.closest("[data-cat][data-item]") : null;
+  if (!b) return;
+  e.preventDefault();
+  var ci = +b.getAttribute("data-cat"), k = +b.getAttribute("data-item");
+  var it = CONTENT.categories[ci].items[k];
+  var box = document.getElementById("vp-cat-" + ci);
+  box.innerHTML = playerInner(it, L(it.title), true);
+  document.getElementById("cap-" + ci).innerHTML = captionHTML(it);
+  document.getElementById("story-" + ci).innerHTML = storyHTML(it);
+  var rail = b.parentNode.querySelectorAll("[data-cat]");
+  for (var j = 0; j < rail.length; j++) rail[j].setAttribute("aria-current", String(rail[j] === b));
+  /* Bring the player back into view if it scrolled away (mostly on phones). */
+  var r = box.getBoundingClientRect();
+  if (r.top < stickyOffset() - 16 || r.bottom > window.innerHeight) jumpTo("vp-cat-" + ci);
+});
+
+/* ------------------------------------------------ Jump-to-category bar
+   A row of buttons, one per type of work, that stays under the menu while the
+   visitor scrolls the page. The type currently on screen is highlighted. */
+function catnavHTML() {
+  return '<nav class="catnav" aria-label="' + esc(t("jumpTo")) + '"><div class="catnav-in">' +
+    CONTENT.categories.map(function (c) {
+      return '<a class="btn-fill btn-ghost" href="' + hrefFor("production", null, "cat-" + c.n) + '" data-jump="cat-' + c.n + '">' +
+        '<span>' + esc(L(c.title)) + '</span><b>' + c.items.length + '</b></a>';
+    }).join("") +
+  '</div></nav>';
+}
+
+function stickyOffset() {
+  var navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--nav-h"), 10) || 64;
+  var bar = document.querySelector(".catnav");
+  var held = bar && getComputedStyle(bar).position === "sticky";
+  return navH + (held ? bar.offsetHeight : 0) + 16;
+}
+
+function jumpTo(id) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  var y = el.getBoundingClientRect().top + window.scrollY - stickyOffset();
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: Math.max(0, y), behavior: reduce ? "auto" : "smooth" });
+}
+
+document.addEventListener("click", function (e) {
+  var a = e.target.closest ? e.target.closest("[data-jump]") : null;
+  if (!a) return;
+  e.preventDefault();
+  jumpTo(a.getAttribute("data-jump"));
+  try { history.replaceState(null, "", a.getAttribute("href")); } catch (err) {}
+});
+
+/* Highlight the type of work currently on screen. */
+var catnavTick = false;
+function updateCatnav() {
+  catnavTick = false;
+  var links = document.querySelectorAll(".catnav a");
+  if (!links.length) return;
+  var line = stickyOffset() + 40, current = null;
+  for (var i = 0; i < CONTENT.categories.length; i++) {
+    var el = document.getElementById("cat-" + CONTENT.categories[i].n);
+    if (el && el.getBoundingClientRect().top <= line) current = "cat-" + CONTENT.categories[i].n;
+  }
+  for (var j = 0; j < links.length; j++) {
+    var on = links[j].getAttribute("data-jump") === current;
+    links[j].classList.toggle("is-on", on);
+    if (on) links[j].setAttribute("aria-current", "true"); else links[j].removeAttribute("aria-current");
+  }
+  /* Glass behind the bar only once it is held under the menu. */
+  var nav = document.querySelector(".catnav");
+  if (nav) {
+    var navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--nav-h"), 10) || 64;
+    nav.classList.toggle("is-stuck", getComputedStyle(nav).position === "sticky" && nav.getBoundingClientRect().top <= navH + 1);
+  }
+  var bar = document.querySelector(".catnav-in"), act = document.querySelector(".catnav a.is-on");
+  if (bar && act && bar.scrollWidth > bar.clientWidth) {
+    var l = act.offsetLeft - bar.offsetLeft, rgt = l + act.offsetWidth;
+    if (l < bar.scrollLeft || rgt > bar.scrollLeft + bar.clientWidth) bar.scrollTo({ left: l - 16, behavior: "smooth" });
+  }
+}
+window.addEventListener("scroll", function () {
+  if (!catnavTick) { catnavTick = true; requestAnimationFrame(updateCatnav); }
+}, { passive: true });
+
+function pageProduction() {
+  var cats = CONTENT.categories.map(categoryHTML).join("");
+  setTimeout(updateCatnav, 0);
+
+  return '<section style="max-width:1280px;margin:0 auto;padding:clamp(3rem,7vw,5rem) 1.5rem clamp(1rem,2vw,1.5rem)">' +
+    '<h1 data-reveal style="margin:0;font-size:clamp(2.5rem,5vw,4rem);font-weight:700;line-height:1.04;letter-spacing:-0.035em;text-wrap:balance">' + esc(L(CONTENT.ui.nav.production)) + '</h1>' +
+    '<p data-reveal style="margin:1rem 0 0;max-width:62ch;font-size:1.0625rem;line-height:1.55;color:var(--muted);text-wrap:pretty">' + t("pSelect") + '</p></section>' +
+
+    catnavHTML() +
+
+    '<section class="cats-zone"><div style="max-width:1280px;margin:0 auto;padding:clamp(1.5rem,3vw,2.5rem) 1.5rem clamp(4rem,8vw,7rem)">' +
+      '<div style="display:flex;flex-direction:column;gap:clamp(2rem,4vw,3.5rem)">' + cats + '</div>' +
+    '</div></section>' +
+
+    '<section style="border-top:1px solid var(--line)"><div style="max-width:1280px;margin:0 auto;padding:clamp(4rem,8vw,8rem) 1.5rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;text-align:center;gap:1.5rem 2.5rem">' +
+      '<h2 data-reveal style="margin:0;font-size:clamp(2rem,4vw,3.25rem);font-weight:700;line-height:1.1;letter-spacing:-0.035em">' + t("ctaH") + '</h2>' +
+      '<span data-reveal class="cta-btn" style="display:flex"><a class="btn-primary is-cta btn-fill" href="' + hrefFor("contact") + '" style="display:inline-block;background:var(--accent);color:var(--on-accent);border:0;border-radius:0.75rem;padding:0.875rem 1.375rem;font-family:inherit;font-size:0.9375rem;font-weight:600;cursor:pointer;text-decoration:none"><span>' + t("ctaBtn") + '</span></a></span>' +
+    '</div></section>';
+}
+
+/* ------------------------------------------------------------- Systems */
+function pageSystems() {
+  var rows = CONTENT.systems.map(function (s, i) {
+    function detail(label, text) {
+      return '<div data-reveal style="display:grid;grid-template-columns:7rem minmax(0,1fr);gap:1rem;padding:1rem 0;border-top:1px solid var(--line)">' +
+        '<span style="font-family:' + MONO + ';font-size:0.75rem;color:var(--accent-ink);padding-top:0.2rem">' + label + '</span>' +
+        '<p style="margin:0;color:var(--muted)">' + esc(L(text)) + '</p></div>';
+    }
+    /* Full-width picture, description underneath — same shape as a project
+       on the Productions page. */
+    return '<article id="sys-' + s.n + '" style="border-top:1px solid var(--line);padding-top:clamp(2rem,4vw,3rem);scroll-margin-top:6rem">' +
+      '<div style="margin-bottom:clamp(2rem,4vw,3.5rem)">' +
+        gallery("sys-" + i, CONTENT.images.systems[i], L(s.ph || s.title), "", "2.4/1") +
+      '</div>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:2rem clamp(2rem,6vw,6rem)">' +
+        '<div style="flex:1 1 280px;min-width:0">' +
+          '<p data-reveal style="margin:0 0 1rem;font-family:' + MONO + ';font-size:0.75rem;color:var(--muted)">S' + esc(s.n) + ' / ' + esc(L(s.since)) + '</p>' +
+          '<h2 data-reveal style="margin:0;font-size:clamp(1.75rem,3vw,2.5rem);font-weight:700;line-height:1.08;letter-spacing:-0.03em;text-wrap:balance">' + esc(L(s.title)) + '</h2>' +
+        '</div>' +
+        '<div style="flex:2 1 460px;min-width:0;max-width:72ch">' +
+          '<p data-reveal style="margin:0 0 2rem;font-size:1.1875rem;line-height:1.6;text-wrap:pretty">' + esc(L(s.lede)) + '</p>' +
+          detail(t("builtWith"), s.stack) + detail(t("whatChanged"), s.impact) +
+        '</div>' +
+      '</div></article>';
+  }).join("");
+
+  return '<section style="max-width:1280px;margin:0 auto;padding:clamp(3rem,7vw,6rem) 1.5rem clamp(3rem,5vw,4.5rem)">' +
+    '<h1 data-reveal style="margin:0 0 1.25rem;max-width:18ch;font-size:clamp(2.5rem,5vw,4rem);font-weight:700;line-height:1.04;letter-spacing:-0.035em;text-wrap:balance">' + t("sH") + '</h1>' +
+    '<p data-reveal style="margin:0;max-width:58ch;font-size:1.0625rem;color:var(--muted);text-wrap:pretty">' + t("sIntro") + '</p></section>' +
+    '<section style="max-width:1280px;margin:0 auto;padding:0 1.5rem clamp(4rem,8vw,8rem);display:flex;flex-direction:column;gap:clamp(3.5rem,7vw,6rem)">' + rows + '</section>';
+}
+
+/* --------------------------------------------------------------- About */
+function pageAbout() {
+  var disciplines = CONTENT.disciplines.map(function (d) {
+    return '<div data-reveal style="display:grid;grid-template-columns:3rem minmax(0,1fr);gap:1rem;padding:1rem 0;border-top:1px solid var(--line)">' +
+      '<span style="font-family:' + MONO + ';font-size:0.75rem;color:var(--accent-ink);padding-top:0.25rem">' + esc(d.n) + '</span>' +
+      '<p style="margin:0"><span style="font-weight:600">' + esc(L(d.t)) + '.</span> <span style="color:var(--muted)">' + esc(L(d.d)) + '</span></p></div>';
+  }).join("");
+
+  var exp = CONTENT.experience.map(function (e, i) {
+    var lines = e.lines.map(function (l) {
+      return '<p style="margin:0;font-size:0.9375rem;color:var(--muted);text-wrap:pretty">' + esc(L(l)) + '</p>';
+    }).join("");
+    return '<div data-reveal style="position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:0.125rem 1.5rem;padding:0.625rem 0">' +
+      '<span aria-hidden="true" style="position:absolute;left:calc(-1.5rem - 4px);top:1.05rem;width:7px;height:7px;border-radius:999px;background:' + (i === 0 ? "var(--accent)" : "var(--line2)") + '"></span>' +
+      '<span style="flex:0 0 8.5rem;font-family:' + MONO + ';font-size:0.75rem;line-height:1.6;color:var(--muted)">' + L(e.period).split(" – ").reverse().map(esc).join("<br>") + '</span>' +
+      '<span style="flex:0 0 3.3rem;position:relative;align-self:center;width:3.3rem;height:3.3rem;border:0;border-radius:0;background:transparent;overflow:visible;box-sizing:border-box;padding:0"><span style="position:absolute;inset:0;transform:scale(' + ([1, 1.2, 0.95][i] || 1) + ')">' + slot(CONTENT.images.experienceLogos[i], "Logo", "rounded", 4, "contain") + '</span></span>' +
+      '<div style="flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:0.125rem">' +
+        '<span style="font-size:0.875rem;font-weight:700;color:var(--accent-ink)">' + esc(L(e.org)) + '</span>' +
+        '<span style="font-size:1rem;font-weight:400">' + esc(L(e.role)) + '</span></div>' +
+      '<div style="flex:1 1 100%;display:flex;flex-direction:column;gap:0.25rem;padding:0.375rem 0 0.5rem 10rem;max-width:62ch">' + lines + '</div></div>';
+  }).join("");
+
+
+  var caps = CONTENT.capabilities.map(function (c) {
+    return '<span class="cap-tag">' + esc(L(c)) + '</span>';
+  }).join("");
+
+  return '<section style="max-width:1280px;margin:0 auto;padding:clamp(3rem,7vw,6rem) 1.5rem clamp(3rem,6vw,5rem);display:flex;flex-wrap:wrap;align-items:flex-start;gap:2.5rem clamp(2rem,6vw,6rem)">' +
+    '<div style="flex:1.4 1 420px;min-width:0">' +
+      '<h1 data-reveal style="margin:0 0 1.25rem;max-width:18ch;font-size:clamp(2.5rem,5vw,4rem);font-weight:700;line-height:1.04;letter-spacing:-0.035em;text-wrap:balance">' + t("hH") + '</h1>' +
+      '<p data-reveal style="margin:0 0 1.5rem;max-width:52ch;font-size:clamp(1.1875rem,1.8vw,1.4375rem);line-height:1.5;letter-spacing:-0.01em;text-wrap:pretty">' + t("hIntro") + '</p>' +
+      '<p data-reveal style="margin:0 0 1rem;max-width:58ch;color:var(--muted);text-wrap:pretty">' + t("aboutP1") + '</p>' +
+      '<p data-reveal style="margin:0;max-width:58ch;color:var(--muted);text-wrap:pretty">' + t("aboutP2") + '</p>' +
+      '<p data-reveal style="margin:1rem 0 2rem;max-width:58ch;color:var(--muted);text-wrap:pretty">' + t("who3") + '</p>' + disciplines +
+    '</div>' +
+    '<div data-reveal style="flex:1 1 300px;min-width:0;max-width:440px;position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:var(--surface2);box-shadow:var(--shadow)">' +
+      slot(CONTENT.images.portrait, "Drop a portrait, 4:5", "rect", 0, "cover") +
+    '</div></section>' +
+
+    '<section style="border-top:1px solid var(--line);background:color-mix(in srgb, var(--surface) 70%, transparent)">' +
+    '<div style="max-width:1280px;margin:0 auto;padding:clamp(3rem,6vw,5rem) 1.5rem;display:flex;flex-wrap:wrap;gap:1.5rem clamp(2rem,6vw,6rem)">' +
+      '<div style="flex:1 1 240px;min-width:0">' +
+        '<p data-reveal style="margin:0 0 0.75rem;font-family:' + MONO + ';font-size:0.75rem;color:var(--accent-ink)">' + t("expLabel") + '</p>' +
+        '<h2 data-reveal style="margin:0;font-size:1.5rem;font-weight:700;letter-spacing:-0.02em">' + t("expH").split("\n").join("<br>") + '</h2></div>' +
+      '<div style="flex:2.4 1 480px;min-width:0;position:relative;padding-left:1.5rem;border-left:1px solid var(--line2)">' + exp + '</div>' +
+    '</div></section>' +
+
+
+    '<section style="border-top:1px solid var(--line)"><div style="max-width:1280px;margin:0 auto;padding:clamp(3rem,6vw,5rem) 1.5rem;display:flex;flex-wrap:wrap;gap:1.5rem clamp(2rem,6vw,6rem)">' +
+      '<div style="flex:1 1 240px;min-width:0">' +
+        '<p data-reveal style="margin:0 0 0.75rem;font-family:' + MONO + ';font-size:0.75rem;color:var(--accent-ink)">' + t("capLabel") + '</p>' +
+        '<h2 data-reveal style="margin:0;font-size:1.5rem;font-weight:700;letter-spacing:-0.02em">' + t("capH") + '</h2></div>' +
+      '<div data-reveal style="flex:2.4 1 480px;min-width:0;display:flex;flex-wrap:wrap;align-content:flex-start;gap:0.5rem">' + caps + '</div>' +
+    '</div></section>' +
+
+    /* The "Four rules I keep" section used to sit here. Its wording and the
+       four rules themselves are still in the content block above (howLabel,
+       howH and `principles`), so it can be put back without rewriting it. */
+
+    /* Closing invitation. Mirrors the home page's last band, so someone who has
+       read the whole page has somewhere to go instead of running out of road. */
+    '<section style="border-top:1px solid var(--line)">' +
+      '<div style="max-width:1280px;margin:0 auto;padding:clamp(4rem,8vw,8rem) 1.5rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;text-align:center;gap:1.5rem 2.5rem">' +
+        '<h2 data-reveal style="margin:0;font-size:clamp(2rem,4vw,3.25rem);font-weight:700;line-height:1.1;letter-spacing:-0.035em">' + t("aboutCtaH") + '</h2>' +
+        '<span data-reveal style="display:flex">' +
+          '<a class="btn-primary is-cta btn-fill" href="' + hrefFor("contact") + '" style="display:inline-block;background:var(--accent);color:var(--on-accent);border:0;border-radius:0.75rem;padding:0.875rem 1.375rem;font-family:inherit;font-size:0.9375rem;font-weight:600;cursor:pointer;text-decoration:none"><span>' + t("ctaBtn") + '</span></a>' +
+        '</span>' +
+      '</div></section>';
+}
+
+/* ------------------------------------------------------------- Contact */
+function pageContact() {
+  var rows = CONTENT.links.map(function (l) {
+    var ext = l.target === "_blank";
+    /* Same reason as the CTA: data-reveal goes on a wrapper so it can't
+       interfere with the link's own hover transition. */
+    return '<div data-reveal>' +
+      '<a class="contact-link" href="' + esc(l.href) + '"' + (ext ? ' target="_blank" rel="noopener noreferrer"' : '') +
+      ' style="display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:1rem 0;border-top:1px solid var(--line);color:var(--text);text-decoration:none">' +
+      '<span style="font-family:' + MONO + ';font-size:0.75rem;color:var(--muted)">' + esc(L(l.label)) + '</span>' +
+      '<span style="font-size:0.9375rem;font-weight:500">' + esc(l.value) + '</span></a></div>';
+  }).join("");
+
+  return '<section style="max-width:1280px;margin:0 auto;padding:clamp(2rem,4vw,3rem) 1.5rem clamp(4rem,8vw,8rem)">' +
+    '<h1 data-reveal style="margin:0 0 1.5rem;font-size:clamp(2.5rem,5vw,4rem);font-weight:700;line-height:1.04;letter-spacing:-0.035em">' + t("cH") + '</h1>' +
+    '<div style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:2.5rem clamp(2rem,6vw,6rem)">' +
+      '<div style="flex:1.4 1 460px;min-width:0">' +
+        '<p data-reveal style="margin:0 0 2.5rem;max-width:46ch;color:var(--text);text-wrap:pretty">' + t("cIntro") + '</p>' +
+        '<p data-reveal style="margin:0;max-width:22ch;font-size:clamp(1.5rem,3vw,2.375rem);font-weight:700;line-height:1.15;letter-spacing:-0.03em;text-wrap:balance">' + t("cLine1") +
+          ' <span style="color:var(--text);text-decoration:underline;text-decoration-color:#20D4BF;text-decoration-thickness:2px;text-underline-offset:0.18em">' + t("cLine2") + '</span></p></div>' +
+      '<div style="flex:1 1 300px;min-width:0;margin-top:0.35rem">' + rows + '</div>' +
+    '</div></section>';
+}
+
+var RENDERERS = { home: pageHome, production: pageProduction, systems: pageSystems, about: pageAbout, contact: pageContact };
+
+var TITLES = {
+  home:       T("Samuel Rollier — Senior Creative Producer", "Samuel Rollier — Producteur créatif senior"),
+  production: T("Productions — Samuel Rollier", "Productions — Samuel Rollier"),
+  systems:    T("Built for Scale — Samuel Rollier", "Conçu pour passer à l’échelle — Samuel Rollier"),
+  about:      T("About — Samuel Rollier", "À propos — Samuel Rollier"),
+  contact:    T("Contact — Samuel Rollier", "Contact — Samuel Rollier")
+};
+
+/* ---------------------------------------------------------- Rendering */
+function render(animate) {
+  document.getElementById("site-header").innerHTML = renderHeader();
+  document.getElementById("site-footer").innerHTML = renderFooter();
+  var main = document.getElementById("main");
+  main.innerHTML = '<div' + (animate ? ' class="pg"' : '') + '>' + RENDERERS[state.page]() + '</div>';
+  document.documentElement.lang = state.lang;
+  document.title = L(TITLES[state.page]);
+  var skip = document.querySelector("[data-skip]");
+  if (skip) skip.textContent = L(CONTENT.ui.skip);
+
+  /* Draw the underline under the current menu item, left to right. */
+  var active = document.querySelector(".navlink.is-active");
+  if (active) {
+    active.classList.remove("is-active");
+    void active.offsetWidth;                 /* forces the browser to notice */
+    requestAnimationFrame(function () { active.classList.add("is-active"); });
+  }
+
+  measureNav();
+  scan();
+}
+
+function go(page, animate, anchor) {
+  if (PAGES.indexOf(page) < 0) page = "home";
+  state.page = page;
+  render(animate !== false);
+  window.scrollTo(0, 0);
+  if (document.scrollingElement) document.scrollingElement.scrollTop = 0;
+  /* wait a frame so the new page has a layout to measure against */
+  if (anchor) requestAnimationFrame(function () { scrollToAnchor(anchor); });
+}
+
+/* ------------------------------------------------- Full-screen viewer */
+
+var lb = {
+  el:     document.getElementById("lightbox"),
+  stage:  document.getElementById("lightbox-stage"),
+  count:  document.getElementById("lightbox-count"),
+  list:   [],
+  index:  0,
+  opener: null
+};
+
+function lbShow() {
+  var src = lb.list[lb.index];
+  var yt = youtubeId(src);
+  if (yt) {
+    lb.stage.innerHTML = '<iframe src="https://www.youtube.com/embed/' + esc(yt) +
+      '?autoplay=1&rel=0&modestbranding=1" title="Video" frameborder="0" allowfullscreen ' +
+      'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>';
+  } else if (VIDEO_RE.test(src)) {
+    lb.stage.innerHTML = '<video src="' + esc(src) + '" controls autoplay playsinline></video>';
+  } else {
+    lb.stage.innerHTML = '<img src="' + esc(src) + '" alt="">';
+  }
+  lb.count.textContent = lb.list.length > 1 ? (lb.index + 1) + " / " + lb.list.length : "";
+  var many = lb.list.length > 1;
+  lb.el.querySelector(".lb-prev").style.display = many ? "" : "none";
+  lb.el.querySelector(".lb-next").style.display = many ? "" : "none";
+}
+
+function lbOpen(id, index) {
+  var list = GALLERIES[id];
+  if (!list || !list.length) return;
+  lb.list = list;
+  lb.index = Math.max(0, Math.min(index || 0, list.length - 1));
+  lb.opener = document.activeElement;
+  lb.el.hidden = false;
+  document.body.classList.add("lb-open");
+  lbShow();
+  lb.el.querySelector(".lb-close").focus();
+}
+
+function lbClose() {
+  lb.el.hidden = true;
+  lb.stage.innerHTML = "";               // stops any video that was playing
+  document.body.classList.remove("lb-open");
+  if (lb.opener && lb.opener.focus) lb.opener.focus();
+}
+
+function lbStep(n) {
+  if (lb.list.length < 2) return;
+  lb.index = (lb.index + n + lb.list.length) % lb.list.length;   // wraps around
+  lbShow();
+}
+
+/* Opening: a click on any big frame or thumbnail that has pictures behind it. */
+document.addEventListener("click", function (e) {
+  var hit = e.target.closest ? e.target.closest("[data-gallery]") : null;
+  if (!hit) return;
+  e.preventDefault();
+  lbOpen(hit.getAttribute("data-gallery"), parseInt(hit.getAttribute("data-index"), 10) || 0);
+});
+
+/* The big frames are divs, so give them Enter and Space like a real button. */
+document.addEventListener("keydown", function (e) {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  var hit = e.target.closest ? e.target.closest('[data-gallery][role="button"]') : null;
+  if (!hit) return;
+  e.preventDefault();
+  lbOpen(hit.getAttribute("data-gallery"), parseInt(hit.getAttribute("data-index"), 10) || 0);
+});
+
+/* The viewer's own buttons, plus clicking the dark area to dismiss. */
+lb.el.addEventListener("click", function (e) {
+  var btn = e.target.closest ? e.target.closest("[data-lb]") : null;
+  if (btn) {
+    var act = btn.getAttribute("data-lb");
+    if (act === "close") lbClose();
+    else if (act === "prev") lbStep(-1);
+    else lbStep(1);
+    return;
+  }
+  if (e.target === lb.el || e.target === lb.stage) lbClose();
+});
+
+document.addEventListener("keydown", function (e) {
+  if (lb.el.hidden) return;
+  if (e.key === "Escape") lbClose();
+  else if (e.key === "ArrowLeft") lbStep(-1);
+  else if (e.key === "ArrowRight") lbStep(1);
+});
+
+/* ------------------------------- Green buttons: fill from the cursor */
+
+/* CSS can't know where the pointer is, so record it as a percentage of the
+   button and let the gradient in the stylesheet centre itself there. Set on
+   the way in, tracked while the cursor moves across, and set once more on the
+   way out so the colour retreats toward wherever you left. */
+function setFillOrigin(btn, clientX, clientY) {
+  var r = btn.getBoundingClientRect();
+  if (!r.width || !r.height) return;
+  btn.style.setProperty("--mx", (((clientX - r.left) / r.width) * 100).toFixed(1) + "%");
+  btn.style.setProperty("--my", (((clientY - r.top) / r.height) * 100).toFixed(1) + "%");
+}
+
+["mouseover", "mouseout"].forEach(function (evt) {
+  document.addEventListener(evt, function (e) {
+    var btn = e.target.closest ? e.target.closest(".btn-fill") : null;
+    if (!btn) return;
+    /* Ignore the events fired while moving between the button's own children. */
+    if (e.relatedTarget && btn.contains(e.relatedTarget)) return;
+    setFillOrigin(btn, e.clientX, e.clientY);
+  });
+});
+
+/* Follow the cursor while it is over the button. Mouse moves fire far faster
+   than the screen refreshes, so only the latest position is used, once per
+   frame. The 220ms ease on left/top in the CSS turns that into a soft trail
+   rather than the gradient snapping to the pointer. */
+var fillRaf = 0, fillNext = null;
+document.addEventListener("mousemove", function (e) {
+  var btn = e.target.closest ? e.target.closest(".btn-fill") : null;
+  if (!btn) return;
+  fillNext = { btn: btn, x: e.clientX, y: e.clientY };
+  if (fillRaf) return;
+  fillRaf = requestAnimationFrame(function () {
+    fillRaf = 0;
+    if (fillNext) setFillOrigin(fillNext.btn, fillNext.x, fillNext.y);
+  });
+}, { passive: true });
+
+/* Light / dark button. The language control is an ordinary link, so the
+   address bar always shows which language you're looking at. */
+document.addEventListener("click", function (e) {
+  var btn = e.target.closest ? e.target.closest('[data-act="theme"]') : null;
+  if (!btn) return;
+  var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  // REMEMBER: uncomment to carry the choice over to the visitor's next visit.
+  // try { localStorage.setItem("sr-theme", next); } catch (err) {}
+  document.getElementById("site-header").innerHTML = renderHeader();
+  measureNav();
+});
+
+/* The menu uses #links, so this works from a double-clicked file. */
+window.addEventListener("hashchange", function () {
+  var h = parseHash();
+  if (!h) return;                       // ignore other anchors, such as the skip link
+  var langChanged = h.lang && h.lang !== state.lang;
+  if (h.lang) {
+    state.lang = h.lang;
+    try { localStorage.setItem("sr-lang", state.lang); } catch (err) {}
+  }
+  go(h.page, !langChanged, h.anchor);
+});
+
+/* ------------------------------------------------- Movement and reveal */
+var io = null, pars = [], rafScroll = 0, rafAurora = 0, scanTimer = 0;
+var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var motionOK = !reduced && "IntersectionObserver" in window;
+
+function measureNav() {
+  var h = document.getElementById("site-header");
+  if (!h) return;
+  var px = Math.round(h.getBoundingClientRect().height);
+  if (px > 0) document.documentElement.style.setProperty("--nav-h", px + "px");
+}
+
+function parallax() {
+  var vh = window.innerHeight;
+  for (var i = 0; i < pars.length; i++) {
+    var el = pars[i], host = el.parentElement;
+    if (!host) continue;
+    var r = host.getBoundingClientRect();
+    if (r.bottom < -200 || r.top > vh + 200) continue;
+    var y = (r.top + r.height / 2 - vh / 2) * parseFloat(el.getAttribute("data-par") || 0) * 1.3;
+    el.style.transform = "translate3d(0," + y.toFixed(1) + "px,0)";
+  }
+}
+
+function scan() {
+  if (!io) return;
+  var vh = window.innerHeight, i = 0;
+  var els = document.querySelectorAll("[data-reveal]:not([data-in])");
+  for (var k = 0; k < els.length; k++) {
+    (function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < vh && r.bottom > 0) {
+        el.style.transitionDelay = Math.min(i++, 6) * 100 + "ms";
+        requestAnimationFrame(function () { el.setAttribute("data-in", ""); });
+      } else io.observe(el);
+    })(els[k]);
+  }
+  pars = Array.prototype.slice.call(document.querySelectorAll("[data-par]"));
+  parallax();
+}
+
+function startMotion() {
+  if (!motionOK) return;
+  document.documentElement.classList.add("motion");
+  io = new IntersectionObserver(function (entries) {
+    var i = 0;
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.style.transitionDelay = Math.min(i++, 6) * 100 + "ms";
+      e.target.setAttribute("data-in", "");
+      io.unobserve(e.target);
+    });
+  }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
+
+  window.addEventListener("scroll", function () {
+    if (rafScroll) return;
+    rafScroll = requestAnimationFrame(function () { rafScroll = 0; parallax(); });
+  }, { passive: true });
+  window.addEventListener("resize", function () { measureNav(); parallax(); });
+
+  /* The aurora blobs drift with the pointer on the home page, and with scroll. */
+  var D = [83.65, -122.26, 160.88], S = [0.0523, -0.0748, 0.0972];  /* pointer drift, 2.93x the original (30%, 50%, 20%, then 25% stronger) */
+  var target = { x: 0, y: 0 }, cur = { x: 0, y: 0 }, sc = window.scrollY || 0, frame = 0, layers = [];
+  window.addEventListener("mousemove", function (e) {
+    target.x = e.clientX / window.innerWidth * 2 - 1;
+    target.y = e.clientY / window.innerHeight * 2 - 1;
+  }, { passive: true });
+
+  (function tick() {
+    if (frame++ % 60 === 0) {
+      layers = Array.prototype.slice.call(document.querySelectorAll(".aurora")).map(function (a) {
+        return { k: parseFloat(a.getAttribute("data-depth") || "1"), blobs: a.querySelectorAll("i") };
+      });
+    }
+    var home = state.page === "home";
+    cur.x += ((home ? target.x : 0) - cur.x) * 0.03;
+    cur.y += ((home ? target.y : 0) - cur.y) * 0.03;
+    sc += ((window.scrollY || 0) - sc) * 0.08;
+    layers.forEach(function (l) {
+      for (var i = 0; i < l.blobs.length; i++) {
+        var d = D[i % 3] * l.k;
+        var sy = Math.max(-209, Math.min(209, sc * S[i % 3] * l.k));
+        l.blobs[i].style.translate = (cur.x * d).toFixed(1) + "px " + (cur.y * d + sy).toFixed(1) + "px";
+      }
+    });
+    rafAurora = requestAnimationFrame(tick);
+  })();
+}
+
+/* --------------------------------------------------------------- Start */
+startMotion();
+var boot = parseHash();
+if (boot) state.lang = boot.lang;            // a #fr link overrides the saved language
+go(boot ? boot.page : "home", false, boot && boot.anchor);
+[120, 400, 900].forEach(function (ms) { setTimeout(function () { measureNav(); scan(); }, ms); });
+</script>
+</body>
+</html>
