@@ -297,7 +297,7 @@ body.lb-open { overflow:hidden; }
 
 /* "All productions": a quiet text link under the section title */
 .link-more.to-prod:hover { color:#4ADE80 !important; }
-[data-theme="dark"] .link-more.to-prod:hover { color:#15803D !important; }
+[data-theme="dark"] .link-more.to-prod:hover { color:#FACC15 !important; }
 .all-prod { display:inline-block; margin-top:.75rem; font-size:.875rem; font-weight:500; color:var(--muted); text-decoration:underline; text-decoration-color:var(--line2); text-underline-offset:.25em; transition:color 200ms ease-out, text-decoration-color 200ms ease-out; }
 .all-prod:hover { color:var(--text); text-decoration-color:currentColor; }
 
@@ -306,7 +306,25 @@ body.lb-open { overflow:hidden; }
    are exactly the .btn-fill treatment used by "See My Work" (see base.html);
    the brand link carries that class too. */
 .brand { position:relative; isolation:isolate; padding:.5rem .875rem !important; margin-left:-.875rem; border-radius:.75rem; }
-.brand .brand-name { background:none !important; color:var(--text) !important; -webkit-text-fill-color:currentColor !important; }
+.brand .brand-name { transition:color 260ms ease-out; background:none !important; color:var(--text); -webkit-text-fill-color:currentColor; }
+/* No hairline edge and no outer glow around the name: only the shape inside the mask remains */
+.brand:hover, .brand:focus-visible { box-shadow:none !important; }
+.brand::after { box-shadow:none !important; }
+/* The shape changes colour with the cursor: green on the left, blue-green in the middle,
+   yellow on the right. --bc is set from the pointer position (see script) and eased. */
+@property --bc { syntax:"<color>"; inherits:true; initial-value:#4ADE80; }
+.brand.btn-fill::before {
+  background:radial-gradient(circle closest-side,
+    var(--bc) 0%, var(--bc) 52%,
+    color-mix(in srgb, var(--bc) 88%, transparent) 72%,
+    color-mix(in srgb, var(--bc) 45%, transparent) 88%,
+    color-mix(in srgb, var(--bc) 0%, transparent) 100%);
+  transition: width 460ms cubic-bezier(.22,.61,.36,1), height 460ms cubic-bezier(.22,.61,.36,1), left 220ms ease-out, top 220ms ease-out;
+}
+/* --bc is eased on the link itself; the shape inherits the eased value */
+.brand.btn-fill { transition: color 200ms ease-out, border-color 200ms ease-out, opacity 200ms ease-out, --bc 260ms linear; }
+/* Dark ink over the bright shape in dark mode, so the name stays readable */
+[data-theme="dark"] .brand:hover .brand-name, [data-theme="dark"] .brand:focus-visible .brand-name { color:#15161C; }
 /* "Let's talk": centred on the lowercase letters of the headline beside it, which
    sit a little below the middle of the line box. */
 .cta-btn, span[data-reveal]:has(> a.is-cta) { margin-top:calc(clamp(2rem,4vw,3.25rem) * 0.18); }
@@ -1637,6 +1655,39 @@ document.addEventListener("mousemove", function (e) {
     if (fillNext) setFillOrigin(fillNext.btn, fillNext.x, fillNext.y);
   });
 }, { passive: true });
+
+/* Name in the top bar: colour of the shape follows the cursor, left to right:
+   green, blue-green, yellow. */
+(function () {
+  var G = [74, 222, 128], C = [32, 212, 191], Y = [250, 204, 21];
+  function mix(a, c, k) { return "rgb(" + [0, 1, 2].map(function (i) { return Math.round(a[i] + (c[i] - a[i]) * k); }).join(",") + ")"; }
+  /* Left edge of one letter of the name, in pixels from the left of the link. */
+  function letterLeft(el, idx) {
+    var n = el.querySelector(".brand-name"), t = n && n.firstChild;
+    if (!t || t.nodeType !== 3 || t.length <= idx) return null;
+    var rg = document.createRange();
+    rg.setStart(t, idx); rg.setEnd(t, idx + 1);
+    return rg.getBoundingClientRect().left - el.getBoundingClientRect().left;
+  }
+  function paint(e) {
+    var el = e.target.closest ? e.target.closest(".brand") : null;
+    if (!el) return;
+    var r = el.getBoundingClientRect();
+    if (!r.width) return;
+    var x = e.clientX - r.left;
+    /* Green holds until the "m" of Samuel, is fully blue-green halfway between that "m"
+       and the "i" of Rollier, and is fully yellow from that "i" on. */
+    var m = letterLeft(el, 2), i = letterLeft(el, 11);
+    if (m === null || i === null) { m = r.width * 0.25; i = r.width * 0.7; }
+    var mid = (m + i) / 2, c;
+    if (x <= m) c = mix(G, G, 0);
+    else if (x <= mid) c = mix(G, C, (x - m) / (mid - m));
+    else if (x <= i) c = mix(C, Y, (x - mid) / (i - mid));
+    else c = mix(Y, Y, 0);
+    el.style.setProperty("--bc", c);
+  }
+  ["mouseover", "mousemove"].forEach(function (n) { document.addEventListener(n, paint, { passive: true }); });
+})();
 
 /* Light / dark button. The language control is an ordinary link, so the
    address bar always shows which language you're looking at. */
