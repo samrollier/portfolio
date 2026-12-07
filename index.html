@@ -301,6 +301,10 @@ body.lb-open { overflow:hidden; }
 .all-prod { display:inline-block; margin-top:.75rem; font-size:.875rem; font-weight:500; color:var(--muted); text-decoration:underline; text-decoration-color:var(--line2); text-underline-offset:.25em; transition:color 200ms ease-out, text-decoration-color 200ms ease-out; }
 .all-prod:hover { color:var(--text); text-decoration-color:currentColor; }
 
+/* Video play button: yellow circle over the poster */
+.vplay-btn .dot { background:#FACC15 !important; color:#15161C !important; box-shadow:0 10px 30px rgba(250,204,21,.38); }
+.vplay-btn:hover .dot, .vplay-btn:focus-visible .dot { transform:scale(1.1); }
+
 /* Name in the top bar: a rounded zone, invisible itself, that only masks the
    yellow shape below so it never shows a hard edge. The shape and its motion
    are exactly the .btn-fill treatment used by "See My Work" (see base.html);
@@ -1183,9 +1187,71 @@ function ytFrame(it, title, autoplay) {
 
 /* The player box: YouTube's player, or a labelled placeholder for a video not online yet. */
 function playerInner(it, title, autoplay) {
-  if (hasVideo(it)) return ytFrame(it, title, autoplay);
+  if (hasVideo(it) && autoplay) return ytFrame(it, title, true);
+  if (hasVideo(it)) {
+    /* Poster with the yellow play button; pressing it loads YouTube's player, already playing. */
+    var id = youtubeId(it.video);
+    return '<img src="https://i.ytimg.com/vi/' + id + '/maxresdefault.jpg" alt="" loading="lazy" decoding="async" ' +
+      'onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg\'" ' +
+      'style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">' +
+      '<button type="button" class="vplay-btn" data-play="' + esc(it.video) + '" data-title="' + esc(title) + '" aria-label="' + esc(L(T("Play video", "Lire la vidéo")) + ": " + title) + '">' +
+      '<span class="dot" aria-hidden="true">&#9654;</span></button>';
+  }
   return '<div class="img-ph vid-ph"><span><b>' + t("toUpload") + '</b><br>' + esc(title) + '<br><i>' + t("notPublic") + '</i></span></div>';
 }
+
+/* YouTube's player API, loaded ahead of time so a click can start the video at once. */
+var ytApiState = 0;   /* 0 not asked, 1 loading, 2 ready */
+function loadYtApi() {
+  if (ytApiState || !/^https?:$/.test(location.protocol)) return;
+  ytApiState = 1;
+  var prev = window.onYouTubeIframeAPIReady;
+  window.onYouTubeIframeAPIReady = function () { ytApiState = 2; if (prev) prev(); };
+  var s = document.createElement("script");
+  s.src = "https://www.youtube.com/iframe_api";
+  s.async = true;
+  document.head.appendChild(s);
+}
+loadYtApi();
+
+var ytCount = 0;
+
+/* Press play: the picture is replaced by the player, which starts playing straight away. */
+document.addEventListener("click", function (e) {
+  var b = e.target.closest ? e.target.closest("[data-play]") : null;
+  if (!b) return;
+  var box = b.parentNode, video = b.getAttribute("data-play"), title = b.getAttribute("data-title") || "";
+  e.preventDefault();
+  var id = youtubeId(video);
+  if (ytApiState !== 2 || !window.YT || !YT.Player) {   /* API not available: plain embed, set to autoplay */
+    box.innerHTML = ytFrame({ video: video }, title, true);
+    return;
+  }
+  var holder = "ytp-" + (++ytCount);
+  box.innerHTML = '<div id="' + holder + '"></div>';
+  var played = false;
+  new YT.Player(holder, {
+    videoId: id, width: "100%", height: "100%", host: "https://www.youtube-nocookie.com",
+    playerVars: { autoplay: 1, rel: 0, playsinline: 1, origin: location.origin },
+    events: {
+      onReady: function (ev) {
+        ev.target.playVideo();
+        /* If the browser refused to start it with sound, start it muted and switch the sound on once it runs. */
+        setTimeout(function () {
+          if (!played) { ev.target.mute(); ev.target.playVideo(); }
+        }, 1200);
+      },
+      onStateChange: function (ev) {
+        if (ev.data === 1 && !played) {
+          played = true;
+          try { if (ev.target.isMuted()) ev.target.unMute(); } catch (err) {}
+        }
+      }
+    }
+  });
+  var f = box.querySelector("iframe");
+  if (f) { f.title = title; f.setAttribute("allowfullscreen", ""); }
+});
 
 function tagChips(keys) {
   return (keys || []).map(function (k) {
@@ -1657,9 +1723,9 @@ document.addEventListener("mousemove", function (e) {
 }, { passive: true });
 
 /* Name in the top bar: colour of the shape follows the cursor, left to right:
-   green, blue-green, yellow. */
+   green up to the "m" of Samuel, then blending to yellow, fully yellow from the "i" of Rollier. */
 (function () {
-  var G = [74, 222, 128], C = [32, 212, 191], Y = [250, 204, 21];
+  var G = [74, 222, 128], Y = [250, 204, 21];
   function mix(a, c, k) { return "rgb(" + [0, 1, 2].map(function (i) { return Math.round(a[i] + (c[i] - a[i]) * k); }).join(",") + ")"; }
   /* Left edge of one letter of the name, in pixels from the left of the link. */
   function letterLeft(el, idx) {
@@ -1675,14 +1741,11 @@ document.addEventListener("mousemove", function (e) {
     var r = el.getBoundingClientRect();
     if (!r.width) return;
     var x = e.clientX - r.left;
-    /* Green holds until the "m" of Samuel, is fully blue-green halfway between that "m"
-       and the "i" of Rollier, and is fully yellow from that "i" on. */
     var m = letterLeft(el, 2), i = letterLeft(el, 11);
     if (m === null || i === null) { m = r.width * 0.25; i = r.width * 0.7; }
-    var mid = (m + i) / 2, c;
+    var c;
     if (x <= m) c = mix(G, G, 0);
-    else if (x <= mid) c = mix(G, C, (x - m) / (mid - m));
-    else if (x <= i) c = mix(C, Y, (x - mid) / (i - mid));
+    else if (x < i) c = mix(G, Y, (x - m) / (i - m));
     else c = mix(Y, Y, 0);
     el.style.setProperty("--bc", c);
   }
