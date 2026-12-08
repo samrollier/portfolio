@@ -1474,7 +1474,7 @@ function pageAbout() {
 
   var exp = CONTENT.experience.map(function (e, i) {
     var lines = e.lines.map(function (l) {
-      return '<p style="margin:0;font-size:0.9375rem;color:var(--muted);text-wrap:pretty">' + esc(L(l)) + '</p>';
+      return '<p style="margin:0;display:flex;gap:0.625rem;align-items:baseline;font-size:0.9375rem;color:var(--muted);text-wrap:pretty"><span aria-hidden="true" style="flex:0 0 auto;width:5px;height:5px;border-radius:999px;background:var(--accent-ink);transform:translateY(-0.2em)"></span><span style="min-width:0">' + esc(L(l)) + '</span></p>';
     }).join("");
     return '<div data-reveal style="position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:0.125rem 1.5rem;padding:0.625rem 0">' +
       '<span aria-hidden="true" style="position:absolute;left:calc(-1.5rem - 4px);top:1.05rem;width:7px;height:7px;border-radius:999px;background:' + (i === 0 ? "var(--accent)" : "var(--line2)") + '"></span>' +
