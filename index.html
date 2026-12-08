@@ -297,7 +297,7 @@ body.lb-open { overflow:hidden; }
 
 /* "All productions": a quiet text link under the section title */
 .link-more.to-prod:hover { color:#4ADE80 !important; }
-.about-photo img { object-position:calc(50% + 20px) 50% !important; }
+.about-photo img { object-position:calc(50% + 45px) 50% !important; }
 [data-theme="dark"] .link-more.to-prod:hover { color:#FACC15 !important; }
 .all-prod { display:inline-block; margin-top:.75rem; font-size:.875rem; font-weight:500; color:var(--muted); text-decoration:underline; text-decoration-color:var(--line2); text-underline-offset:.25em; transition:color 200ms ease-out, text-decoration-color 200ms ease-out; }
 .all-prod:hover { color:var(--text); text-decoration-color:currentColor; }
@@ -575,7 +575,7 @@ const CONTENT = {
       desc:  T("San Francisco, London, Sydney, Tokyo, four audiences, one connected experience.",
                "San Francisco, Londres, Sydney, Tokyo, quatre publics, une seule expérience connectée."),
       video: "https://www.youtube.com/live/qM-KxCr4I5I",
-      stats: [T("240K+ views", "240K+ vues"), T("10K+ watch hours", "10K+ heures de visionnage"), T("3x the prior year", "3x l'année précédente"), T("Main stage NPS +55", "NPS scène principale +55")],
+      stats: [T("240K+ views", "240K+ vues"), T("10K+ watch hours", "10K+ heures de visionnage"), T("4x the prior year", "4x l'année précédente"), T("Main stage NPS +55", "NPS scène principale +55")],
       tags: ["lead", "credir", "global"],
       body: T("Miro's flagship keynote, produced for four live audiences. The brief: beat Canvas 25 with a leaner team. I produced all four shows and partnered on creative direction, leading motion design and reviewing every animation. I designed how one story adapts to four different stage-screen setups, delivered a fully Japanese version for Tokyo, and directed the live-stream recording and a fast post-production flow for social.",
               "La keynote phare de Miro, produite pour quatre publics en direct. Le brief : faire mieux que Canvas 25 avec une équipe plus réduite. J'ai produit les quatre shows et participé à la direction créative, en pilotant le motion design et en relisant chaque animation. J'ai conçu l'adaptation d'une même histoire à quatre configurations d'écrans, livré une version entièrement japonaise pour Tokyo, et réalisé la captation du live ainsi qu'un flux de postproduction rapide pour les réseaux."),
@@ -651,13 +651,13 @@ const CONTENT = {
     { year: "2026", meta: "2026",
       short: T("Miro Slides", "Miro Slides"),
       title: T("Miro Slides: Product launch", "Miro Slides : lancement produit"),
-      desc:  T("One launch, a new AI-voiced workflow, and one of LinkedIn's best-performing videos at the time.",
-               "Un lancement, un nouveau workflow avec voix IA, et l'une des vidéos les plus performantes de LinkedIn à l'époque."),
+      desc:  T("One launch, a new AI-voiced workflow, and one of Miro's best-performing LinkedIn videos at the time.",
+               "Un lancement, un nouveau workflow avec voix IA, et l'une des vidéos LinkedIn les plus performantes de Miro à l'époque."),
       video: "https://www.youtube.com/watch?v=jx_gBqcyq_c",
-      stats: [T("One of LinkedIn's top-performing videos at the time", "L'une des vidéos les plus performantes de LinkedIn à l'époque"), T("First launch with AI voiceover", "Premier lancement avec voix off IA")],
+      stats: [T("One of Miro's top-performing LinkedIn videos at the time", "L'une des vidéos LinkedIn les plus performantes de Miro à l'époque"), T("First launch with AI voiceover", "Premier lancement avec voix off IA")],
       tags: ["lead", "ai", "partner"],
-      body: T("The launch video for Miro Slides. I built the production team from in-house and external partners and worked with the creative team to push the ambition without breaking the workflow. It was the first time we put AI voiceover into a launch: professional narration without studio delays, and easy re-records when the product changed late. The video became one of LinkedIn's highest-performing at the time, and AI voiceover is now part of how we make launch videos.",
-              "La vidéo de lancement de Miro Slides. J'ai monté l'équipe avec des partenaires internes et externes, et travaillé avec l'équipe créative pour viser haut sans casser le workflow. C'était la première fois que nous utilisions une voix off IA pour un lancement : une narration professionnelle sans délais de studio, et des réenregistrements faciles quand le produit changeait au dernier moment. La vidéo est devenue l'une des plus performantes de LinkedIn à l'époque, et la voix IA fait désormais partie de nos lancements."),
+      body: T("The launch video for Miro Slides. I built the production team from in-house and external partners and worked with the creative team to push the ambition without breaking the workflow. It was the first time we put AI voiceover into a launch: professional narration without studio delays, and easy re-records when the product changed late. The video became one of Miro's highest-performing LinkedIn videos at the time, and AI voiceover is now part of how we make launch videos.",
+              "La vidéo de lancement de Miro Slides. J'ai monté l'équipe avec des partenaires internes et externes, et travaillé avec l'équipe créative pour viser haut sans casser le workflow. C'était la première fois que nous utilisions une voix off IA pour un lancement : une narration professionnelle sans délais de studio, et des réenregistrements faciles quand le produit changeait au dernier moment. La vidéo est devenue l'une des vidéos LinkedIn les plus performantes de Miro à l'époque, et la voix IA fait désormais partie de nos lancements."),
       road: "",
       quote: "", quoteBy: "" },
         { title: T("Miro - Behind the Canvas", "Miro - Behind the Canvas"), meta: "2025",
@@ -779,42 +779,38 @@ const CONTENT = {
 
   /* ----- WORK HISTORY ----------------------------------------------------- */
   experience: [
-    { period: T("Jul 2020 – Jan 2027", "Juil. 2020 – janv. 2027"),
+    { period: T("Jul 2020 – Present", "Juil. 2020 – Aujourd'hui"),
       role: T("Brand Production Manager", "Brand Production Manager"),
       org:  T("Miro, Amsterdam", "Miro, Amsterdam"),
       lines: [
-        T("Lead creative production across brand, product launches, customer stories, announcements and global events, including the Canvas keynotes.",
-          "Pilote la production créative de la marque, des lancements produit, des témoignages clients, des annonces et des événements mondiaux, dont les keynotes Canvas."),
-        T("Direct talent and production crews, and shaped creative development.",
-          "Dirige les talents et les équipes de production, et a façonné le développement créatif."),
-        T("Built two full-size production studios in Amsterdam and Austin, alongside self-serve recording pods.",
-          "A construit deux studios de production complets à Amsterdam et Austin, ainsi que des cabines d'enregistrement en libre-service."),
-        T("Established production workflows, playbooks and infrastructure to support creative teams at scale.",
-          "A mis en place les processus, les guides et l'infrastructure de production qui soutiennent les équipes créatives à grande échelle.")] },
+        T("Produced and directed product launches, customer stories and brand films, managing stakeholders from brief to delivery while building production systems: 2 cyclorama studios, recording pods, playbooks, and AI-assisted pre-production that cut prep time by 50%.",
+          "A produit et réalisé des lancements produit, des témoignages clients et des films de marque, en gérant les parties prenantes du brief à la livraison, tout en construisant les systèmes de production : 2 studios cyclorama, des cabines d'enregistrement, des guides et une pré-production assistée par l'IA qui a réduit de 50 % le temps de préparation."),
+        T("Produced the Canvas keynote every year since 2020. Canvas 26: 4 cities worldwide, 240K+ views, 10K+ watch hours, 4x the prior year.",
+          "A produit la keynote Canvas chaque année depuis 2020. Canvas 26 : 4 villes dans le monde, 240K+ vues, 10K+ heures de visionnage, 4x l'année précédente."),
+        T("Started Miro's in-house video team in 2020, managing four people and a network of 30+ vendors, delivering 30+ productions a quarter.",
+          "A lancé l'équipe vidéo interne de Miro en 2020, en managant quatre personnes et un réseau de 30+ prestataires, pour 30+ productions par trimestre.")] },
 
     { period: T("Jun 2018 – Feb 2020", "Juin 2018 – févr. 2020"),
       role: T("Video Production Manager", "Video Production Manager"),
       org:  T("Movable Ink, New York", "Movable Ink, New York"),
       lines: [
-        T("Led the company's video production function.",
-          "A dirigé la fonction de production vidéo de l'entreprise."),
-        T("Executive producer of the annual event: Think Summit.",
-          "Producteur exécutif de l'événement annuel : le Think Summit."),
-        T("Built the company's in-house video studio and managed its production resources.",
-          "A construit le studio vidéo interne de l'entreprise et géré ses ressources de production.")] },
+        T("Owned company-wide video production, managing stakeholders, budgets, timelines and 10+ vendors across customer stories, product demos, multi-format ads and events.",
+          "A piloté la production vidéo de toute l'entreprise, en gérant les parties prenantes, les budgets, les plannings et 10+ prestataires, des témoignages clients et démos produit aux publicités multiformats et événements."),
+        T("Grew YouTube subscribers 20% year over year through organic content, using performance data to optimise engagement and promotion.",
+          "A fait croître de 20 % par an les abonnés YouTube grâce à du contenu organique, en s'appuyant sur les données de performance pour optimiser l'engagement et la promotion."),
+        T("Executive video producer for Think Summit, with 800+ marketers from 250+ brands attending each year.",
+          "Producteur vidéo exécutif du Think Summit, qui réunit chaque année 800+ marketeurs de 250+ marques.")] },
 
     { period: T("Feb 2012 – Jul 2017", "Févr. 2012 – juil. 2017"),
       role: T("Video Production Manager", "Video Production Manager"),
       org:  T("Atlassian, San Francisco & Sydney", "Atlassian, San Francisco & Sydney"),
       lines: [
-        T("Produced and directed brand, product and event content for a global technology company.",
-          "A produit et réalisé des contenus de marque, produit et événementiels pour une entreprise technologique mondiale."),
-        T("Producer and creative lead across five years of Atlassian Team events.",
-          "Producteur et directeur créatif sur cinq années d'événements Team d'Atlassian."),
-        T("Lead producer and director on product launches and the Team Playbook series.",
-          "Producteur principal et réalisateur de lancements produit et de la série Team Playbook."),
-        T("Built the company's video studio and managed internal and external production crews.",
-          "A construit le studio vidéo de l'entreprise et géré les équipes de production internes et externes.")] }
+        T("Led in-house production of hundreds of brand and product videos, generating millions of YouTube views, with budgets from $0 to $150K.",
+          "A dirigé la production interne de centaines de vidéos de marque et produit, générant des millions de vues sur YouTube, avec des budgets de 0 à 150 000 $."),
+        T("Hired and managed vendors, cast talent, and directed on-set crews of 20+.",
+          "A recruté et géré des prestataires, fait le casting des talents et dirigé des équipes de tournage de 20+ personnes."),
+        T("Produced and conducted interviews with C-suite executives and high-profile customers, such as The New York Times, Zendesk, or Amadeus.",
+          "A produit et mené des interviews avec des dirigeants et des clients de premier plan, comme le New York Times, Zendesk ou Amadeus.")] }
   ],
 
   /* ----- TESTIMONIALS ----------------------------------------------------
