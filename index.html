@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Samuel Rollier — Senior Creative Producer</title>
+<title>Samuel Rollier — Creative Production Lead</title>
 <meta name="description" content="Senior producer for tech companies: global keynotes, product launches and customer stories, and the studios, playbooks and tools that let teams make more of them.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Samuel Rollier — Senior Creative Producer">
+<meta property="og:title" content="Samuel Rollier — Creative Production Lead">
 <meta property="og:description" content="Senior producer for tech companies: global keynotes, product launches and customer stories, and the studios, playbooks and tools that let teams make more of them.">
 <meta name="theme-color" content="#F4F4F7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#333439" media="(prefers-color-scheme: dark)">
@@ -477,9 +477,9 @@ const CONTENT = {
     aboutCtaH:  T("Growing your creative team?", "Votre équipe créative s'agrandit ?"),
 
     /* ----- HOME PAGE ---------------------------------------------------- */
-    whoH:   T("Senior Creative Producer", "Producteur créatif senior"),
-    whoSub: T("Creative production, storytelling & systems at scale",
-              "Production créative, storytelling et systèmes à grande échelle"),
+    whoH:   T("Creative Production Lead", "Responsable production créative"),
+    whoSub: T("Production, creative &\nsystems at scale",
+              "Production, création &\nsystèmes à grande échelle"),
     who1: T("For 15 years, I've led video and creative production for tech companies including Atlassian, Movable Ink, and Miro. I lead ambitious productions, shape the stories and creative behind them. I build the teams, workflows, and systems that help them scale.",
            "Depuis 15 ans, je dirige la production vidéo et créative d'entreprises tech, dont Atlassian, Movable Ink et Miro. Je mène des productions ambitieuses, je façonne les histoires et la création qui les portent. Je construis les équipes, les processus et les systèmes qui les aident à passer à l'échelle."),
     who3: T("I enjoy taking an open-ended brief and giving it shape: turning it into a clear plan, working toward the right creative approach and bringing the right people together to make it happen. The best work happens when everyone understands what we're making and why. I also like staying close to the craft too, working through ideas, getting hands-on and helping bring the work to life.",
@@ -521,8 +521,8 @@ const CONTENT = {
     /* ----- ABOUT PAGE ---------------------------------------------------- */
     hH:     T("A little about me",
               "Un peu sur moi"),
-    hIntro: T("I'm a Senior Creative Producer working across Production, Creative development, and Systems. I started in video production in 2011 and moved into directing a year later. Since then, I've moved between hands-on craft, shaping ideas and managing teams and vendors, always staying close to both the work and the people making it.",
-             "Je suis producteur créatif senior, et je travaille à la fois sur la production, le développement créatif et les systèmes. J'ai débuté dans la production vidéo en 2011 et suis passé à la réalisation un an plus tard. Depuis, j'ai navigué entre le savoir-faire concret, la mise en forme des idées et la gestion des équipes et des prestataires, en restant toujours proche à la fois du travail et des personnes qui le font."),
+    hIntro: T("I'm a Creative Production Lead working across Production, Creative development, and Systems. I started in video production in 2011 and moved into directing a year later. Since then, I've moved between hands-on craft, shaping ideas and managing teams and vendors, always staying close to both the work and the people making it.",
+             "Je suis responsable de la production créative, et je travaille à la fois sur la production, le développement créatif et les systèmes. J'ai débuté dans la production vidéo en 2011 et suis passé à la réalisation un an plus tard. Depuis, j'ai navigué entre le savoir-faire concret, la mise en forme des idées et la gestion des équipes et des prestataires, en restant toujours proche à la fois du travail et des personnes qui le font."),
     aboutP1: T("I started in video production in 2011 and moved into directing a year later. Since then, I've moved between hands-on craft, creative shaping, team and vendors management, staying close to both the work and the people making it.",
                "J'ai débuté dans la production vidéo en 2011 et suis passé à la réalisation un an plus tard. Depuis, j'ai navigué entre le savoir-faire concret, la mise en forme créative et la gestion des équipes et des prestataires, en restant proche à la fois du travail et des personnes qui le font."),
     aboutP2: T("Across these roles, my work has gone beyond delivering individual projects. I've developed creative concepts, shaped narratives, directed talent and crews on set, led complex productions and built the infrastructure that makes creative work repeatable.",
@@ -1130,7 +1130,7 @@ function pageHome() {
   return '<section style="max-width:1280px;margin:0 auto;padding:clamp(3rem,7vw,6rem) 1.5rem clamp(4rem,8vw,8rem);display:flex;flex-wrap:wrap;align-items:center;gap:clamp(3rem,6vw,6rem)">' +
     '<div style="flex:1 1 420px;min-width:0">' +
       '<h1 data-reveal style="margin:0 0 1.5rem;max-width:12ch;font-size:clamp(2.5rem,5vw,4rem);font-weight:700;line-height:1.04;letter-spacing:-0.035em;text-wrap:balance">' + t("whoH") + '</h1>' +
-      '<p data-reveal style="margin:0 0 1.5rem;max-width:30ch;font-size:clamp(1.25rem,2vw,1.625rem);font-weight:600;line-height:1.3;letter-spacing:-0.02em;text-wrap:balance">' + t("whoSub") + '</p>' +
+      '<p data-reveal style="margin:0 0 1.5rem;max-width:30ch;font-size:clamp(1.25rem,2vw,1.625rem);font-weight:600;line-height:1.3;letter-spacing:-0.02em;text-wrap:balance">' + t("whoSub").split("\n").join("<br>") + '</p>' +
       '<p data-reveal style="margin:0 0 2.5rem;max-width:52ch;font-size:1.0625rem;line-height:1.6;color:var(--muted);text-wrap:pretty">' + t("who1") + '</p>' +
       '<div data-reveal style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-bottom:3rem">' +
         '<a class="btn-primary btn-fill" href="' + hrefFor("production") + '" style="display:inline-block;background:var(--accent);color:var(--on-accent);border:0;border-radius:0.75rem;padding:0.875rem 1.375rem;font-family:inherit;font-size:0.9375rem;font-weight:600;cursor:pointer;text-decoration:none"><span>' + t("ctaWork") + '</span></a>' +
@@ -1564,7 +1564,7 @@ function pageContact() {
 var RENDERERS = { home: pageHome, production: pageProduction, systems: pageSystems, about: pageAbout, contact: pageContact };
 
 var TITLES = {
-  home:       T("Samuel Rollier — Senior Creative Producer", "Samuel Rollier — Producteur créatif senior"),
+  home:       T("Samuel Rollier — Creative Production Lead", "Samuel Rollier — Responsable production créative"),
   production: T("Productions — Samuel Rollier", "Productions — Samuel Rollier"),
   systems:    T("Built for Scale — Samuel Rollier", "Conçu pour passer à l’échelle — Samuel Rollier"),
   about:      T("About — Samuel Rollier", "À propos — Samuel Rollier"),
