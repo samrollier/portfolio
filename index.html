@@ -482,10 +482,10 @@ const CONTENT = {
               "Production créative, storytelling et systèmes à grande échelle"),
     who1: T("For 15 years, I've led video and creative production for tech companies including Atlassian, Movable Ink, and Miro. I lead ambitious productions, shape the stories and creative behind them. I build the teams, workflows, and systems that help them scale.",
            "Depuis 15 ans, je dirige la production vidéo et créative d'entreprises tech, dont Atlassian, Movable Ink et Miro. Je mène des productions ambitieuses, je façonne les histoires et la création qui les portent. Je construis les équipes, les processus et les systèmes qui les aident à passer à l'échelle."),
-    who3: T("I enjoy taking an open-ended brief and giving it shape: turning it into a clear plan, working toward the right creative approach and bringing the right people together to make it happen. I like staying close to the craft too, working through ideas, getting hands-on and helping bring the work to life. The best work happens when everyone understands what we're making and why.",
-           "J'aime prendre un brief ouvert et lui donner forme : en faire un plan clair, chercher la bonne approche créative et réunir les bonnes personnes pour que cela se réalise. J'aime aussi rester proche du savoir-faire, travailler les idées, mettre la main à la pâte et contribuer à donner vie au travail. Le meilleur travail naît quand chacun comprend ce que nous faisons et pourquoi."),
-    aboutP3: T("With AI changing how we work and production becoming less and less linear, I'm also building creative systems to find the right balance between structure and flexibility, so work can move faster without losing quality.",
-              "Avec l'IA qui change notre façon de travailler et une production de moins en moins linéaire, je construis aussi des systèmes créatifs pour trouver le bon équilibre entre structure et souplesse, afin que le travail aille plus vite sans perdre en qualité."),
+    who3: T("I enjoy taking an open-ended brief and giving it shape: turning it into a clear plan, working toward the right creative approach and bringing the right people together to make it happen. The best work happens when everyone understands what we're making and why. I also like staying close to the craft too, working through ideas, getting hands-on and helping bring the work to life.",
+           "J'aime prendre un brief ouvert et lui donner forme : en faire un plan clair, chercher la bonne approche créative et réunir les bonnes personnes pour que cela se réalise. Le meilleur travail naît quand chacun comprend ce que nous faisons et pourquoi. J'aime aussi rester proche du savoir-faire, travailler les idées, mettre la main à la pâte et contribuer à donner vie au travail."),
+    aboutP3: T("With AI changing how we work and production becoming less and less linear, I'm also building creative systems to find the right balance between structure and flexibility, so work can move faster, with quality built into the process from the start.",
+              "Avec l'IA qui change notre façon de travailler et une production de moins en moins linéaire, je construis aussi des systèmes créatifs pour trouver le bon équilibre entre structure et souplesse, afin que le travail aille plus vite, avec la qualité intégrée au processus dès le départ."),
     mBasedV:    T("Based in Amsterdam, working in Europe.", "Basé à Amsterdam, je travaille partout en Europe."),
     mPracticeV: T("Marketing & Product / Video & Event / Creative Systems",
                   "Marketing & Produit / Vidéo & Événementiel / Systèmes créatifs"),
@@ -856,8 +856,8 @@ const CONTENT = {
       d: T("I shape ideas and creative approaches, from finding the right story to turning product concepts into clear, engaging visuals.",
            "Je façonne les idées et les approches créatives, de la recherche de la bonne histoire à la transformation de concepts produit en visuels clairs et engageants.") },
     { n: "03", t: T("Systems", "Systèmes"),
-      d: T("I build studios, workflows and tools that make collaboration easier and help people and teams deliver strong creative work, consistently.",
-           "Je construis des studios, des processus et des outils qui facilitent la collaboration et aident les personnes et les équipes à livrer un travail créatif solide, de façon constante.") }
+      d: T("I build studios, workflows and bring the right tools, guiding teams to use them confidently and deliver strong creative work consistently.",
+           "Je construis des studios, des processus et j'apporte les bons outils, en guidant les équipes pour qu'elles les utilisent avec confiance et livrent un travail créatif solide, de façon constante.") }
   ],
 
   /* ----- HOW YOU WORK (kept for later; not shown at the moment) ---------- */
@@ -1500,12 +1500,11 @@ function pageAbout() {
       '<h1 data-reveal style="margin:0 0 1.25rem;max-width:18ch;font-size:clamp(2.5rem,5vw,4rem);font-weight:700;line-height:1.04;letter-spacing:-0.035em;text-wrap:balance">' + t("hH") + '</h1>' +
       '<p data-reveal style="margin:0 0 1.5rem;max-width:52ch;font-size:clamp(1.1875rem,1.8vw,1.4375rem);line-height:1.5;letter-spacing:-0.01em;text-wrap:pretty">' + t("hIntro") + '</p>' +
       '<p data-reveal style="margin:0 0 1rem;max-width:58ch;color:var(--muted);text-wrap:pretty">' + t("who3") + '</p>' +
-      '<p data-reveal style="margin:0;max-width:58ch;color:var(--muted);text-wrap:pretty">' + t("aboutP3") + '</p>' +
+      '<p data-reveal style="margin:0 0 2rem;max-width:58ch;color:var(--muted);text-wrap:pretty">' + t("aboutP3") + '</p>' + disciplines +
     '</div>' +
     '<div data-reveal class="about-photo" style="flex:1 1 300px;min-width:0;max-width:440px;position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:var(--surface2);box-shadow:var(--shadow)">' +
       slot(CONTENT.images.portrait, "Drop a portrait, 4:5", "rect", 0, "cover") +
-    '</div>' +
-    '<div style="flex:1 1 100%;min-width:0">' + disciplines + '</div></section>' +
+    '</div></section>' +
 
     '<section style="border-top:1px solid var(--line);background:color-mix(in srgb, var(--surface) 70%, transparent)">' +
     '<div style="max-width:1280px;margin:0 auto;padding:clamp(3rem,6vw,5rem) 1.5rem;display:flex;flex-wrap:wrap;gap:1.5rem clamp(2rem,6vw,6rem)">' +
