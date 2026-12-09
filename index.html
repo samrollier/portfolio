@@ -297,7 +297,7 @@ body.lb-open { overflow:hidden; }
 
 /* "All productions": a quiet text link under the section title */
 .link-more.to-prod:hover { color:#4ADE80 !important; }
-.about-photo img { object-position:calc(50% + 35px) 50% !important; }
+.about-photo img { object-position:calc(50% + 55px) 50% !important; transform:translateY(10px) scale(1.1526); transform-origin:86.9% 100%; }
 [data-theme="dark"] .link-more.to-prod:hover { color:#FACC15 !important; }
 .all-prod { display:inline-block; margin-top:.75rem; font-size:.875rem; font-weight:500; color:var(--muted); text-decoration:underline; text-decoration-color:var(--line2); text-underline-offset:.25em; transition:color 200ms ease-out, text-decoration-color 200ms ease-out; }
 .all-prod:hover { color:var(--text); text-decoration-color:currentColor; }
@@ -780,15 +780,17 @@ const CONTENT = {
   /* ----- WORK HISTORY ----------------------------------------------------- */
   experience: [
     { period: T("Jul 2020 – Present", "Juil. 2020 – Aujourd'hui"),
-      role: T("Brand Production Manager", "Brand Production Manager"),
+      role: T("Brand Production Lead", "Brand Production Lead"),
       org:  T("Miro, Amsterdam", "Miro, Amsterdam"),
       lines: [
-        T("Produced and directed product launches, customer stories and brand films, managing stakeholders from brief to delivery while building production systems: 2 cyclorama studios, recording pods, playbooks, and AI-assisted pre-production that cut prep time by 50%.",
-          "A produit et réalisé des lancements produit, des témoignages clients et des films de marque, en gérant les parties prenantes du brief à la livraison, tout en construisant les systèmes de production : 2 studios cyclorama, des cabines d'enregistrement, des guides et une pré-production assistée par l'IA qui a réduit de 50 % le temps de préparation."),
-        T("Produced the Canvas keynote every year since 2020. Canvas 26: 4 cities worldwide, 240K+ views, 10K+ watch hours, 4x the prior year.",
-          "A produit la keynote Canvas chaque année depuis 2020. Canvas 26 : 4 villes dans le monde, 240K+ vues, 10K+ heures de visionnage, 4x l'année précédente."),
-        T("Started Miro's in-house video team in 2020, managing four people and a network of 30+ vendors, delivering 30+ productions a quarter.",
-          "A lancé l'équipe vidéo interne de Miro en 2020, en managant quatre personnes et un réseau de 30+ prestataires, pour 30+ productions par trimestre.")] },
+        T("Led end-to-end production of product launch videos, customer stories and brand films, managing stakeholders, in-house teams, and a network of 40+ global partners.",
+          "A dirigé de bout en bout la production de vidéos de lancement produit, de témoignages clients et de films de marque, en gérant les parties prenantes, les équipes internes et un réseau de 40+ partenaires dans le monde."),
+        T("Produced the Canvas keynote every year since 2020. Canvas 26: 4 cities worldwide, 240K+ views, 10K+ watch hours, 4x the prior year, with a main-stage NPS of +55.",
+          "A produit la keynote Canvas chaque année depuis 2020. Canvas 26 : 4 villes dans le monde, 240K+ vues, 10K+ heures de visionnage, 4x l'année précédente, avec un NPS de +55 sur la scène principale."),
+        T("Built the production systems behind the work: 2 cyclorama studios, recording pods, playbooks, templates and AI-assisted workflow that cut prep time by 50%.",
+          "A construit les systèmes de production qui soutiennent le travail : 2 studios cyclorama, des cabines d'enregistrement, des guides, des modèles et un workflow assisté par l'IA qui a réduit de 50 % le temps de préparation."),
+        T("Started Miro's in-house video team in 2020, managing 4 people and a network of 20+ vendors, delivering 30+ productions a quarter.",
+          "A lancé l'équipe vidéo interne de Miro en 2020, en managant 4 personnes et un réseau de 20+ prestataires, pour 30+ productions par trimestre.")] },
 
     { period: T("Jun 2018 – Feb 2020", "Juin 2018 – févr. 2020"),
       role: T("Video Production Manager", "Video Production Manager"),
