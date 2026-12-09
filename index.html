@@ -355,6 +355,33 @@ body.lb-open { overflow:hidden; }
 .skip-link { position:absolute; left:-9999px; top:0; z-index:2000; padding:.75rem 1rem; background:var(--surface); color:var(--text); border:1px solid var(--line2); border-radius:0 0 .5rem 0; }
 .skip-link:focus { left:0; }
 :focus-visible { outline:2px solid #FACC15; outline-offset:2px; border-radius:2px; }
+
+/* Built for Scale visuals */
+.sysv { display:grid; gap:clamp(.75rem,1.6vw,1.25rem); }
+.sysv-tile { position:relative; overflow:hidden; border-radius:4px; background:var(--surface2); box-shadow:var(--shadow); aspect-ratio:3/2; }
+.sysv-1 .sysv-tile { aspect-ratio:16/10; }
+@media (min-width: 760px) {
+  .sysv-0 { grid-template-columns:minmax(0,2.3fr) minmax(0,1fr); align-items:stretch; }
+  .sysv-0 .sysv-tile { aspect-ratio:auto; }
+  .sysv-0-0 { aspect-ratio:16/9 !important; }
+  .sysv-1 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .sysv-2 { grid-template-columns:repeat(12,minmax(0,1fr)); grid-auto-rows:clamp(170px,23vw,300px); }
+  .sysv-2 .sysv-tile { aspect-ratio:auto; }
+  .sysv-2-0 { grid-column:span 7; } .sysv-2-1 { grid-column:span 5; }
+  .sysv-2-2 { grid-column:span 4; } .sysv-2-3 { grid-column:span 8; }
+}
+@media (max-width: 759px) { .sysv-0-1 { aspect-ratio:4/5; } }
+
+/* Name in the top bar: no pill, text only. On hover the black name fades out (0.4s)
+   while a white copy of it fades in on top (0.2s); reversed on leave. */
+.brand::before, .brand::after { content:none !important; display:none !important; }
+.brand, .brand.btn-fill { margin-left:0 !important; background:none !important; box-shadow:none !important; }
+.brand .brand-name { position:relative; color:var(--text) !important; -webkit-text-fill-color:currentColor !important; transition:color 400ms ease !important; }
+.brand .brand-name::after { content:attr(data-text); position:absolute; left:0; top:0; color:#FFFFFF; -webkit-text-fill-color:#FFFFFF; opacity:0; transition:opacity 200ms ease; pointer-events:none; }
+.brand:hover .brand-name, .brand:focus-visible .brand-name,
+[data-theme="dark"] .brand:hover .brand-name, [data-theme="dark"] .brand:focus-visible .brand-name { color:transparent !important; -webkit-text-fill-color:transparent !important; }
+.brand:hover .brand-name::after, .brand:focus-visible .brand-name::after { opacity:1; }
+@media (prefers-reduced-motion: reduce) { .brand .brand-name, .brand .brand-name::after { transition:none !important; } }
 </style>
 </head>
 
@@ -418,11 +445,9 @@ const CONTENT = {
     /* Built for Scale page: one list per system, same order as the systems
        further down. Leave "" to show a labelled placeholder. Everything 2.40:1. */
     systems: [
-      [""],   // 01  AI-assisted pre-production
-      [""],   // 02  Guidelines and playbooks
-      [""],   // 03  Studios and video spaces
-      [""],   // 04  Global event production models
-      [""]    // 05  Product demo enablement
+      ["", ""],           // 01  AI-assisted pre-production: wide workflow view, narrow app capture
+      ["", ""],           // 02  Guidelines and playbook: two screen captures, same width
+      ["", "", "", ""]    // 03  Studios and video spaces: four photos, different widths
     ],
 
     // One logo per job, same order as the work history.
@@ -478,17 +503,17 @@ const CONTENT = {
 
     /* ----- HOME PAGE ---------------------------------------------------- */
     whoH:   T("Creative Production Lead", "Responsable production créative"),
-    whoSub: T("Production, creative &\nsystems at scale",
-              "Production, création &\nsystèmes à grande échelle"),
-    who1: T("For 15 years, I've led video and creative production for tech companies including Atlassian, Movable Ink, and Miro. I lead ambitious productions and shape the stories and creative behind them. Along the way, I'm building teams, workflows, and systems that help creative production scale and move faster in an AI-forward world.",
-           "Depuis 15 ans, je dirige la production vidéo et créative d'entreprises tech, dont Atlassian, Movable Ink et Miro. Je mène des productions ambitieuses et je façonne les histoires et la création qui les portent. En chemin, je construis des équipes, des processus et des systèmes qui aident la production créative à passer à l'échelle et à aller plus vite dans un monde tourné vers l'IA."),
+    whoSub: T("I bring creative ambition and practical thinking together.",
+              "J'allie ambition créative et sens pratique."),
+    who1: T("For 15 years, I've led video and creative production for tech companies including Atlassian, Movable Ink, and Miro. I lead bold productions and shape the stories and creative behind them. Along the way, I'm building teams, workflows, and systems that help creative production scale and move faster in an AI-forward world.",
+           "Depuis 15 ans, je dirige la production vidéo et créative d'entreprises tech, dont Atlassian, Movable Ink et Miro. Je mène des productions audacieuses et je façonne les histoires et la création qui les portent. En chemin, je construis des équipes, des processus et des systèmes qui aident la production créative à passer à l'échelle et à aller plus vite dans un monde tourné vers l'IA."),
     who3: T("I enjoy the challenge of an open-ended brief, helping turn early thinking into a clear creative and production approach. I always stay close to the creative conversations as the work develops. At the same time, I keep sight of the practical decisions needed to make the idea happen, helping the team move forward without losing what made it strong.",
            "J'aime le défi d'un brief ouvert, en aidant à transformer les premières réflexions en une approche créative et de production claire. Je reste toujours proche des échanges créatifs à mesure que le travail se développe. En même temps, je garde en tête les décisions pratiques nécessaires pour que l'idée se réalise, en aidant l'équipe à avancer sans perdre ce qui faisait sa force."),
-    aboutP3: T("With AI changing how we work and production becoming less and less linear, I'm also building creative systems to find the right balance between structure and flexibility, so work can move faster, with creative excellence built into the process from the start.",
-              "Avec l'IA qui change notre façon de travailler et une production de moins en moins linéaire, je construis aussi des systèmes créatifs pour trouver le bon équilibre entre structure et souplesse, afin que le travail aille plus vite, avec l'excellence créative intégrée au processus dès le départ."),
+    aboutP3: T("With AI changing how we work and production becoming less and less linear, I'm also building scalable systems to find the right balance between structure and flexibility, so work can move faster, with creative excellence built into the process from the start.",
+              "Avec l'IA qui change notre façon de travailler et une production de moins en moins linéaire, je construis aussi des systèmes évolutifs pour trouver le bon équilibre entre structure et souplesse, afin que le travail aille plus vite, avec l'excellence créative intégrée au processus dès le départ."),
     mBasedV:    T("Based in Amsterdam, working in Europe.", "Basé à Amsterdam, je travaille partout en Europe."),
-    mPracticeV: T("Marketing & Product / Video & Event / Creative Systems",
-                  "Marketing & Produit / Vidéo & Événementiel / Systèmes créatifs"),
+    mPracticeV: T("Marketing & Product / Video & Event / Scalable Systems",
+                  "Marketing & Produit / Vidéo & Événementiel / Systèmes évolutifs"),
     figLabel:   T("15+ YEARS IN TECH", "15+ ANS DANS LA TECH"),
     figText:    T("San Francisco, New York, Sydney, Amsterdam, Paris. Across different teams and time zones, I make big creative ideas happen.",
                   "San Francisco, New York, Sydney, Amsterdam, Paris. Entre équipes et fuseaux horaires différents, je fais exister de grandes idées créatives."),
@@ -500,7 +525,7 @@ const CONTENT = {
 
     /* ----- PRODUCTIONS PAGE --------------------------------------------- */
     pH:     T("Stories, shot and shipped", "Des histoires, tournées et livrées"),
-    pSelect: T("A selection of projects across formats and stories.", "Une sélection de projets, tous formats et toutes histoires confondus."),
+    pSelect: T("I've picked a few projects that give you a feel for the kind of work I do, the stories I help shape and the formats I love working across.", "J'ai choisi quelques projets qui donnent une idée du travail que je fais, des histoires que j'aide à façonner et des formats dans lesquels j'aime travailler."),
     pIntro: T("Fifteen years of producing video for tech companies: global keynotes, product launches, customer stories and brand work for Atlassian, Movable Ink and Miro. Three productions in depth, then the rest of the work by type.",
               "Quinze ans de production vidéo pour la tech : keynotes internationales, lancements produit, témoignages clients et films de marque pour Atlassian, Movable Ink et Miro. Trois productions en détail, puis le reste du travail par type."),
     byTypeLabel:   T("The work by type", "Le travail par type"),
@@ -513,16 +538,15 @@ const CONTENT = {
 
     /* ----- SYSTEMS PAGE -------------------------------------------------- */
     sH:     T("The machine behind the work", "La machine derrière le travail"),
-    sIntro: T("Productions rarely break at the craft. They break at the handoffs: briefs, versions, approvals, reuse. These are the tools, standards, spaces and models I've built to remove that friction, so more people can make good video and the team can focus on the work that needs it.",
-              "Une production casse rarement sur le savoir-faire. Elle casse dans les passages de relais : briefs, versions, validations, réutilisation. Voici les outils, standards, espaces et modèles que j'ai construits pour supprimer ces frictions, afin que plus de personnes puissent faire de bonnes vidéos et que l'équipe se concentre sur ce qui en a besoin."),
+    sIntro: T("Productions rarely break at the craft. They break at the handoffs: briefs, versions, approvals, reuse. These are the tools, standards and spaces I've built to remove that friction, so more people can make good video and the team can focus on the work that needs it.",
+              "Une production casse rarement sur le savoir-faire. Elle casse dans les passages de relais : briefs, versions, validations, réutilisation. Voici les outils, standards et espaces que j'ai construits pour supprimer ces frictions, afin que plus de personnes puissent faire de bonnes vidéos et que l'équipe se concentre sur ce qui en a besoin."),
     builtWith:   T("Built with", "Outils"),
     whatChanged: T("What changed", "Ce qui a changé"),
 
     /* ----- ABOUT PAGE ---------------------------------------------------- */
     hH:     T("A little about me",
               "Un peu sur moi"),
-    hIntro: T("I started out in video production in 2011, moved into directing a year later, and soon began working on content for major events. Today, as a Creative Production Lead, I oversee the full production process, from planning and managing teams and vendors to working alongside creatives as ideas take shape. I bring the creative and operational sides together, making sure the ambition is matched by a clear path to delivery.",
-             "J'ai débuté dans la production vidéo en 2011, suis passé à la réalisation un an plus tard, puis j'ai rapidement travaillé sur des contenus pour de grands événements. Aujourd'hui, en tant que Creative Production Lead, je supervise l'ensemble du processus de production, de la planification et de la gestion des équipes et des prestataires au travail aux côtés des créatifs à mesure que les idées prennent forme. Je réunis les dimensions créative et opérationnelle, pour que l'ambition s'accompagne d'un chemin clair vers la livraison."),
+    hIntro: T("As a Creative Production Lead,", "En tant que Creative Production Lead,"),
     aboutP1: T("I started in video production in 2011 and moved into directing a year later. Since then, I've moved between hands-on craft, creative shaping, team and vendors management, staying close to both the work and the people making it.",
                "J'ai débuté dans la production vidéo en 2011 et suis passé à la réalisation un an plus tard. Depuis, j'ai navigué entre le savoir-faire concret, la mise en forme créative et la gestion des équipes et des prestataires, en restant proche à la fois du travail et des personnes qui le font."),
     aboutP2: T("Across these roles, my work has gone beyond delivering individual projects. I've developed creative concepts, shaped narratives, directed talent and crews on set, led complex productions and built the infrastructure that makes creative work repeatable.",
@@ -722,59 +746,45 @@ const CONTENT = {
   /* ----- YOUR SYSTEMS (Built for Scale page) ------------------------------ */
   systems: [
     { n: "01",
-      kind:  T("AI workflow", "Workflow IA"), since: T("Product launch videos", "Vidéos de lancement produit"),
+      kind:  T("AI experiment", "Expérimentation IA"), since: T("Product launch videos", "Vidéos de lancement produit"),
       title: T("AI-assisted pre-production", "Préproduction assistée par IA"),
-      ph:    T("Image to add: AI storyboard and animatic frames from a launch video", "Image à ajouter : storyboard et animatique IA d'une vidéo de lancement"),
-      lede: T("An assisted workflow for developing concepts, scripts, storyboards, animatics, music and voiceover for product launch videos. It aligns stakeholders around launch-video best practices early, and lets designers, motion designers and the rest of the creative team start much sooner.",
-              "Un workflow assisté pour développer concepts, scripts, storyboards, animatiques, musique et voix off des vidéos de lancement produit. Il aligne les parties prenantes sur les bonnes pratiques dès le départ, et permet aux designers, motion designers et à toute l'équipe créative de démarrer bien plus tôt."),
-      stack: T("AI-assisted scripting, storyboarding, animatics, music and voiceover, built around launch-video best practices",
-               "Script, storyboard, animatique, musique et voix off assistés par IA, autour des bonnes pratiques des vidéos de lancement"),
-      impact: T("Pre-production moves about 50% faster, and AI voiceover is now part of the live workflow.",
-                "La préproduction avance environ 50 % plus vite, et la voix off IA fait désormais partie du workflow.") },
+      visuals: [
+        T("Image to add: wide view of the AI pre-production workflow", "Image à ajouter : vue large du workflow de préproduction IA"),
+        T("Image to add: the app, narrow capture", "Image à ajouter : l'application, capture étroite")],
+      lede: T("An experiment in using AI to accelerate pre-production for product launch videos: an assisted workflow to explore concepts, scripts, storyboards, animatics, music and voiceover. It aligned stakeholders around launch-video best practices early, and let designers and motion designers start sooner.",
+              "Une expérimentation pour accélérer la préproduction des vidéos de lancement produit grâce à l'IA : un workflow assisté pour explorer concepts, scripts, storyboards, animatiques, musique et voix off. Il alignait les parties prenantes sur les bonnes pratiques dès le départ, et permettait aux designers et motion designers de démarrer plus tôt."),
+      stack: T("AI-assisted scripting, storyboarding, animatics, music and voiceover, explored around launch-video best practices",
+               "Script, storyboard, animatique, musique et voix off assistés par IA, explorés autour des bonnes pratiques des vidéos de lancement"),
+      impact: T("In early tests, pre-production moved about 50% faster.",
+                "Lors des premiers tests, la préproduction avançait environ 50 % plus vite.") },
 
     { n: "02",
       kind:  T("Standards", "Standards"), since: T("For teams and vendors", "Pour les équipes et les prestataires"),
-      title: T("Video production guidelines and playbooks", "Guides et playbooks de production vidéo"),
-      ph:    T("Image to add: pages from the video production guidelines", "Image à ajouter : pages du guide de production vidéo"),
-      lede: T("Shared standards for how video gets made, written for colleagues and for outside vendors, so everyone works from the same assets and the same principles. Step-by-step templates in Canva and Screen Studio let anyone in the organization create video from scratch.",
-              "Des standards communs sur la façon de faire de la vidéo, écrits pour les collègues comme pour les prestataires, afin que chacun travaille avec les mêmes assets et les mêmes principes. Des modèles pas à pas sur Canva et Screen Studio permettent à chacun de créer une vidéo de zéro."),
-      stack: T("Video guidelines, vendor briefs, Canva and Screen Studio templates, step-by-step guides",
-               "Guide vidéo, briefs prestataires, modèles Canva et Screen Studio, guides pas à pas"),
-      impact: T("People with no video experience produce consistent, on-brand marketing and product videos.",
-                "Des personnes sans expérience vidéo produisent des vidéos marketing et produit cohérentes et fidèles à la marque.") },
+      title: T("Video production guidelines and playbook", "Guide et playbook de production vidéo"),
+      visuals: [
+        T("Image to add: pages from the video production guidelines", "Image à ajouter : pages du guide de production vidéo"),
+        T("Image to add: playbook or Screen Studio demo workflow", "Image à ajouter : playbook ou workflow de démo Screen Studio")],
+      lede: T("Shared standards for how video gets made, written for colleagues and outside vendors, so everyone works from the same assets and principles. Guidelines and step-by-step templates in Canva and Screen Studio enable self-serve production for the product team, supported by recording pods created for this purpose. The next step was moving from pods to full studios and video spaces.",
+              "Des standards communs sur la façon de faire de la vidéo, écrits pour les collègues comme pour les prestataires, afin que chacun travaille avec les mêmes assets et les mêmes principes. Des guides et des modèles pas à pas sur Canva et Screen Studio permettent à l'équipe produit de produire en autonomie, avec des cabines d'enregistrement créées dans ce but. L'étape suivante : passer des cabines à de vrais studios et espaces vidéo."),
+      stack: T("Video guidelines, vendor briefs, Canva and Screen Studio templates, recording pods for product teams, step-by-step guides",
+               "Guide vidéo, briefs prestataires, modèles Canva et Screen Studio, cabines d'enregistrement pour les équipes produit, guides pas à pas"),
+      impact: T("People with no video experience, product marketers included, produce consistent, on-brand marketing and product videos.",
+                "Des personnes sans expérience vidéo, product marketers compris, produisent des vidéos marketing et produit cohérentes et fidèles à la marque.") },
 
     { n: "03",
       kind:  T("Spaces", "Espaces"), since: T("Atlassian · Movable Ink · Miro", "Atlassian · Movable Ink · Miro"),
       title: T("Studios and video spaces", "Studios et espaces vidéo"),
-      ph:    T("Image to add: Amsterdam studio with cyclorama", "Image à ajouter : studio d'Amsterdam avec cyclorama"),
+      visuals: [
+        T("Image to add: Amsterdam studio with cyclorama", "Image à ajouter : studio d'Amsterdam avec cyclorama"),
+        T("Image to add: Austin studio", "Image à ajouter : studio d'Austin"),
+        T("Image to add: videocast or podcast space", "Image à ajouter : espace vidéocast ou podcast"),
+        T("Image to add: recording pod or testimonial set", "Image à ajouter : cabine d'enregistrement ou plateau de témoignage")],
       lede: T("I've built a video studio at each of the last three tech companies I worked for. At Miro: two full-size studios in Amsterdam and Austin, plus smaller spaces for webinars, podcasts, videocasts, product recordings and demos, with instructions anyone can follow.",
               "J'ai construit un studio vidéo dans chacune des trois dernières entreprises tech où j'ai travaillé. Chez Miro : deux studios complets à Amsterdam et Austin, et des espaces plus petits pour webinaires, podcasts, vidéocasts, enregistrements et démos produit, avec des instructions que chacun peut suivre."),
       stack: T("Two 40–80 m² studios with cyclorama (Amsterdam, Austin), smaller recording spaces and bookable pods",
                "Deux studios de 40 à 80 m² avec cyclorama (Amsterdam, Austin), espaces d'enregistrement et cabines réservables"),
       impact: T("Teams create high-quality content on their own, cutting production overhead. The studios now also host customer testimonial recordings.",
-                "Les équipes créent seules des contenus de qualité, ce qui réduit les coûts de production. Les studios accueillent aussi des témoignages clients.") },
-
-    { n: "04",
-      kind:  T("Production model", "Modèle de production"), since: T("Amsterdam · San Francisco · London · Sydney · Tokyo", "Amsterdam · San Francisco · Londres · Sydney · Tokyo"),
-      title: T("Global event production models", "Modèles de production d'événements internationaux"),
-      ph:    T("Image to add: screen-configuration plan across four venues", "Image à ajouter : plan des configurations d'écrans sur quatre sites"),
-      lede: T("Production approaches for distributed teams: one video series filmed across Amsterdam and San Francisco with the right vendors for each location, so it feels like one seamless experience. For global events, content designed once and repeated across locations, each with its own layout and technical spec.",
-              "Des approches de production pour des équipes réparties : une même série tournée entre Amsterdam et San Francisco avec les bons prestataires dans chaque ville, pour une expérience fluide. Pour les événements internationaux, des contenus conçus une fois et déclinés sur chaque site, avec sa propre configuration et ses spécifications techniques."),
-      stack: T("Location playbooks, vendor matching per city, content adapted to each venue's screens and spec",
-               "Playbooks par lieu, prestataires choisis par ville, contenus adaptés aux écrans et contraintes de chaque site"),
-      impact: T("Canvas 26 ran in four cities on four screen setups as one experience.",
-                "Canvas 26 s'est déroulé dans quatre villes, sur quatre configurations d'écrans, comme une seule expérience.") },
-
-    { n: "05",
-      kind:  T("Self-serve", "Libre-service"), since: T("Screen Studio · Canva", "Screen Studio · Canva"),
-      title: T("Product demo enablement", "Démos produit en libre-service"),
-      ph:    T("Image to add: recording pod and Screen Studio demo workflow", "Image à ajouter : cabine d'enregistrement et workflow de démo Screen Studio"),
-      lede: T("Recording spaces where, with a flip of a switch, employees turn on light, microphone and webcam to record their screen, plus access to tools like Screen Studio and Canva to start or finish their videos. Together they let people share and produce product demo videos at scale.",
-              "Des espaces d'enregistrement où, d'un simple interrupteur, les employés allument lumière, micro et webcam pour enregistrer leur écran, avec un accès à des outils comme Screen Studio et Canva pour démarrer ou finaliser leurs vidéos. Ensemble, ils permettent de produire et partager des démos produit à grande échelle."),
-      stack: T("One-switch recording rooms, Screen Studio and Canva workflows, step-by-step guides",
-               "Salles d'enregistrement à interrupteur unique, workflows Screen Studio et Canva, guides pas à pas"),
-      impact: T("Product marketers now use the Screen Studio demo workflow, so demos come from the people who know the product best.",
-                "Les product marketers utilisent désormais le workflow de démo Screen Studio : les démos viennent de ceux qui connaissent le mieux le produit.") }
+                "Les équipes créent seules des contenus de qualité, ce qui réduit les coûts de production. Les studios accueillent aussi des témoignages clients.") }
   ],
 
   /* ----- WORK HISTORY ----------------------------------------------------- */
@@ -785,8 +795,8 @@ const CONTENT = {
       lines: [
         T("Led end-to-end production of product launch videos, customer stories and brand films, managing stakeholders, in-house teams, and a network of 40+ global partners.",
           "A dirigé de bout en bout la production de vidéos de lancement produit, de témoignages clients et de films de marque, en gérant les parties prenantes, les équipes internes et un réseau de 40+ partenaires dans le monde."),
-        T("Produced the Canvas keynote every year since 2020. Canvas 26: 4 cities worldwide, 240K+ views, 10K+ watch hours, 4x the prior year, with a main-stage NPS of +55.",
-          "A produit la keynote Canvas chaque année depuis 2020. Canvas 26 : 4 villes dans le monde, 240K+ vues, 10K+ heures de visionnage, 4x l'année précédente, avec un NPS de +55 sur la scène principale."),
+        T("Owned Canvas keynote production each year. Canvas 26: 4 cities worldwide, 240K+ views, 10K+ watch hours, 4x the prior year, and a main-stage NPS of +55.",
+          "A piloté la production de la keynote Canvas chaque année. Canvas 26 : 4 villes dans le monde, 240K+ vues, 10K+ heures de visionnage, 4x l'année précédente, et un NPS de +55 sur la scène principale."),
         T("Built the production systems behind the work: 2 cyclorama studios, recording pods, playbooks, templates and AI-assisted workflow that cut prep time by 50%.",
           "A construit les systèmes de production qui soutiennent le travail : 2 studios cyclorama, des cabines d'enregistrement, des guides, des modèles et un workflow assisté par l'IA qui a réduit de 50 % le temps de préparation."),
         T("Started Miro’s in-house video team in 2020, leading a team of 4 and developing a network of vendors to deliver 30+ productions per quarter.",
@@ -807,9 +817,9 @@ const CONTENT = {
       role: T("Video Production Manager", "Video Production Manager"),
       org:  T("Atlassian, San Francisco & Sydney", "Atlassian, San Francisco & Sydney"),
       lines: [
-        T("Led in-house production of hundreds of brand and product videos, generating millions of YouTube views, with budgets from $0 to $150K.",
-          "A dirigé la production interne de centaines de vidéos de marque et produit, générant des millions de vues sur YouTube, avec des budgets de 0 à 150 000 $."),
-        T("Hired and managed vendors, cast talent, and directed on-set crews of 20+.",
+        T("Led in-house production of 100+ brand and product videos, generating millions of YouTube views, with budgets from $0 to $150K.",
+          "A dirigé la production interne de 100+ vidéos de marque et produit, générant des millions de vues sur YouTube, avec des budgets de 0 à 150 000 $."),
+        T("Hired and managed vendors, cast talents, and directed on-set crews of 20+.",
           "A recruté et géré des prestataires, fait le casting des talents et dirigé des équipes de tournage de 20+ personnes."),
         T("Produced and conducted interviews with C-suite executives and high-profile customers, such as The New York Times, Zendesk, or Amadeus.",
           "A produit et mené des interviews avec des dirigeants et des clients de premier plan, comme le New York Times, Zendesk ou Amadeus.")] }
@@ -821,8 +831,8 @@ const CONTENT = {
     { quote: T("It was reassuring to have Sam's production and creative expertise to execute strongly under pressure. I can't see Miro executing our most important productions without him.",
                "C'était rassurant de pouvoir compter sur l'expertise de Sam en production et en création pour exécuter avec force sous pression. Je ne vois pas Miro réaliser ses productions les plus importantes sans lui."),
       name: T("Tom Smith", "Tom Smith"), role: T("Head of Product Marketing, Miro", "Head of Product Marketing, Miro"), past: "", date: T("2026", "2026") },
-    { quote: T("Since this was a new 'muscle' for Miro to build, Sam's leadership was instrumental in getting us across the finish line.",
-               "Comme c'était un nouveau « muscle » à développer pour Miro, le leadership de Sam a été déterminant pour franchir la ligne d'arrivée."),
+    { quote: T("Since this was a new 'muscle' for Miro to build, Sam's leadership was instrumental in building a production workflow from scratch, iterating on content through multiple versions, and managing a cross-functional team of designers and editors.",
+               "Comme c'était un nouveau « muscle » à développer pour Miro, le leadership de Sam a été déterminant pour construire un workflow de production de zéro, itérer sur le contenu à travers plusieurs versions et piloter une équipe pluridisciplinaire de designers et de monteurs."),
       name: T("Dominik Katz", "Dominik Katz"), role: T("AI Transformation Lead, Miro", "AI Transformation Lead, Miro"), past: "", date: T("2025", "2025") },
     { quote: T("Sam combines extensive video-marketing experience with a keen producer’s eye for great stories and capturing the best moments. He adapts when plans change and confidently takes projects of any scale from technical setup to final stage.",
                "Sam allie une solide expérience du marketing vidéo à un vrai regard de producteur pour les belles histoires et les meilleurs moments. Il s'adapte quand les plans changent et mène avec assurance des projets de toute taille, de l'installation technique jusqu'à la scène finale."),
@@ -1069,13 +1079,10 @@ function renderHeader() {
     '<div aria-hidden="true"></div>' +
     '<div style="min-width:0;padding:0.75rem 1.5rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem 2rem">' +
       '<a class="brand btn-fill" href="' + hrefFor("home") + '" style="background:none;border:0;padding:0.5rem 0;cursor:pointer;color:var(--text);font-family:inherit;display:flex;align-items:baseline;gap:0.75rem;text-decoration:none">' +
-        '<span class="brand-name" style="font-size:1.5rem;font-weight:700;letter-spacing:-0.02em;line-height:1.1">' + esc(CONTENT.name) + '</span></a>' +
+        '<span class="brand-name" data-text="' + esc(CONTENT.name) + '" style="font-size:1.5rem;font-weight:700;letter-spacing:-0.02em;line-height:1.1">' + esc(CONTENT.name) + '</span></a>' +
       '<nav aria-label="Main" style="display:flex;flex-wrap:wrap;align-items:center;gap:0.25rem">' + nav + '</nav>' +
     '</div>' +
     '<div style="display:flex;justify-content:flex-end;gap:0.375rem;padding:0.75rem 1.25rem 0.75rem 0.5rem">' +
-      '<button type="button" class="pill" data-act="theme" aria-label="' + t("themeAria") + '" aria-pressed="' + isDark + '" ' +
-        'style="background:transparent;border:1.5px solid var(--line2);border-radius:999px;cursor:pointer;font-family:' + MONO + ';font-size:0.75rem;color:var(--muted);padding:0.375rem 0.75rem">' +
-        (isDark ? t("light") : t("dark")) + '</button>' +
       '<a class="pill" href="' + hrefFor(state.page, otherLang) + '" hreflang="' + otherLang + '" aria-label="' + t("langAria") + '" ' +
         'style="display:flex;gap:0.25rem;background:transparent;border:1.5px solid var(--line2);border-radius:999px;cursor:pointer;font-family:' + MONO + ';font-size:0.75rem;color:var(--muted);padding:0.375rem 0.75rem;text-decoration:none">' +
         '<span style="color:' + (state.lang === "en" ? "var(--text)" : "var(--muted)") + ';font-weight:' + (state.lang === "en" ? 600 : 400) + '">EN</span>' +
@@ -1438,6 +1445,19 @@ function pageProduction() {
 }
 
 /* ------------------------------------------------------------- Systems */
+/* Static visuals for one item on the Built for Scale page. Layout differs per item:
+   0: one wide view and one narrow capture; 1: two captures of the same width; 2: four photos of different widths. */
+function sysVisuals(i, s) {
+  var list = (CONTENT.images.systems[i] || []);
+  var tiles = (s.visuals || []).map(function (lab, k) {
+    var src = list[k] || "";
+    var label = L(lab);
+    return '<div data-reveal class="sysv-tile sysv-' + i + '-' + k + '">' +
+      (src ? media(src, label, "cover") : slot("", label, "rect", 0, "cover")) + '</div>';
+  }).join("");
+  return '<div class="sysv sysv-' + i + '">' + tiles + '</div>';
+}
+
 function pageSystems() {
   var rows = CONTENT.systems.map(function (s, i) {
     function detail(label, text) {
@@ -1449,7 +1469,7 @@ function pageSystems() {
        on the Productions page. */
     return '<article id="sys-' + s.n + '" style="border-top:1px solid var(--line);padding-top:clamp(2rem,4vw,3rem);scroll-margin-top:6rem">' +
       '<div style="margin-bottom:clamp(2rem,4vw,3.5rem)">' +
-        gallery("sys-" + i, CONTENT.images.systems[i], L(s.ph || s.title), "", "2.4/1") +
+        sysVisuals(i, s) +
       '</div>' +
       '<div style="display:flex;flex-wrap:wrap;gap:2rem clamp(2rem,6vw,6rem)">' +
         '<div style="flex:1 1 280px;min-width:0">' +
