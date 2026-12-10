@@ -15,7 +15,7 @@
 
 <!-- Nice monospace when online. Falls back to your system's monospace offline. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
 
 <style>
 html, body { margin: 0; padding: 0; background: #F4F4F7; }
@@ -359,6 +359,38 @@ body.lb-open { overflow:hidden; }
 /* Phones: no parallax drift, so the logo cards never slide up over the hero text */
 @media (max-width: 759px) { [data-par] { transform:none !important; } }
 
+/* About: portrait clips its own image so the quote card can hang over the bottom edge */
+.about-photo { overflow:visible !important; }
+.about-photo-clip { position:absolute; inset:0; overflow:hidden; border-radius:4px; }
+.about-quote { position:absolute; left:1rem; right:auto; width:fit-content; max-width:min(300px, calc(100% - 2rem)); bottom:calc(-1.25rem - 10px); margin:0; z-index:2;
+  background:linear-gradient(180deg, rgba(21,22,28,.30) 0%, rgba(21,22,28,.37) 100%); color:#FFFFFF; border:1px solid rgba(255,255,255,.28); border-radius:16px;
+  box-shadow:0 14px 36px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.28);
+  backdrop-filter:blur(20px) saturate(150%); -webkit-backdrop-filter:blur(20px) saturate(150%);
+  padding:1.125rem 1.25rem; }
+.about-quote .aq-label { margin:0 0 0.5rem; font-family:"JetBrains Mono", ui-monospace, monospace; font-size:0.6875rem; letter-spacing:0.04em; color:#4ADE80; }
+.about-quote blockquote { margin:0; color:#FFFFFF; font-family:inherit; font-style:italic; font-weight:400; font-size:0.875rem; line-height:1.55; letter-spacing:0; }
+@media (max-width: 759px) { .about-quote { left:0.75rem; bottom:calc(-1.25rem - 10px); } }
+
+/* Contact: location status line */
+.based-line { margin:0 0 1.25rem; display:inline-flex; align-items:center; gap:0.625rem; font-family:"JetBrains Mono", ui-monospace, monospace;
+  font-size:0.8125rem; letter-spacing:0.02em; color:var(--text); }
+.based-dot { position:relative; width:8px; height:8px; border-radius:999px; background:#22C55E; flex:0 0 auto; }
+.based-dot::after { content:""; position:absolute; inset:0; border-radius:999px; background:#22C55E; animation:basedPulse 2.4s ease-out infinite; }
+@keyframes basedPulse { 0% { transform:scale(1); opacity:.55; } 70%,100% { transform:scale(2.6); opacity:0; } }
+@media (prefers-reduced-motion: reduce) { .based-dot::after { animation:none; } }
+
+/* Work experience timeline: active role */
+.xp-dot { background:var(--line2); transition:background-color 350ms ease; }
+.xp-dot::after { content:""; position:absolute; inset:0; border-radius:999px; background:#22C55E; opacity:0; transform:scale(1); }
+.xp-date { color:var(--muted); transition:color 350ms ease; }
+.xp.is-active .xp-date { color:var(--accent-ink); font-weight:700; }
+.xp-date { font-weight:400; transition:color 350ms ease, font-weight 350ms ease; }
+/* One green dot that slides along the grey line to the role under the cursor */
+.xp-trav { position:absolute; left:-4.7px; top:calc(1.05rem - 0.7px); margin-top:0; width:8.4px; height:8.4px; border-radius:999px; background:#22C55E; z-index:2;
+  transition:top 520ms cubic-bezier(.45,.05,.2,1); pointer-events:none; }
+.xp-trav::after { content:""; position:absolute; inset:0; border-radius:999px; background:#22C55E; animation:basedPulse 2.4s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) { .xp-trav { transition:none; } .xp-trav::after { animation:none; } }
+
 /* Built for Scale visuals */
 .sysv { display:grid; gap:clamp(.75rem,1.6vw,1.25rem); }
 .sysv-tile { position:relative; overflow:hidden; border-radius:4px; background:var(--surface2); box-shadow:var(--shadow); aspect-ratio:3/2; }
@@ -376,15 +408,21 @@ body.lb-open { overflow:hidden; }
 @media (max-width: 759px) { .sysv-0-1 { aspect-ratio:4/5; } }
 
 /* Name in the top bar: no pill, text only. On hover the black name fades out (0.4s)
-   while a yellow copy of it fades in on top (0.25s); reversed on leave. */
+   while a green copy of it fades in on top (0.25s); reversed on leave. */
 .brand::before, .brand::after { content:none !important; display:none !important; }
 .brand, .brand.btn-fill { margin-left:0 !important; background:none !important; box-shadow:none !important; }
-.brand .brand-name { position:relative; color:var(--text) !important; -webkit-text-fill-color:currentColor !important; transition:color 400ms ease !important; }
-.brand .brand-name::after { content:attr(data-text); position:absolute; left:0; top:0; color:#FACC15; -webkit-text-fill-color:#FACC15; opacity:0; transition:opacity 250ms ease; pointer-events:none; }
-.brand:hover .brand-name, .brand:focus-visible .brand-name,
-[data-theme="dark"] .brand:hover .brand-name, [data-theme="dark"] .brand:focus-visible .brand-name { color:transparent !important; -webkit-text-fill-color:transparent !important; }
-.brand:hover .brand-name::after, .brand:focus-visible .brand-name::after { opacity:1; }
-@media (prefers-reduced-motion: reduce) { .brand .brand-name, .brand .brand-name::after { transition:none !important; } }
+@property --nc1 { syntax:"<color>"; inherits:true; initial-value:#15161C; }
+@property --nc2 { syntax:"<color>"; inherits:true; initial-value:#15161C; }
+/* One layer only: the name is always painted with the gradient; at rest both stops are black,
+   on hover the two stops ease to green and yellow, so black turns straight into the gradient. */
+.brand .brand-name { --nc1:#15161C; --nc2:#15161C;
+  background:linear-gradient(90deg, var(--nc1) 0%, var(--nc1) 31.5%, var(--nc2) 81.5%, var(--nc2) 100%) !important;
+  -webkit-background-clip:text !important; background-clip:text !important;
+  color:transparent !important; -webkit-text-fill-color:transparent !important;
+  transition:--nc1 300ms ease, --nc2 300ms ease !important; }
+.brand .brand-name::after { content:none !important; }
+.brand:hover .brand-name, .brand:focus-visible .brand-name { --nc1:#22C55E; --nc2:#FACC15; }
+@media (prefers-reduced-motion: reduce) { .brand .brand-name { transition:none !important; } }
 </style>
 </head>
 
@@ -508,13 +546,13 @@ const CONTENT = {
     whoH:   T("Creative Production Lead", "Responsable production créative"),
     whoSub: T("I bring creative ambition and practical thinking together.",
               "J'allie ambition créative et sens pratique."),
-    who1: T("For 15 years, I've led video and creative production for tech companies including Atlassian, Movable Ink, and Miro. I lead bold productions and shape the stories and creative behind them. Along the way, I'm building teams, workflows, and systems that help creative production scale and move faster in an AI-forward world.",
-           "Depuis 15 ans, je dirige la production vidéo et créative d'entreprises tech, dont Atlassian, Movable Ink et Miro. Je mène des productions audacieuses et je façonne les histoires et la création qui les portent. En chemin, je construis des équipes, des processus et des systèmes qui aident la production créative à passer à l'échelle et à aller plus vite dans un monde tourné vers l'IA."),
+    who1: T("For 15 years, I've led video and creative production for tech companies including Atlassian, Movable Ink, and Miro. I bring ambitious ideas to life, shaping the creative thinking while developing the best production approach behind them. Along the way, I've built teams, workflows, and systems that help creative production scale and move faster in an AI-forward world.",
+           "Depuis 15 ans, je dirige la production vidéo et créative d'entreprises tech, dont Atlassian, Movable Ink et Miro. Je donne vie à des idées ambitieuses, en façonnant la réflexion créative tout en développant la meilleure approche de production pour les porter. En chemin, j'ai construit des équipes, des workflows et des systèmes qui aident la production créative à passer à l'échelle et à avancer plus vite dans un monde porté par l'IA."),
     who3: T("I enjoy the challenge of an open-ended brief, helping turn early thinking into a clear creative and production approach. I always stay close to the creative conversations as the work develops. At the same time, I keep sight of the practical decisions needed to make the idea happen, helping the team move forward without losing what made it strong.",
            "J'aime le défi d'un brief ouvert, en aidant à transformer les premières réflexions en une approche créative et de production claire. Je reste toujours proche des échanges créatifs à mesure que le travail se développe. En même temps, je garde en tête les décisions pratiques nécessaires pour que l'idée se réalise, en aidant l'équipe à avancer sans perdre ce qui faisait sa force."),
     aboutP3: T("With AI changing how we work and production becoming less and less linear, I'm also building scalable systems to find the right balance between structure and flexibility, so work can move faster, with creative excellence built into the process from the start.",
               "Avec l'IA qui change notre façon de travailler et une production de moins en moins linéaire, je construis aussi des systèmes évolutifs pour trouver le bon équilibre entre structure et souplesse, afin que le travail aille plus vite, avec l'excellence créative intégrée au processus dès le départ."),
-    mBasedV:    T("Based in Amsterdam, working in Europe.", "Basé à Amsterdam, je travaille partout en Europe."),
+    mBasedV:    T("Based in Amsterdam, NL", "Basé à Amsterdam, NL"),
     mPracticeV: T("Marketing & Product / Video & Event / Scalable Systems",
                   "Marketing & Produit / Vidéo & Événementiel / Systèmes évolutifs"),
     figLabel:   T("15+ YEARS IN TECH", "15+ ANS DANS LA TECH"),
@@ -549,7 +587,8 @@ const CONTENT = {
     /* ----- ABOUT PAGE ---------------------------------------------------- */
     hH:     T("A little about me",
               "Un peu sur moi"),
-    hIntro: T("I bring creative ambition and operational sides together", "J'allie ambition créative et dimension opérationnelle"),
+    hLabel: T("FROM VISION TO DELIVERY", "DE LA VISION À LA LIVRAISON"),
+    hIntro: T("I bring creative ambition and operational sides together.", "J'allie ambition créative et dimension opérationnelle."),
     aboutP1: T("I started in video production in 2011 and moved into directing a year later. Since then, I've moved between hands-on craft, creative shaping, team and vendors management, staying close to both the work and the people making it.",
                "J'ai débuté dans la production vidéo en 2011 et suis passé à la réalisation un an plus tard. Depuis, j'ai navigué entre le savoir-faire concret, la mise en forme créative et la gestion des équipes et des prestataires, en restant proche à la fois du travail et des personnes qui le font."),
     aboutP2: T("Across these roles, my work has gone beyond delivering individual projects. I've developed creative concepts, shaped narratives, directed talent and crews on set, led complex productions and built the infrastructure that makes creative work repeatable.",
@@ -567,7 +606,7 @@ const CONTENT = {
     cH:     T("Let's connect", "Restons en contact"),
     cIntro: T("Keynotes, launch videos, customer stories, or a production practice that needs building from the inside. I'm looking to join an in-house creative team for the long run, so tell me about yours and where production fits in.",
               "Keynotes, vidéos de lancement, témoignages clients, ou une organisation de production à construire de l'intérieur. Je cherche à rejoindre durablement une équipe créative interne : parlez-moi de la vôtre et de la place qu'y occupe la production."),
-    cLine1: T("Available in France, the Netherlands,", "Disponible en France, aux Pays-Bas"),
+    cLine1: T("Available in the Netherlands, France,", "Disponible aux Pays-Bas, en France"),
     cLine2: T("and a few other wonderful corners of Europe.", "et dans quelques autres merveilleux coins d'Europe."),
 
     /* ----- FOOTER --------------------------------------------------------- */
@@ -796,8 +835,8 @@ const CONTENT = {
       role: T("Brand Production Lead", "Brand Production Lead"),
       org:  T("Miro, Amsterdam", "Miro, Amsterdam"),
       lines: [
-        T("Led end-to-end production of product launch videos, customer stories and brand films, managing stakeholders, in-house teams, and a network of 40+ global partners.",
-          "A dirigé de bout en bout la production de vidéos de lancement produit, de témoignages clients et de films de marque, en gérant les parties prenantes, les équipes internes et un réseau de 40+ partenaires dans le monde."),
+        T("Led 10+ end-to-end production per quarter: product launch videos, customer stories and brand films, managing stakeholders, in-house teams, and a network of 40+ global partners.",
+          "A dirigé de bout en bout 10+ productions par trimestre : vidéos de lancement produit, témoignages clients et films de marque, en gérant les parties prenantes, les équipes internes et un réseau de 40+ partenaires dans le monde."),
         T("Owned Canvas keynote production each year. Canvas 26: 4 cities worldwide, 240K+ views, 10K+ watch hours, 4x the prior year, and a main-stage NPS of +55.",
           "A piloté la production de la keynote Canvas chaque année. Canvas 26 : 4 villes dans le monde, 240K+ vues, 10K+ heures de visionnage, 4x l'année précédente, et un NPS de +55 sur la scène principale."),
         T("Built the production systems behind the work: 2 cyclorama studios, recording pods, playbooks, templates and AI-assisted workflow that cut prep time by 50%.",
@@ -1141,14 +1180,12 @@ function pageHome() {
   return '<section style="max-width:1280px;margin:0 auto;padding:clamp(3rem,7vw,6rem) 1.5rem clamp(4rem,8vw,8rem);display:flex;flex-wrap:wrap;align-items:center;gap:clamp(3rem,6vw,6rem)">' +
     '<div style="flex:1 1 420px;min-width:0">' +
       '<h1 data-reveal style="margin:0 0 1.5rem;max-width:12ch;font-size:clamp(2.5rem,5vw,4rem);font-weight:700;line-height:1.04;letter-spacing:-0.035em;text-wrap:balance">' + t("whoH") + '</h1>' +
-      '<p data-reveal style="margin:-0.25rem 0 2rem;font-family:' + MONO + ';font-size:0.8125rem;line-height:1.5;letter-spacing:0.02em;color:var(--text)">' + t("mPracticeV") + '</p>' +
+      '<div data-reveal style="margin:-0.25rem 0 2.25rem;font-family:' + MONO + ';font-size:0.8125rem;line-height:1.6;letter-spacing:0.02em;display:flex;flex-direction:column;gap:0.5rem"><div style="color:var(--text)">' + t("mPracticeV") + '</div></div>' +
       '<p data-reveal style="margin:0 0 2.5rem;max-width:46ch;font-size:clamp(1.0625rem,1.3vw,1.1875rem);line-height:1.6;color:var(--muted);text-wrap:pretty">' + t("who1") + '</p>' +
-      '<div data-reveal style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-bottom:3rem">' +
+      '<div data-reveal style="display:flex;flex-wrap:wrap;gap:0.75rem">' +
         '<a class="btn-primary btn-fill" href="' + hrefFor("production") + '" style="display:inline-block;background:var(--accent);color:var(--on-accent);border:0;border-radius:0.75rem;padding:0.875rem 1.375rem;font-family:inherit;font-size:0.9375rem;font-weight:600;cursor:pointer;text-decoration:none"><span>' + t("ctaWork") + '</span></a>' +
         '<a class="btn-ghost btn-fill" href="' + hrefFor("systems") + '" style="display:inline-block;background:transparent;color:var(--text);border:1.5px solid var(--line2);border-radius:0.75rem;padding:0.875rem 1.375rem;font-family:inherit;font-size:0.9375rem;font-weight:600;cursor:pointer;text-decoration:none"><span>' + t("ctaScale") + '</span></a>' +
       '</div>' +
-      '<div data-reveal style="display:flex;flex-wrap:wrap;align-items:baseline;gap:0.5rem 2.5rem;font-family:' + MONO + ';font-size:0.75rem;line-height:1.5">' +
-        '<span style="color:var(--muted)">' + t("mBasedV") + '</span></div>' +
     '</div>' +
 
     '<div style="flex:1 1 400px;min-width:0;position:relative;padding:2.5rem 0 4rem">' +
@@ -1504,9 +1541,9 @@ function pageAbout() {
     var lines = e.lines.map(function (l) {
       return '<p style="margin:0;display:flex;gap:0.625rem;align-items:baseline;font-size:0.9375rem;color:var(--muted);text-wrap:pretty"><span aria-hidden="true" style="flex:0 0 auto;width:5px;height:5px;border-radius:999px;background:var(--accent-ink);transform:translateY(-0.2em)"></span><span style="min-width:0">' + esc(L(l)) + '</span></p>';
     }).join("");
-    return '<div data-reveal style="position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:0.125rem 1.5rem;padding:0.625rem 0">' +
-      '<span aria-hidden="true" style="position:absolute;left:calc(-1.5rem - 4px);top:1.05rem;width:7px;height:7px;border-radius:999px;background:' + (i === 0 ? "var(--accent)" : "var(--line2)") + '"></span>' +
-      '<span style="flex:0 0 8.5rem;font-family:' + MONO + ';font-size:0.75rem;line-height:1.6;color:var(--muted)">' + L(e.period).split(" – ").reverse().map(esc).join("<br>") + '</span>' +
+    return '<div data-reveal class="xp' + (i === 0 ? " is-active" : "") + '" style="position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:0.125rem 1.5rem;padding:0.625rem 0">' +
+      '<span aria-hidden="true" class="xp-dot" style="position:absolute;left:calc(-1.5rem - 4px);top:1.05rem;width:7px;height:7px;border-radius:999px"></span>' +
+      '<span style="flex:0 0 8.5rem;font-family:' + MONO + ';font-size:0.75rem;line-height:1.6" class="xp-date">' + L(e.period).split(" – ").reverse().map(esc).join("<br>") + '</span>' +
       '<span style="flex:0 0 3.3rem;position:relative;align-self:center;width:3.3rem;height:3.3rem;border:0;border-radius:0;background:transparent;overflow:visible;box-sizing:border-box;padding:0"><span style="position:absolute;inset:0;transform:scale(' + ([1, 1.2, 0.95][i] || 1) + ')">' + slot(CONTENT.images.experienceLogos[i], "Logo", "rounded", 4, "contain") + '</span></span>' +
       '<div style="flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:0.125rem">' +
         '<span style="font-size:0.875rem;font-weight:700;color:var(--accent-ink)">' + esc(L(e.org)) + '</span>' +
@@ -1522,12 +1559,13 @@ function pageAbout() {
   return '<section style="max-width:1280px;margin:0 auto;padding:clamp(3rem,7vw,6rem) 1.5rem clamp(3rem,6vw,5rem);display:flex;flex-wrap:wrap;align-items:flex-start;gap:2.5rem clamp(2rem,6vw,6rem)">' +
     '<div style="flex:1.4 1 420px;min-width:0">' +
       '<h1 data-reveal style="margin:0 0 1.25rem;max-width:18ch;font-size:clamp(2.5rem,5vw,4rem);font-weight:700;line-height:1.04;letter-spacing:-0.035em;text-wrap:balance">' + t("hH") + '</h1>' +
-      '<p data-reveal style="margin:0 0 1.5rem;max-width:52ch;font-size:clamp(1.1875rem,1.8vw,1.4375rem);line-height:1.5;letter-spacing:-0.01em;text-wrap:pretty">' + t("hIntro") + '</p>' +
-      '<p data-reveal style="margin:0 0 1rem;max-width:58ch;color:var(--muted);text-wrap:pretty">' + t("who3") + '</p>' +
+            '<p data-reveal style="margin:0 0 1rem;max-width:58ch;color:var(--muted);text-wrap:pretty">' + t("who3") + '</p>' +
       '<p data-reveal style="margin:0 0 2rem;max-width:58ch;color:var(--muted);text-wrap:pretty">' + t("aboutP3") + '</p>' + disciplines +
     '</div>' +
     '<div data-reveal class="about-photo" style="flex:1 1 300px;min-width:0;max-width:440px;position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:var(--surface2);box-shadow:var(--shadow)">' +
-      slot(CONTENT.images.portrait, "Drop a portrait, 4:5", "rect", 0, "cover") +
+      '<div class="about-photo-clip">' + slot(CONTENT.images.portrait, "Drop a portrait, 4:5", "rect", 0, "cover") + '</div>' +
+      '<figure data-par="0.05" class="about-quote">' +
+        '<p class="aq-label">' + t("hLabel") + '</p><blockquote>“' + t("hIntro") + '”</blockquote></figure>' +
     '</div></section>' +
 
     '<section style="border-top:1px solid var(--line);background:color-mix(in srgb, var(--surface) 70%, transparent)">' +
@@ -1535,7 +1573,7 @@ function pageAbout() {
       '<div style="flex:1 1 240px;min-width:0">' +
         '<p data-reveal style="margin:0 0 0.75rem;font-family:' + MONO + ';font-size:0.75rem;color:var(--accent-ink)">' + t("expLabel") + '</p>' +
         '<h2 data-reveal style="margin:0;font-size:1.5rem;font-weight:700;letter-spacing:-0.02em">' + t("expH").split("\n").join("<br>") + '</h2></div>' +
-      '<div style="flex:2.4 1 480px;min-width:0;position:relative;padding-left:1.5rem;border-left:1px solid var(--line2)">' + exp + '</div>' +
+      '<div style="flex:2.4 1 480px;min-width:0;position:relative;padding-left:1.5rem;border-left:1px solid var(--line2)">' + exp + '<span class="xp-trav" aria-hidden="true"></span></div>' +
     '</div></section>' +
 
 
@@ -1579,6 +1617,7 @@ function pageContact() {
     '<div style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:2.5rem clamp(2rem,6vw,6rem)">' +
       '<div style="flex:1.4 1 460px;min-width:0">' +
         '<p data-reveal style="margin:0 0 2.5rem;max-width:46ch;color:var(--text);text-wrap:pretty">' + t("cIntro") + '</p>' +
+        '<p data-reveal class="based-line"><span class="based-dot" aria-hidden="true"></span>' + t("mBasedV") + '</p>' +
         '<p data-reveal style="margin:0;max-width:22ch;font-size:clamp(1.5rem,3vw,2.375rem);font-weight:700;line-height:1.15;letter-spacing:-0.03em;text-wrap:balance">' + t("cLine1") +
           ' <span style="color:var(--text);text-decoration:underline;text-decoration-color:#20D4BF;text-decoration-thickness:2px;text-underline-offset:0.18em">' + t("cLine2") + '</span></p></div>' +
       '<div style="flex:1 1 300px;min-width:0;margin-top:0.35rem">' + rows + '</div>' +
@@ -1787,6 +1826,24 @@ document.addEventListener("mousemove", function (e) {
   }
   ["mouseover", "mousemove"].forEach(function (n) { document.addEventListener(n, paint, { passive: true }); });
 })();
+
+/* Work experience: move the active state to whichever role the cursor enters (stays there after) */
+document.addEventListener("mouseover", function (e) {
+  var it = e.target.closest ? e.target.closest(".xp") : null;
+  if (!it || it.classList.contains("is-active")) return;
+  var list = it.parentNode;
+  Array.prototype.forEach.call(list.querySelectorAll(".xp.is-active"), function (x) { x.classList.remove("is-active"); });
+  it.classList.add("is-active");
+  moveTrav(it);
+});
+function moveTrav(it) {
+  var t = it.parentNode.querySelector(".xp-trav");
+  if (t) t.style.top = "calc(" + it.offsetTop + "px + 1.05rem - 0.7px)";
+}
+window.addEventListener("resize", function () {
+  var a = document.querySelector(".xp.is-active");
+  if (a) moveTrav(a);
+});
 
 /* Light / dark button. The language control is an ordinary link, so the
    address bar always shows which language you're looking at. */
