@@ -356,6 +356,9 @@ body.lb-open { overflow:hidden; }
 .skip-link:focus { left:0; }
 :focus-visible { outline:2px solid #FACC15; outline-offset:2px; border-radius:2px; }
 
+/* Phones: no parallax drift, so the logo cards never slide up over the hero text */
+@media (max-width: 759px) { [data-par] { transform:none !important; } }
+
 /* Built for Scale visuals */
 .sysv { display:grid; gap:clamp(.75rem,1.6vw,1.25rem); }
 .sysv-tile { position:relative; overflow:hidden; border-radius:4px; background:var(--surface2); box-shadow:var(--shadow); aspect-ratio:3/2; }
@@ -373,11 +376,11 @@ body.lb-open { overflow:hidden; }
 @media (max-width: 759px) { .sysv-0-1 { aspect-ratio:4/5; } }
 
 /* Name in the top bar: no pill, text only. On hover the black name fades out (0.4s)
-   while a white copy of it fades in on top (0.2s); reversed on leave. */
+   while a yellow copy of it fades in on top (0.25s); reversed on leave. */
 .brand::before, .brand::after { content:none !important; display:none !important; }
 .brand, .brand.btn-fill { margin-left:0 !important; background:none !important; box-shadow:none !important; }
 .brand .brand-name { position:relative; color:var(--text) !important; -webkit-text-fill-color:currentColor !important; transition:color 400ms ease !important; }
-.brand .brand-name::after { content:attr(data-text); position:absolute; left:0; top:0; color:#FFFFFF; -webkit-text-fill-color:#FFFFFF; opacity:0; transition:opacity 200ms ease; pointer-events:none; }
+.brand .brand-name::after { content:attr(data-text); position:absolute; left:0; top:0; color:#FACC15; -webkit-text-fill-color:#FACC15; opacity:0; transition:opacity 250ms ease; pointer-events:none; }
 .brand:hover .brand-name, .brand:focus-visible .brand-name,
 [data-theme="dark"] .brand:hover .brand-name, [data-theme="dark"] .brand:focus-visible .brand-name { color:transparent !important; -webkit-text-fill-color:transparent !important; }
 .brand:hover .brand-name::after, .brand:focus-visible .brand-name::after { opacity:1; }
@@ -546,7 +549,7 @@ const CONTENT = {
     /* ----- ABOUT PAGE ---------------------------------------------------- */
     hH:     T("A little about me",
               "Un peu sur moi"),
-    hIntro: T("As a Creative Production Lead,", "En tant que Creative Production Lead,"),
+    hIntro: T("I bring creative ambition and operational sides together", "J'allie ambition créative et dimension opérationnelle"),
     aboutP1: T("I started in video production in 2011 and moved into directing a year later. Since then, I've moved between hands-on craft, creative shaping, team and vendors management, staying close to both the work and the people making it.",
                "J'ai débuté dans la production vidéo en 2011 et suis passé à la réalisation un an plus tard. Depuis, j'ai navigué entre le savoir-faire concret, la mise en forme créative et la gestion des équipes et des prestataires, en restant proche à la fois du travail et des personnes qui le font."),
     aboutP2: T("Across these roles, my work has gone beyond delivering individual projects. I've developed creative concepts, shaped narratives, directed talent and crews on set, led complex productions and built the infrastructure that makes creative work repeatable.",
@@ -1138,14 +1141,14 @@ function pageHome() {
   return '<section style="max-width:1280px;margin:0 auto;padding:clamp(3rem,7vw,6rem) 1.5rem clamp(4rem,8vw,8rem);display:flex;flex-wrap:wrap;align-items:center;gap:clamp(3rem,6vw,6rem)">' +
     '<div style="flex:1 1 420px;min-width:0">' +
       '<h1 data-reveal style="margin:0 0 1.5rem;max-width:12ch;font-size:clamp(2.5rem,5vw,4rem);font-weight:700;line-height:1.04;letter-spacing:-0.035em;text-wrap:balance">' + t("whoH") + '</h1>' +
-      '<p data-reveal style="margin:0 0 1.5rem;max-width:30ch;font-size:clamp(1.25rem,2vw,1.625rem);font-weight:600;line-height:1.3;letter-spacing:-0.02em;text-wrap:balance">' + t("whoSub").split("\n").join("<br>") + '</p>' +
-      '<p data-reveal style="margin:0 0 2.5rem;max-width:52ch;font-size:1.0625rem;line-height:1.6;color:var(--muted);text-wrap:pretty">' + t("who1") + '</p>' +
+      '<p data-reveal style="margin:-0.25rem 0 2rem;font-family:' + MONO + ';font-size:0.8125rem;line-height:1.5;letter-spacing:0.02em;color:var(--text)">' + t("mPracticeV") + '</p>' +
+      '<p data-reveal style="margin:0 0 2.5rem;max-width:46ch;font-size:clamp(1.0625rem,1.3vw,1.1875rem);line-height:1.6;color:var(--muted);text-wrap:pretty">' + t("who1") + '</p>' +
       '<div data-reveal style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-bottom:3rem">' +
         '<a class="btn-primary btn-fill" href="' + hrefFor("production") + '" style="display:inline-block;background:var(--accent);color:var(--on-accent);border:0;border-radius:0.75rem;padding:0.875rem 1.375rem;font-family:inherit;font-size:0.9375rem;font-weight:600;cursor:pointer;text-decoration:none"><span>' + t("ctaWork") + '</span></a>' +
         '<a class="btn-ghost btn-fill" href="' + hrefFor("systems") + '" style="display:inline-block;background:transparent;color:var(--text);border:1.5px solid var(--line2);border-radius:0.75rem;padding:0.875rem 1.375rem;font-family:inherit;font-size:0.9375rem;font-weight:600;cursor:pointer;text-decoration:none"><span>' + t("ctaScale") + '</span></a>' +
       '</div>' +
       '<div data-reveal style="display:flex;flex-wrap:wrap;align-items:baseline;gap:0.5rem 2.5rem;font-family:' + MONO + ';font-size:0.75rem;line-height:1.5">' +
-        '<span>' + t("mBasedV") + '</span><span style="color:var(--muted)">' + t("mPracticeV") + '</span></div>' +
+        '<span style="color:var(--muted)">' + t("mBasedV") + '</span></div>' +
     '</div>' +
 
     '<div style="flex:1 1 400px;min-width:0;position:relative;padding:2.5rem 0 4rem">' +
